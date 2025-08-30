@@ -1,0 +1,32 @@
+Traceback (most recent call last):
+  File "/root/miniconda3/lib/python3.10/runpy.py", line 187, in _run_module_as_main
+    mod_name, mod_spec, code = _get_module_details(mod_name, _Error)
+  File "/root/miniconda3/lib/python3.10/runpy.py", line 110, in _get_module_details
+    __import__(pkg_name)
+  File "/ossfs/workspace/verl-main/verl/__init__.py", line 22, in <module>
+    from .protocol import DataProto
+  File "/ossfs/workspace/verl-main/verl/protocol.py", line 37, in <module>
+    from verl.utils.device import get_device_id, get_torch_device
+  File "/ossfs/workspace/verl-main/verl/utils/__init__.py", line 15, in <module>
+    from . import config, tokenizer
+  File "/ossfs/workspace/verl-main/verl/utils/config.py", line 18, in <module>
+    from omegaconf import DictConfig, OmegaConf
+  File "/root/miniconda3/lib/python3.10/site-packages/omegaconf/__init__.py", line 1, in <module>
+    from .base import Container, DictKeyType, Node, SCMode, UnionNode
+  File "/root/miniconda3/lib/python3.10/site-packages/omegaconf/base.py", line 11, in <module>
+    from ._utils import (
+  File "/root/miniconda3/lib/python3.10/site-packages/omegaconf/_utils.py", line 34, in <module>
+    from .grammar_parser import SIMPLE_INTERPOLATION_PATTERN, parse
+  File "/root/miniconda3/lib/python3.10/site-packages/omegaconf/grammar_parser.py", line 12, in <module>
+    from .grammar_visitor import (  # type: ignore
+  File "/root/miniconda3/lib/python3.10/site-packages/omegaconf/grammar_visitor.py", line 25, in <module>
+    from omegaconf.grammar.gen.OmegaConfGrammarLexer import OmegaConfGrammarLexer
+  File "/root/miniconda3/lib/python3.10/site-packages/omegaconf/grammar/gen/OmegaConfGrammarLexer.py", line 258, in <module>
+    class OmegaConfGrammarLexer(Lexer):
+  File "/root/miniconda3/lib/python3.10/site-packages/omegaconf/grammar/gen/OmegaConfGrammarLexer.py", line 260, in OmegaConfGrammarLexer
+    atn = ATNDeserializer().deserialize(serializedATN())
+  File "/root/miniconda3/lib/python3.10/site-packages/antlr4/atn/ATNDeserializer.py", line 28, in deserialize
+    self.checkVersion()
+  File "/root/miniconda3/lib/python3.10/site-packages/antlr4/atn/ATNDeserializer.py", line 50, in checkVersion
+    raise Exception("Could not deserialize ATN with version {} (expected {}).".format(ord(version), SERIALIZED_VERSION))
+Exception: Could not deserialize ATN with version 3 (expected 4).

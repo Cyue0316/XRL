@@ -1,0 +1,743 @@
+/obs/conda_envs/verl/lib/python3.11/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+/obs/conda_envs/verl/lib/python3.11/site-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+2025-07-04 22:32:35,658	INFO worker.py:1908 -- Started a local Ray instance. View the dashboard at [1m[32m127.0.0.1:8266 [39m[22m
+[33m(raylet)[0m [2025-07-04 22:32:45,565 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.12914 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[36m(pid=1677145)[0m /obs/conda_envs/verl/lib/python3.11/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+[36m(pid=1677145)[0m   warnings.warn(
+[36m(pid=1677145)[0m /obs/conda_envs/verl/lib/python3.11/site-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+[36m(pid=1677145)[0m   warnings.warn(
+[36m(TaskRunner pid=1677145)[0m TaskRunner hostname: os-node-created-mnfx2, PID: 1677145
+[36m(TaskRunner pid=1677145)[0m {'actor_rollout_ref': {'actor': {'checkpoint': {'load_contents': ['model',
+[36m(TaskRunner pid=1677145)[0m                                                                   'optimizer',
+[36m(TaskRunner pid=1677145)[0m                                                                   'extra'],
+[36m(TaskRunner pid=1677145)[0m                                                 'save_contents': ['model',
+[36m(TaskRunner pid=1677145)[0m                                                                   'optimizer',
+[36m(TaskRunner pid=1677145)[0m                                                                   'extra']},
+[36m(TaskRunner pid=1677145)[0m                                  'clip_ratio': 0.2,
+[36m(TaskRunner pid=1677145)[0m                                  'clip_ratio_c': 3.0,
+[36m(TaskRunner pid=1677145)[0m                                  'clip_ratio_high': 0.2,
+[36m(TaskRunner pid=1677145)[0m                                  'clip_ratio_low': 0.2,
+[36m(TaskRunner pid=1677145)[0m                                  'entropy_checkpointing': False,
+[36m(TaskRunner pid=1677145)[0m                                  'entropy_coeff': 0,
+[36m(TaskRunner pid=1677145)[0m                                  'entropy_from_logits_with_chunking': False,
+[36m(TaskRunner pid=1677145)[0m                                  'fsdp_config': {'forward_prefetch': False,
+[36m(TaskRunner pid=1677145)[0m                                                  'fsdp_size': -1,
+[36m(TaskRunner pid=1677145)[0m                                                  'offload_policy': False,
+[36m(TaskRunner pid=1677145)[0m                                                  'optimizer_offload': False,
+[36m(TaskRunner pid=1677145)[0m                                                  'param_offload': False,
+[36m(TaskRunner pid=1677145)[0m                                                  'reshard_after_forward': True,
+[36m(TaskRunner pid=1677145)[0m                                                  'wrap_policy': {'min_num_params': 0}},
+[36m(TaskRunner pid=1677145)[0m                                  'grad_clip': 1.0,
+[36m(TaskRunner pid=1677145)[0m                                  'kl_loss_coef': 0.001,
+[36m(TaskRunner pid=1677145)[0m                                  'kl_loss_type': 'low_var_kl',
+[36m(TaskRunner pid=1677145)[0m                                  'loss_agg_mode': 'token-mean',
+[36m(TaskRunner pid=1677145)[0m                                  'optim': {'lr': 3e-06,
+[36m(TaskRunner pid=1677145)[0m                                            'lr_warmup_steps': -1,
+[36m(TaskRunner pid=1677145)[0m                                            'lr_warmup_steps_ratio': 0.0,
+[36m(TaskRunner pid=1677145)[0m                                            'min_lr_ratio': 0.0,
+[36m(TaskRunner pid=1677145)[0m                                            'num_cycles': 0.5,
+[36m(TaskRunner pid=1677145)[0m                                            'total_training_steps': -1,
+[36m(TaskRunner pid=1677145)[0m                                            'warmup_style': 'cosine',
+[36m(TaskRunner pid=1677145)[0m                                            'weight_decay': 0.01},
+[36m(TaskRunner pid=1677145)[0m                                  'policy_loss': {'clip_cov_lb': 1.0,
+[36m(TaskRunner pid=1677145)[0m                                                  'clip_cov_ratio': 0.0002,
+[36m(TaskRunner pid=1677145)[0m                                                  'clip_cov_ub': 5.0,
+[36m(TaskRunner pid=1677145)[0m                                                  'kl_cov_ratio': 0.0002,
+[36m(TaskRunner pid=1677145)[0m                                                  'loss_mode': 'vanilla',
+[36m(TaskRunner pid=1677145)[0m                                                  'ppo_kl_coef': 0.1},
+[36m(TaskRunner pid=1677145)[0m                                  'ppo_epochs': 1,
+[36m(TaskRunner pid=1677145)[0m                                  'ppo_max_token_len_per_gpu': 16384,
+[36m(TaskRunner pid=1677145)[0m                                  'ppo_micro_batch_size': None,
+[36m(TaskRunner pid=1677145)[0m                                  'ppo_micro_batch_size_per_gpu': 4,
+[36m(TaskRunner pid=1677145)[0m                                  'ppo_mini_batch_size': 32,
+[36m(TaskRunner pid=1677145)[0m                                  'profiler': {'all_ranks': False,
+[36m(TaskRunner pid=1677145)[0m                                               'discrete': False,
+[36m(TaskRunner pid=1677145)[0m                                               'ranks': None},
+[36m(TaskRunner pid=1677145)[0m                                  'shuffle': False,
+[36m(TaskRunner pid=1677145)[0m                                  'strategy': 'fsdp',
+[36m(TaskRunner pid=1677145)[0m                                  'ulysses_sequence_parallel_size': 1,
+[36m(TaskRunner pid=1677145)[0m                                  'use_dynamic_bsz': False,
+[36m(TaskRunner pid=1677145)[0m                                  'use_kl_loss': True,
+[36m(TaskRunner pid=1677145)[0m                                  'use_torch_compile': True},
+[36m(TaskRunner pid=1677145)[0m                        'hybrid_engine': True,
+[36m(TaskRunner pid=1677145)[0m                        'model': {'custom_chat_template': None,
+[36m(TaskRunner pid=1677145)[0m                                  'enable_activation_offload': False,
+[36m(TaskRunner pid=1677145)[0m                                  'enable_gradient_checkpointing': True,
+[36m(TaskRunner pid=1677145)[0m                                  'external_lib': None,
+[36m(TaskRunner pid=1677145)[0m                                  'fused_kernel_options': {'impl_backend': 'torch'},
+[36m(TaskRunner pid=1677145)[0m                                  'lora_alpha': 16,
+[36m(TaskRunner pid=1677145)[0m                                  'lora_rank': 0,
+[36m(TaskRunner pid=1677145)[0m                                  'override_config': {},
+[36m(TaskRunner pid=1677145)[0m                                  'path': '/obs/pretrained_models/Qwen/Qwen2.5-Math-1.5B',
+[36m(TaskRunner pid=1677145)[0m                                  'target_modules': 'all-linear',
+[36m(TaskRunner pid=1677145)[0m                                  'trust_remote_code': False,
+[36m(TaskRunner pid=1677145)[0m                                  'use_fused_kernels': False,
+[36m(TaskRunner pid=1677145)[0m                                  'use_liger': False,
+[36m(TaskRunner pid=1677145)[0m                                  'use_remove_padding': True,
+[36m(TaskRunner pid=1677145)[0m                                  'use_shm': False},
+[36m(TaskRunner pid=1677145)[0m                        'ref': {'entropy_checkpointing': False,
+[36m(TaskRunner pid=1677145)[0m                                'entropy_from_logits_with_chunking': False,
+[36m(TaskRunner pid=1677145)[0m                                'fsdp_config': {'forward_prefetch': False,
+[36m(TaskRunner pid=1677145)[0m                                                'param_offload': True,
+[36m(TaskRunner pid=1677145)[0m                                                'reshard_after_forward': True,
+[36m(TaskRunner pid=1677145)[0m                                                'wrap_policy': {'min_num_params': 0}},
+[36m(TaskRunner pid=1677145)[0m                                'log_prob_max_token_len_per_gpu': 16384,
+[36m(TaskRunner pid=1677145)[0m                                'log_prob_micro_batch_size': None,
+[36m(TaskRunner pid=1677145)[0m                                'log_prob_micro_batch_size_per_gpu': 4,
+[36m(TaskRunner pid=1677145)[0m                                'log_prob_use_dynamic_bsz': False,
+[36m(TaskRunner pid=1677145)[0m                                'profiler': {'all_ranks': False,
+[36m(TaskRunner pid=1677145)[0m                                             'discrete': False,
+[36m(TaskRunner pid=1677145)[0m                                             'ranks': None},
+[36m(TaskRunner pid=1677145)[0m                                'strategy': 'fsdp',
+[36m(TaskRunner pid=1677145)[0m                                'ulysses_sequence_parallel_size': 1,
+[36m(TaskRunner pid=1677145)[0m                                'use_torch_compile': True},
+[36m(TaskRunner pid=1677145)[0m                        'rollout': {'calculate_log_probs': False,
+[36m(TaskRunner pid=1677145)[0m                                    'disable_log_stats': True,
+[36m(TaskRunner pid=1677145)[0m                                    'do_sample': True,
+[36m(TaskRunner pid=1677145)[0m                                    'dtype': 'bfloat16',
+[36m(TaskRunner pid=1677145)[0m                                    'enable_chunked_prefill': True,
+[36m(TaskRunner pid=1677145)[0m                                    'enforce_eager': True,
+[36m(TaskRunner pid=1677145)[0m                                    'engine_kwargs': {'sglang': {'attention_backend': None},
+[36m(TaskRunner pid=1677145)[0m                                                      'vllm': {'disable_mm_preprocessor_cache': False,
+[36m(TaskRunner pid=1677145)[0m                                                               'swap_space': None}},
+[36m(TaskRunner pid=1677145)[0m                                    'free_cache_engine': True,
+[36m(TaskRunner pid=1677145)[0m                                    'gpu_memory_utilization': 0.6,
+[36m(TaskRunner pid=1677145)[0m                                    'ignore_eos': False,
+[36m(TaskRunner pid=1677145)[0m                                    'layered_summon': False,
+[36m(TaskRunner pid=1677145)[0m                                    'load_format': 'dummy_dtensor',
+[36m(TaskRunner pid=1677145)[0m                                    'log_prob_max_token_len_per_gpu': 16384,
+[36m(TaskRunner pid=1677145)[0m                                    'log_prob_micro_batch_size': None,
+[36m(TaskRunner pid=1677145)[0m                                    'log_prob_micro_batch_size_per_gpu': 4,
+[36m(TaskRunner pid=1677145)[0m                                    'log_prob_use_dynamic_bsz': False,
+[36m(TaskRunner pid=1677145)[0m                                    'max_model_len': None,
+[36m(TaskRunner pid=1677145)[0m                                    'max_num_batched_tokens': 8192,
+[36m(TaskRunner pid=1677145)[0m                                    'max_num_seqs': 1024,
+[36m(TaskRunner pid=1677145)[0m                                    'mode': 'sync',
+[36m(TaskRunner pid=1677145)[0m                                    'multi_stage_wake_up': False,
+[36m(TaskRunner pid=1677145)[0m                                    'multi_turn': {'completion_callback': None,
+[36m(TaskRunner pid=1677145)[0m                                                   'enable': False,
+[36m(TaskRunner pid=1677145)[0m                                                   'format': 'hermes',
+[36m(TaskRunner pid=1677145)[0m                                                   'interaction_config_path': None,
+[36m(TaskRunner pid=1677145)[0m                                                   'max_assistant_turns': None,
+[36m(TaskRunner pid=1677145)[0m                                                   'max_user_turns': None,
+[36m(TaskRunner pid=1677145)[0m                                                   'tokenization_sanity_check_mode': 'strict',
+[36m(TaskRunner pid=1677145)[0m                                                   'tool_config_path': None,
+[36m(TaskRunner pid=1677145)[0m                                                   'use_inference_chat_template': False},
+[36m(TaskRunner pid=1677145)[0m                                    'n': 8,
+[36m(TaskRunner pid=1677145)[0m                                    'name': 'vllm',
+[36m(TaskRunner pid=1677145)[0m                                    'profiler': {'all_ranks': False,
+[36m(TaskRunner pid=1677145)[0m                                                 'discrete': False,
+[36m(TaskRunner pid=1677145)[0m                                                 'ranks': None},
+[36m(TaskRunner pid=1677145)[0m                                    'prompt_length': 1024,
+[36m(TaskRunner pid=1677145)[0m                                    'response_length': 3072,
+[36m(TaskRunner pid=1677145)[0m                                    'temperature': 1.0,
+[36m(TaskRunner pid=1677145)[0m                                    'tensor_model_parallel_size': 2,
+[36m(TaskRunner pid=1677145)[0m                                    'top_k': -1,
+[36m(TaskRunner pid=1677145)[0m                                    'top_p': 1,
+[36m(TaskRunner pid=1677145)[0m                                    'use_fire_sampling': False,
+[36m(TaskRunner pid=1677145)[0m                                    'val_kwargs': {'do_sample': False,
+[36m(TaskRunner pid=1677145)[0m                                                   'n': 1,
+[36m(TaskRunner pid=1677145)[0m                                                   'temperature': 0,
+[36m(TaskRunner pid=1677145)[0m                                                   'top_k': -1,
+[36m(TaskRunner pid=1677145)[0m                                                   'top_p': 1.0}}},
+[36m(TaskRunner pid=1677145)[0m  'algorithm': {'adv_estimator': 'grpo',
+[36m(TaskRunner pid=1677145)[0m                'gamma': 1.0,
+[36m(TaskRunner pid=1677145)[0m                'kl_ctrl': {'horizon': 10000,
+[36m(TaskRunner pid=1677145)[0m                            'kl_coef': 0.001,
+[36m(TaskRunner pid=1677145)[0m                            'target_kl': 0.1,
+[36m(TaskRunner pid=1677145)[0m                            'type': 'fixed'},
+[36m(TaskRunner pid=1677145)[0m                'kl_penalty': 'kl',
+[36m(TaskRunner pid=1677145)[0m                'lam': 1.0,
+[36m(TaskRunner pid=1677145)[0m                'norm_adv_by_std_in_grpo': True,
+[36m(TaskRunner pid=1677145)[0m                'pf_ppo': {'reweight_method': 'pow', 'weight_pow': 2.0},
+[36m(TaskRunner pid=1677145)[0m                'use_kl_in_reward': False,
+[36m(TaskRunner pid=1677145)[0m                'use_pf_ppo': False},
+[36m(TaskRunner pid=1677145)[0m  'critic': {'checkpoint': {'load_contents': ['model', 'optimizer', 'extra'],
+[36m(TaskRunner pid=1677145)[0m                            'save_contents': ['model', 'optimizer', 'extra']},
+[36m(TaskRunner pid=1677145)[0m             'cliprange_value': 0.5,
+[36m(TaskRunner pid=1677145)[0m             'forward_max_token_len_per_gpu': 32768,
+[36m(TaskRunner pid=1677145)[0m             'forward_micro_batch_size': None,
+[36m(TaskRunner pid=1677145)[0m             'forward_micro_batch_size_per_gpu': None,
+[36m(TaskRunner pid=1677145)[0m             'grad_clip': 1.0,
+[36m(TaskRunner pid=1677145)[0m             'loss_agg_mode': 'token-mean',
+[36m(TaskRunner pid=1677145)[0m             'model': {'enable_activation_offload': False,
+[36m(TaskRunner pid=1677145)[0m                       'enable_gradient_checkpointing': True,
+[36m(TaskRunner pid=1677145)[0m                       'external_lib': None,
+[36m(TaskRunner pid=1677145)[0m                       'fsdp_config': {'forward_prefetch': False,
+[36m(TaskRunner pid=1677145)[0m                                       'fsdp_size': -1,
+[36m(TaskRunner pid=1677145)[0m                                       'offload_policy': False,
+[36m(TaskRunner pid=1677145)[0m                                       'optimizer_offload': False,
+[36m(TaskRunner pid=1677145)[0m                                       'param_offload': False,
+[36m(TaskRunner pid=1677145)[0m                                       'reshard_after_forward': True,
+[36m(TaskRunner pid=1677145)[0m                                       'wrap_policy': {'min_num_params': 0}},
+[36m(TaskRunner pid=1677145)[0m                       'lora_alpha': 16,
+[36m(TaskRunner pid=1677145)[0m                       'lora_rank': 0,
+[36m(TaskRunner pid=1677145)[0m                       'override_config': {},
+[36m(TaskRunner pid=1677145)[0m                       'path': '~/models/deepseek-llm-7b-chat',
+[36m(TaskRunner pid=1677145)[0m                       'target_modules': 'all-linear',
+[36m(TaskRunner pid=1677145)[0m                       'tokenizer_path': '/obs/pretrained_models/Qwen/Qwen2.5-Math-1.5B',
+[36m(TaskRunner pid=1677145)[0m                       'trust_remote_code': False,
+[36m(TaskRunner pid=1677145)[0m                       'use_remove_padding': False,
+[36m(TaskRunner pid=1677145)[0m                       'use_shm': False},
+[36m(TaskRunner pid=1677145)[0m             'optim': {'lr': 1e-05,
+[36m(TaskRunner pid=1677145)[0m                       'lr_warmup_steps_ratio': 0.0,
+[36m(TaskRunner pid=1677145)[0m                       'min_lr_ratio': None,
+[36m(TaskRunner pid=1677145)[0m                       'total_training_steps': -1,
+[36m(TaskRunner pid=1677145)[0m                       'warmup_style': 'constant',
+[36m(TaskRunner pid=1677145)[0m                       'weight_decay': 0.01},
+[36m(TaskRunner pid=1677145)[0m             'ppo_epochs': 1,
+[36m(TaskRunner pid=1677145)[0m             'ppo_max_token_len_per_gpu': 32768,
+[36m(TaskRunner pid=1677145)[0m             'ppo_micro_batch_size': None,
+[36m(TaskRunner pid=1677145)[0m             'ppo_micro_batch_size_per_gpu': None,
+[36m(TaskRunner pid=1677145)[0m             'ppo_mini_batch_size': 32,
+[36m(TaskRunner pid=1677145)[0m             'profiler': {'all_ranks': False, 'discrete': False, 'ranks': None},
+[36m(TaskRunner pid=1677145)[0m             'rollout_n': 8,
+[36m(TaskRunner pid=1677145)[0m             'shuffle': False,
+[36m(TaskRunner pid=1677145)[0m             'strategy': 'fsdp',
+[36m(TaskRunner pid=1677145)[0m             'ulysses_sequence_parallel_size': 1,
+[36m(TaskRunner pid=1677145)[0m             'use_dynamic_bsz': False},
+[36m(TaskRunner pid=1677145)[0m  'custom_reward_function': {'name': 'compute_score', 'path': None},
+[36m(TaskRunner pid=1677145)[0m  'data': {'custom_cls': {'name': None, 'path': None},
+[36m(TaskRunner pid=1677145)[0m           'filter_overlong_prompts': True,
+[36m(TaskRunner pid=1677145)[0m           'filter_overlong_prompts_workers': 1,
+[36m(TaskRunner pid=1677145)[0m           'image_key': 'images',
+[36m(TaskRunner pid=1677145)[0m           'max_prompt_length': 1024,
+[36m(TaskRunner pid=1677145)[0m           'max_response_length': 3072,
+[36m(TaskRunner pid=1677145)[0m           'prompt_key': 'prompt',
+[36m(TaskRunner pid=1677145)[0m           'return_full_prompt': False,
+[36m(TaskRunner pid=1677145)[0m           'return_raw_chat': False,
+[36m(TaskRunner pid=1677145)[0m           'return_raw_input_ids': False,
+[36m(TaskRunner pid=1677145)[0m           'reward_fn_key': 'data_source',
+[36m(TaskRunner pid=1677145)[0m           'shuffle': True,
+[36m(TaskRunner pid=1677145)[0m           'tokenizer': None,
+[36m(TaskRunner pid=1677145)[0m           'train_batch_size': 64,
+[36m(TaskRunner pid=1677145)[0m           'train_files': 'datasets/gsm8k/Qwen2.5-Math-1.5B/hard_8.parquet',
+[36m(TaskRunner pid=1677145)[0m           'truncation': 'error',
+[36m(TaskRunner pid=1677145)[0m           'trust_remote_code': False,
+[36m(TaskRunner pid=1677145)[0m           'use_shm': False,
+[36m(TaskRunner pid=1677145)[0m           'val_batch_size': None,
+[36m(TaskRunner pid=1677145)[0m           'val_files': 'datasets/gsm8k/test.parquet',
+[36m(TaskRunner pid=1677145)[0m           'validation_shuffle': False,
+[36m(TaskRunner pid=1677145)[0m           'video_key': 'videos'},
+[36m(TaskRunner pid=1677145)[0m  'ray_init': {'num_cpus': None, 'timeline_json_file': None},
+[36m(TaskRunner pid=1677145)[0m  'reward_model': {'enable': False,
+[36m(TaskRunner pid=1677145)[0m                   'forward_max_token_len_per_gpu': 32768,
+[36m(TaskRunner pid=1677145)[0m                   'launch_reward_fn_async': False,
+[36m(TaskRunner pid=1677145)[0m                   'max_length': None,
+[36m(TaskRunner pid=1677145)[0m                   'micro_batch_size': None,
+[36m(TaskRunner pid=1677145)[0m                   'micro_batch_size_per_gpu': None,
+[36m(TaskRunner pid=1677145)[0m                   'model': {'external_lib': None,
+[36m(TaskRunner pid=1677145)[0m                             'fsdp_config': {'forward_prefetch': False,
+[36m(TaskRunner pid=1677145)[0m                                             'fsdp_size': -1,
+[36m(TaskRunner pid=1677145)[0m                                             'param_offload': False,
+[36m(TaskRunner pid=1677145)[0m                                             'reshard_after_forward': True,
+[36m(TaskRunner pid=1677145)[0m                                             'wrap_policy': {'min_num_params': 0}},
+[36m(TaskRunner pid=1677145)[0m                             'input_tokenizer': '/obs/pretrained_models/Qwen/Qwen2.5-Math-1.5B',
+[36m(TaskRunner pid=1677145)[0m                             'path': '~/models/FsfairX-LLaMA3-RM-v0.1',
+[36m(TaskRunner pid=1677145)[0m                             'trust_remote_code': False,
+[36m(TaskRunner pid=1677145)[0m                             'use_fused_kernels': False,
+[36m(TaskRunner pid=1677145)[0m                             'use_remove_padding': False,
+[36m(TaskRunner pid=1677145)[0m                             'use_shm': False},
+[36m(TaskRunner pid=1677145)[0m                   'profiler': {'all_ranks': False,
+[36m(TaskRunner pid=1677145)[0m                                'discrete': False,
+[36m(TaskRunner pid=1677145)[0m                                'ranks': None},
+[36m(TaskRunner pid=1677145)[0m                   'reward_manager': 'naive',
+[36m(TaskRunner pid=1677145)[0m                   'sandbox_fusion': {'max_concurrent': 64,
+[36m(TaskRunner pid=1677145)[0m                                      'memory_limit_mb': 1024,
+[36m(TaskRunner pid=1677145)[0m                                      'url': None},
+[36m(TaskRunner pid=1677145)[0m                   'strategy': 'fsdp',
+[36m(TaskRunner pid=1677145)[0m                   'ulysses_sequence_parallel_size': 1,
+[36m(TaskRunner pid=1677145)[0m                   'use_dynamic_bsz': False},
+[36m(TaskRunner pid=1677145)[0m  'trainer': {'balance_batch': True,
+[36m(TaskRunner pid=1677145)[0m              'base_format': False,
+[36m(TaskRunner pid=1677145)[0m              'controller_nsight_options': {'cuda-graph-trace': 'graph',
+[36m(TaskRunner pid=1677145)[0m                                            'cuda-memory-usage': 'true',
+[36m(TaskRunner pid=1677145)[0m                                            'trace': 'cuda,nvtx,cublas,ucx'},
+[36m(TaskRunner pid=1677145)[0m              'correctness': False,
+[36m(TaskRunner pid=1677145)[0m              'critic_warmup': 0,
+[36m(TaskRunner pid=1677145)[0m              'default_hdfs_dir': None,
+[36m(TaskRunner pid=1677145)[0m              'default_local_dir': 'checkpoints/grpo/hard_8_gsm8k_Qwen2.5-Math-1.5B',
+[36m(TaskRunner pid=1677145)[0m              'del_local_ckpt_after_load': False,
+[36m(TaskRunner pid=1677145)[0m              'device': 'cuda',
+[36m(TaskRunner pid=1677145)[0m              'entropy': {'correctness': False,
+[36m(TaskRunner pid=1677145)[0m                          'enabled': False,
+[36m(TaskRunner pid=1677145)[0m                          'minimization': True},
+[36m(TaskRunner pid=1677145)[0m              'experiment_name': 'grpo_hard_8_gsm8k_Qwen2.5-Math-1.5B',
+[36m(TaskRunner pid=1677145)[0m              'length': False,
+[36m(TaskRunner pid=1677145)[0m              'log_val_generations': 0,
+[36m(TaskRunner pid=1677145)[0m              'logger': ['console', 'wandb'],
+[36m(TaskRunner pid=1677145)[0m              'max_actor_ckpt_to_keep': None,
+[36m(TaskRunner pid=1677145)[0m              'max_critic_ckpt_to_keep': None,
+[36m(TaskRunner pid=1677145)[0m              'n_gpus_per_node': 4,
+[36m(TaskRunner pid=1677145)[0m              'nnodes': 1,
+[36m(TaskRunner pid=1677145)[0m              'profile_steps': None,
+[36m(TaskRunner pid=1677145)[0m              'project_name': 'verl',
+[36m(TaskRunner pid=1677145)[0m              'ray_wait_register_center_timeout': 300,
+[36m(TaskRunner pid=1677145)[0m              'resume_from_path': None,
+[36m(TaskRunner pid=1677145)[0m              'resume_mode': 'auto',
+[36m(TaskRunner pid=1677145)[0m              'rollout_data_dir': None,
+[36m(TaskRunner pid=1677145)[0m              'save_freq': -1,
+[36m(TaskRunner pid=1677145)[0m              'test_freq': 10,
+[36m(TaskRunner pid=1677145)[0m              'total_epochs': 1,
+[36m(TaskRunner pid=1677145)[0m              'total_training_steps': None,
+[36m(TaskRunner pid=1677145)[0m              'val_before_train': True,
+[36m(TaskRunner pid=1677145)[0m              'val_only': False,
+[36m(TaskRunner pid=1677145)[0m              'validation_data_dir': 'checkpoints/grpo/hard_8_gsm8k_Qwen2.5-Math-1.5B/validation',
+[36m(TaskRunner pid=1677145)[0m              'worker_nsight_options': {'capture-range': 'cudaProfilerApi',
+[36m(TaskRunner pid=1677145)[0m                                        'capture-range-end': None,
+[36m(TaskRunner pid=1677145)[0m                                        'cuda-graph-trace': 'graph',
+[36m(TaskRunner pid=1677145)[0m                                        'cuda-memory-usage': 'true',
+[36m(TaskRunner pid=1677145)[0m                                        'kill': 'none',
+[36m(TaskRunner pid=1677145)[0m                                        'trace': 'cuda,nvtx,cublas,ucx'}}}
+[33m(raylet)[0m [2025-07-04 22:32:55,570 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.12899 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[36m(TaskRunner pid=1677145)[0m INFO:2025-07-04 22:33:02,290:PyTorch version 2.6.0+cu124 available.
+[36m(TaskRunner pid=1677145)[0m Using dataset class: RLHFDataset
+[33m(raylet)[0m [2025-07-04 22:33:05,575 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.12894 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[36m(TaskRunner pid=1677145)[0m Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 453 examples [00:00, 25412.54 examples/s]
+[36m(TaskRunner pid=1677145)[0m dataset len: 453
+[36m(TaskRunner pid=1677145)[0m Filtering prompts longer than 1024 tokens:   0%|          | 0/453 [00:00<?, ? examples/s]
+[36m(TaskRunner pid=1677145)[0m Filtering prompts longer than 1024 tokens: 100%|██████████| 453/453 [00:00<00:00, 2965.06 examples/s]Filtering prompts longer than 1024 tokens: 100%|██████████| 453/453 [00:00<00:00, 2561.41 examples/s]
+[36m(TaskRunner pid=1677145)[0m filter dataset len: 453
+[36m(TaskRunner pid=1677145)[0m Using dataset class: RLHFDataset
+[36m(TaskRunner pid=1677145)[0m Filtering prompts longer than 1024 tokens:   0%|          | 0/1319 [00:00<?, ? examples/s]
+[36m(TaskRunner pid=1677145)[0m dataset len: 1319
+[36m(TaskRunner pid=1677145)[0m Filtering prompts longer than 1024 tokens:  76%|███████▌  | 1000/1319 [00:00<00:00, 3600.35 examples/s]
+[36m(TaskRunner pid=1677145)[0m Filtering prompts longer than 1024 tokens: 100%|██████████| 1319/1319 [00:00<00:00, 3397.53 examples/s]
+[36m(TaskRunner pid=1677145)[0m filter dataset len: 1319
+[36m(TaskRunner pid=1677145)[0m [validate_config] All configuration checks passed successfully!
+[36m(TaskRunner pid=1677145)[0m DeprecationWarning: `ray.state.available_resources_per_node` is a private attribute and access will be removed in a future Ray version.
+[36m(TaskRunner pid=1677145)[0m Size of train dataloader: 7, Size of val dataloader: 1
+[36m(TaskRunner pid=1677145)[0m Total training steps: 7
+[36m(TaskRunner pid=1677145)[0m colocated worker base class <class 'verl.single_controller.base.worker.Worker'>
+[36m(TaskRunner pid=1677145)[0m WARNING:2025-07-04 22:33:10,350:Waiting for register center actor gHlwqp_register_center to be ready. Elapsed time: 0 seconds out of 300 seconds.
+[36m(pid=1686625)[0m /obs/conda_envs/verl/lib/python3.11/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+[36m(pid=1686625)[0m   warnings.warn(
+[33m(raylet)[0m [2025-07-04 22:33:15,581 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.12877 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[36m(pid=1686625)[0m /obs/conda_envs/verl/lib/python3.11/site-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+[36m(pid=1686625)[0m   warnings.warn(
+[33m(raylet)[0m [2025-07-04 22:33:25,586 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.12856 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[36m(pid=1687312)[0m /obs/conda_envs/verl/lib/python3.11/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+[36m(pid=1687312)[0m   warnings.warn(
+[36m(pid=1687312)[0m /obs/conda_envs/verl/lib/python3.11/site-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+[33m(raylet)[0m [2025-07-04 22:33:35,591 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.12832 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[36m(pid=1687310)[0m /obs/conda_envs/verl/lib/python3.11/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml[32m [repeated 2x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+[36m(pid=1687310)[0m   warnings.warn([32m [repeated 5x across cluster][0m
+[36m(pid=1687310)[0m /obs/conda_envs/verl/lib/python3.11/site-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.[32m [repeated 2x across cluster][0m
+[36m(WorkerDict pid=1686625)[0m Model config after override: Qwen2Config {
+[36m(WorkerDict pid=1686625)[0m   "architectures": [
+[36m(WorkerDict pid=1686625)[0m     "Qwen2ForCausalLM"
+[36m(WorkerDict pid=1686625)[0m   ],
+[36m(WorkerDict pid=1686625)[0m   "attention_dropout": 0.0,
+[36m(WorkerDict pid=1686625)[0m   "eos_token_id": 151643,
+[36m(WorkerDict pid=1686625)[0m   "hidden_act": "silu",
+[36m(WorkerDict pid=1686625)[0m   "hidden_size": 1536,
+[36m(WorkerDict pid=1686625)[0m   "initializer_range": 0.02,
+[36m(WorkerDict pid=1686625)[0m   "intermediate_size": 8960,
+[36m(WorkerDict pid=1686625)[0m   "max_position_embeddings": 4096,
+[36m(WorkerDict pid=1686625)[0m   "max_window_layers": 21,
+[36m(WorkerDict pid=1686625)[0m   "model_type": "qwen2",
+[36m(WorkerDict pid=1686625)[0m   "num_attention_heads": 12,
+[36m(WorkerDict pid=1686625)[0m   "num_hidden_layers": 28,
+[36m(WorkerDict pid=1686625)[0m   "num_key_value_heads": 2,
+[36m(WorkerDict pid=1686625)[0m   "pad_token_id": 151643,
+[36m(WorkerDict pid=1686625)[0m   "rms_norm_eps": 1e-06,
+[36m(WorkerDict pid=1686625)[0m   "rope_scaling": null,
+[36m(WorkerDict pid=1686625)[0m   "rope_theta": 10000,
+[36m(WorkerDict pid=1686625)[0m   "sliding_window": 4096,
+[36m(WorkerDict pid=1686625)[0m   "tie_word_embeddings": true,
+[36m(WorkerDict pid=1686625)[0m   "torch_dtype": "bfloat16",
+[36m(WorkerDict pid=1686625)[0m   "transformers_version": "4.52.4",
+[36m(WorkerDict pid=1686625)[0m   "use_cache": true,
+[36m(WorkerDict pid=1686625)[0m   "use_mrope": false,
+[36m(WorkerDict pid=1686625)[0m   "use_sliding_window": false,
+[36m(WorkerDict pid=1686625)[0m   "vocab_size": 151936
+[36m(WorkerDict pid=1686625)[0m }
+[36m(WorkerDict pid=1686625)[0m 
+[36m(WorkerDict pid=1686625)[0m You are attempting to use Flash Attention 2.0 with a model not initialized on GPU. Make sure to move the model to GPU after initializing it on CPU with `model.to('cuda')`.
+[33m(raylet)[0m [2025-07-04 22:33:45,596 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.12738 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[36m(WorkerDict pid=1686625)[0m None
+[36m(WorkerDict pid=1686625)[0m Monkey patch _flash_attention_forward in transformers.integrations.flash_attention
+[36m(WorkerDict pid=1686625)[0m Skipping monkey patch for Qwen2ForCausalLM as use_fused_kernels is False or fused_kernels_backend is torch
+[36m(WorkerDict pid=1686625)[0m Qwen2ForCausalLM contains 1.54B parameters
+[36m(WorkerDict pid=1686625)[0m wrap_policy: functools.partial(<function _or_policy at 0x7f5e3707cd60>, policies=[functools.partial(<function transformer_auto_wrap_policy at 0x7f5e3707cc20>, transformer_layer_cls={<class 'transformers.models.qwen2.modeling_qwen2.Qwen2DecoderLayer'>})])
+[36m(WorkerDict pid=1686625)[0m NCCL version 2.21.5+cuda12.4
+[36m(WorkerDict pid=1686625)[0m Actor use_remove_padding=True
+[36m(WorkerDict pid=1686625)[0m Actor use_fused_kernels=False
+[36m(WorkerDict pid=1686625)[0m Model config after override: Qwen2Config {
+[36m(WorkerDict pid=1686625)[0m   "architectures": [
+[36m(WorkerDict pid=1686625)[0m     "Qwen2ForCausalLM"
+[36m(WorkerDict pid=1686625)[0m   ],
+[36m(WorkerDict pid=1686625)[0m   "attention_dropout": 0.0,
+[36m(WorkerDict pid=1686625)[0m   "eos_token_id": 151643,
+[36m(WorkerDict pid=1686625)[0m   "hidden_act": "silu",
+[36m(WorkerDict pid=1686625)[0m   "hidden_size": 1536,
+[36m(WorkerDict pid=1686625)[0m   "initializer_range": 0.02,
+[36m(WorkerDict pid=1686625)[0m   "intermediate_size": 8960,
+[36m(WorkerDict pid=1686625)[0m   "max_position_embeddings": 4096,
+[36m(WorkerDict pid=1686625)[0m   "max_window_layers": 21,
+[36m(WorkerDict pid=1686625)[0m   "model_type": "qwen2",
+[36m(WorkerDict pid=1686625)[0m   "num_attention_heads": 12,
+[36m(WorkerDict pid=1686625)[0m   "num_hidden_layers": 28,
+[36m(WorkerDict pid=1686625)[0m   "num_key_value_heads": 2,
+[36m(WorkerDict pid=1686625)[0m   "pad_token_id": 151643,
+[36m(WorkerDict pid=1686625)[0m   "rms_norm_eps": 1e-06,
+[36m(WorkerDict pid=1686625)[0m   "rope_scaling": null,
+[36m(WorkerDict pid=1686625)[0m   "rope_theta": 10000,
+[36m(WorkerDict pid=1686625)[0m   "sliding_window": 4096,
+[36m(WorkerDict pid=1686625)[0m   "tie_word_embeddings": true,
+[36m(WorkerDict pid=1686625)[0m   "torch_dtype": "bfloat16",
+[36m(WorkerDict pid=1686625)[0m   "transformers_version": "4.52.4",
+[36m(WorkerDict pid=1686625)[0m   "use_cache": true,
+[36m(WorkerDict pid=1686625)[0m   "use_mrope": false,
+[36m(WorkerDict pid=1686625)[0m   "use_sliding_window": false,
+[36m(WorkerDict pid=1686625)[0m   "vocab_size": 151936
+[36m(WorkerDict pid=1686625)[0m }
+[36m(WorkerDict pid=1686625)[0m 
+[36m(WorkerDict pid=1687310)[0m None[32m [repeated 3x across cluster][0m
+[36m(WorkerDict pid=1687310)[0m Monkey patch _flash_attention_forward in transformers.integrations.flash_attention[32m [repeated 3x across cluster][0m
+[36m(WorkerDict pid=1687310)[0m Skipping monkey patch for Qwen2ForCausalLM as use_fused_kernels is False or fused_kernels_backend is torch[32m [repeated 3x across cluster][0m
+[36m(WorkerDict pid=1686625)[0m Flash Attention 2.0 only supports torch.float16 and torch.bfloat16 dtypes, but the current dype in Qwen2ForCausalLM is torch.float32. You should run training or inference using Automatic Mixed-Precision via the `with torch.autocast(device_type='torch_device'):` decorator, or load the model with the `torch_dtype` argument. Example: `model = AutoModel.from_pretrained("openai/whisper-tiny", attn_implementation="flash_attention_2", torch_dtype=torch.float16)`
+[36m(WorkerDict pid=1687310)[0m You are attempting to use Flash Attention 2.0 with a model not initialized on GPU. Make sure to move the model to GPU after initializing it on CPU with `model.to('cuda')`.[32m [repeated 3x across cluster][0m
+[36m(WorkerDict pid=1686625)[0m /obs/conda_envs/verl/lib/python3.11/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+[36m(WorkerDict pid=1686625)[0m   warnings.warn(
+[36m(WorkerDict pid=1686625)[0m Qwen2ForCausalLM contains 1.54B parameters
+[36m(WorkerDict pid=1686625)[0m wrap_policy: functools.partial(<function _or_policy at 0x7f5e3707cd60>, policies=[functools.partial(<function transformer_auto_wrap_policy at 0x7f5e3707cc20>, transformer_layer_cls={<class 'transformers.models.qwen2.modeling_qwen2.Qwen2DecoderLayer'>})])
+[36m(WorkerDict pid=1686625)[0m Total steps: 7, num_warmup_steps: 0
+[36m(WorkerDict pid=1686625)[0m Actor use_remove_padding=True
+[36m(WorkerDict pid=1686625)[0m Actor use_fused_kernels=False
+[33m(raylet)[0m [2025-07-04 22:33:55,604 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.12727 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[36m(WorkerDict pid=1687310)[0m Flash Attention 2.0 only supports torch.float16 and torch.bfloat16 dtypes, but the current dype in Qwen2ForCausalLM is torch.float32. You should run training or inference using Automatic Mixed-Precision via the `with torch.autocast(device_type='torch_device'):` decorator, or load the model with the `torch_dtype` argument. Example: `model = AutoModel.from_pretrained("openai/whisper-tiny", attn_implementation="flash_attention_2", torch_dtype=torch.float16)`[32m [repeated 3x across cluster][0m
+[36m(WorkerDict pid=1687310)[0m /obs/conda_envs/verl/lib/python3.11/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml[32m [repeated 3x across cluster][0m
+[36m(WorkerDict pid=1687310)[0m   warnings.warn([32m [repeated 3x across cluster][0m
+[33m(raylet)[0m [2025-07-04 22:34:05,610 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.12708 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[36m(WorkerDict pid=1686625)[0m WARNING 07-04 22:34:10 [cuda.py:96] To see benefits of async output processing, enable CUDA graph. Since, enforce-eager is enabled, async output processor cannot be used
+[36m(WorkerDict pid=1687310)[0m Monkey patch _flash_attention_forward in transformers.integrations.flash_attention[32m [repeated 4x across cluster][0m
+[36m(WorkerDict pid=1687310)[0m Skipping monkey patch for Qwen2ForCausalLM as use_fused_kernels is False or fused_kernels_backend is torch[32m [repeated 4x across cluster][0m
+[36m(WorkerDict pid=1686625)[0m WARNING 07-04 22:34:11 [utils.py:2413] Methods determine_num_available_blocks,device_config,get_cache_block_size_bytes,initialize_cache not implemented in <vllm.v1.worker.gpu_worker.Worker object at 0x7f5c3df29fd0>
+[36m(WorkerDict pid=1687312)[0m NCCL version 2.21.5+cuda12.4
+[36m(WorkerDict pid=1686625)[0m WARNING 07-04 22:34:12 [topk_topp_sampler.py:69] FlashInfer is not available. Falling back to the PyTorch-native implementation of top-p & top-k sampling. For the best performance, please install FlashInfer.
+[33m(raylet)[0m [2025-07-04 22:34:15,616 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.12714 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[36m(WorkerDict pid=1686625)[0m kwargs: {'n': 8, 'logprobs': 0, 'max_tokens': 3072, 'detokenize': False, 'temperature': 1.0, 'top_k': -1, 'top_p': 1, 'ignore_eos': False}
+[36m(WorkerDict pid=1687310)[0m WARNING 07-04 22:34:10 [cuda.py:96] To see benefits of async output processing, enable CUDA graph. Since, enforce-eager is enabled, async output processor cannot be used[32m [repeated 3x across cluster][0m
+[36m(WorkerDict pid=1687310)[0m WARNING 07-04 22:34:11 [utils.py:2413] Methods determine_num_available_blocks,device_config,get_cache_block_size_bytes,initialize_cache not implemented in <vllm.v1.worker.gpu_worker.Worker object at 0x7f6efc1c19d0>[32m [repeated 3x across cluster][0m
+[36m(WorkerDict pid=1687312)[0m WARNING 07-04 22:34:13 [topk_topp_sampler.py:69] FlashInfer is not available. Falling back to the PyTorch-native implementation of top-p & top-k sampling. For the best performance, please install FlashInfer.[32m [repeated 3x across cluster][0m
+[36m(WorkerDict pid=1686625)[0m /obs/conda_envs/verl/lib/python3.11/site-packages/torch/distributed/fsdp/fully_sharded_data_parallel.py:690: FutureWarning: FSDP.state_dict_type() and FSDP.set_state_dict_type() are being deprecated. Please use APIs, get_state_dict() and set_state_dict(), which can support different parallelisms, FSDP1, FSDP2, DDP. API doc: https://pytorch.org/docs/stable/distributed.checkpoint.html#torch.distributed.checkpoint.state_dict.get_state_dict .Tutorial: https://pytorch.org/tutorials/recipes/distributed_checkpoint_recipe.html .
+[36m(WorkerDict pid=1686625)[0m   warnings.warn(
+[36m(TaskRunner pid=1677145)[0m wandb: Currently logged in as: zjj1423115494 (bjtu-jiajun) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+[36m(TaskRunner pid=1677145)[0m wandb: creating run
+[36m(TaskRunner pid=1677145)[0m wandb: Tracking run with wandb version 0.20.1
+[36m(TaskRunner pid=1677145)[0m wandb: Run data is saved locally in /obs/users/jiajun/verl/wandb/run-20250704_223423-lv0cxu8r
+[36m(TaskRunner pid=1677145)[0m wandb: Run `wandb offline` to turn off syncing.
+[36m(TaskRunner pid=1677145)[0m wandb: Syncing run grpo_hard_8_gsm8k_Qwen2.5-Math-1.5B
+[36m(TaskRunner pid=1677145)[0m wandb: ⭐️ View project at https://wandb.ai/bjtu-jiajun/verl
+[36m(TaskRunner pid=1677145)[0m wandb: 🚀 View run at https://wandb.ai/bjtu-jiajun/verl/runs/lv0cxu8r
+[33m(raylet)[0m [2025-07-04 22:34:25,622 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.12703 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[36m(TaskRunner pid=1677145)[0m Checkpoint tracker file does not exist: /obs/users/jiajun/verl/checkpoints/grpo/hard_8_gsm8k_Qwen2.5-Math-1.5B/latest_checkpointed_iteration.txt
+[36m(TaskRunner pid=1677145)[0m Training from scratch
+[36m(TaskRunner pid=1677145)[0m test_gen_batch meta info: {'eos_token_id': 151643, 'pad_token_id': 151643, 'recompute_log_prob': False, 'do_sample': False, 'validate': True}
+[36m(WorkerDict pid=1687312)[0m /obs/conda_envs/verl/lib/python3.11/site-packages/torch/distributed/fsdp/fully_sharded_data_parallel.py:690: FutureWarning: FSDP.state_dict_type() and FSDP.set_state_dict_type() are being deprecated. Please use APIs, get_state_dict() and set_state_dict(), which can support different parallelisms, FSDP1, FSDP2, DDP. API doc: https://pytorch.org/docs/stable/distributed.checkpoint.html#torch.distributed.checkpoint.state_dict.get_state_dict .Tutorial: https://pytorch.org/tutorials/recipes/distributed_checkpoint_recipe.html .[32m [repeated 3x across cluster][0m
+[36m(WorkerDict pid=1687312)[0m   warnings.warn([32m [repeated 3x across cluster][0m
+[33m(raylet)[0m [2025-07-04 22:34:35,628 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.12688 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:34:45,635 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.12509 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:34:55,641 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.12504 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:35:05,647 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.125 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:35:15,652 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.1249 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[36m(TaskRunner pid=1677145)[0m validation generation end
+[36m(WorkerDict pid=1687312)[0m kwargs: {'n': 8, 'logprobs': 0, 'max_tokens': 3072, 'detokenize': False, 'temperature': 1.0, 'top_k': -1, 'top_p': 1, 'ignore_eos': False}[32m [repeated 3x across cluster][0m
+[36m(TaskRunner pid=1677145)[0m [prompt] system
+[36m(TaskRunner pid=1677145)[0m Please reason step by step, and put your final answer within \boxed{}.
+[36m(TaskRunner pid=1677145)[0m user
+[36m(TaskRunner pid=1677145)[0m Janet’s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every day with four. She sells the remainder at the farmers' market daily for $2 per fresh duck egg. How much in dollars does she make every day at the farmers' market? Let's think step by step and output the final answer after "####".
+[36m(TaskRunner pid=1677145)[0m assistant
+[36m(TaskRunner pid=1677145)[0m 
+[36m(TaskRunner pid=1677145)[0m [response] Janet's ducks lay 16 eggs per day. She eats 3 eggs for breakfast every morning and bakes 4 eggs for her friends every day. The remaining eggs are sold at the farmers' market for $2 per egg. We need to calculate how much she makes every day at the farmers' market.
+[36m(TaskRunner pid=1677145)[0m 
+[36m(TaskRunner pid=1677145)[0m 1. Calculate the number of eggs left after breakfast and baking.
+[36m(TaskRunner pid=1677145)[0m 2. Calculate the total revenue from selling the remaining eggs.
+[36m(TaskRunner pid=1677145)[0m 
+[36m(TaskRunner pid=1677145)[0m Let's break it down:
+[36m(TaskRunner pid=1677145)[0m 
+[36m(TaskRunner pid=1677145)[0m 1. Eggs laid per day: 16
+[36m(TaskRunner pid=1677145)[0m 2. Eggs eaten for breakfast per day: 3
+[36m(TaskRunner pid=1677145)[0m 3. Eggs baked for friends per day: 4
+[36m(TaskRunner pid=1677145)[0m 4. Remaining eggs per day: \(16 - 3 - 4 = 9\)
+[36m(TaskRunner pid=1677145)[0m 5. Price per egg: $2
+[36m(TaskRunner pid=1677145)[0m 6. Total revenue per day: \(9 \times 2 = 18\)
+[36m(TaskRunner pid=1677145)[0m 
+[36m(TaskRunner pid=1677145)[0m Now, let's write the Python code to confirm this calculation.
+[36m(TaskRunner pid=1677145)[0m ```python
+[36m(TaskRunner pid=1677145)[0m # Given values
+[36m(TaskRunner pid=1677145)[0m eggs_laid_per_day = 16
+[36m(TaskRunner pid=1677145)[0m eggs_eaten_for_breakfast_per_day = 3
+[36m(TaskRunner pid=1677145)[0m eggs_baked_for_friends_per_day = 4
+[36m(TaskRunner pid=1677145)[0m price_per_egg = 2
+[36m(TaskRunner pid=1677145)[0m 
+[36m(TaskRunner pid=1677145)[0m # Calculate the remaining eggs per day
+[36m(TaskRunner pid=1677145)[0m remaining_eggs_per_day = eggs_laid_per_day - eggs_eaten_for_breakfast_per_day - eggs_baked_for_friends_per_day
+[36m(TaskRunner pid=1677145)[0m 
+[36m(TaskRunner pid=1677145)[0m # Calculate the total revenue per day
+[36m(TaskRunner pid=1677145)[0m total_revenue_per_day = remaining_eggs_per_day * price_per_egg
+[36m(TaskRunner pid=1677145)[0m 
+[36m(TaskRunner pid=1677145)[0m print(total_revenue_per_day)
+[36m(TaskRunner pid=1677145)[0m ```
+[36m(TaskRunner pid=1677145)[0m ```output
+[36m(TaskRunner pid=1677145)[0m 18
+[36m(TaskRunner pid=1677145)[0m ```
+[36m(TaskRunner pid=1677145)[0m The total revenue Janet makes every day at the farmers' market is \(\boxed{18}\) dollars.
+[36m(TaskRunner pid=1677145)[0m [ground_truth] 18
+[36m(TaskRunner pid=1677145)[0m [score] 0.0
+[36m(TaskRunner pid=1677145)[0m len reward_extra_infos_dict['reward']: 1319
+[36m(TaskRunner pid=1677145)[0m Training Progress:   0%|          | 0/7 [00:00<?, ?it/s]
+[36m(TaskRunner pid=1677145)[0m Dumped generations to checkpoints/grpo/hard_8_gsm8k_Qwen2.5-Math-1.5B/validation/0.jsonl
+[36m(TaskRunner pid=1677145)[0m ("Initial validation metrics: {'val-core/openai/gsm8k/reward/mean@1': "
+[36m(TaskRunner pid=1677145)[0m  "np.float64(0.0), 'val-core/openai/gsm8k/reward/pass@1': np.float64(0.0)}")
+[36m(TaskRunner pid=1677145)[0m step:0 - val-core/openai/gsm8k/reward/mean@1:0.000 - val-core/openai/gsm8k/reward/pass@1:0.000
+[33m(raylet)[0m [2025-07-04 22:35:25,659 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.12469 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:35:35,665 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.12455 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:35:45,671 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.12329 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:35:55,677 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.12325 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:36:05,684 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.1232 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:36:15,691 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.12311 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:36:25,698 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.12299 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:36:35,705 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.12284 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[36m(TaskRunner pid=1677145)[0m Training Progress:  14%|█▍        | 1/7 [01:16<07:36, 76.01s/it]
+[36m(TaskRunner pid=1677145)[0m step:1 - global_seqlen/min:86112.000 - global_seqlen/max:100144.000 - global_seqlen/minmax_diff:14032.000 - global_seqlen/balanced_min:92462.000 - global_seqlen/balanced_max:92462.000 - global_seqlen/mean:92462.000 - actor/entropy:0.914 - actor/kl_loss:0.000 - actor/kl_coef:0.001 - actor/pg_loss:0.000 - actor/pg_clipfrac:0.000 - actor/ppo_kl:0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.000 - perf/mfu/actor:0.227 - perf/max_memory_allocated_gb:51.484 - perf/max_memory_reserved_gb:63.143 - perf/cpu_memory_used_gb:90.587 - actor/lr:0.000 - training/global_step:1.000 - training/epoch:0.000 - critic/score/mean:0.000 - critic/score/max:0.000 - critic/score/min:0.000 - critic/rewards/mean:0.000 - critic/rewards/max:0.000 - critic/rewards/min:0.000 - critic/advantages/mean:0.000 - critic/advantages/max:0.000 - critic/advantages/min:0.000 - critic/returns/mean:0.000 - critic/returns/max:0.000 - critic/returns/min:0.000 - response_length/mean:616.578 - response_length/max:3072.000 - response_length/min:4.000 - response_length/clip_ratio:0.051 - prompt_length/mean:105.781 - prompt_length/max:170.000 - prompt_length/min:67.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:48.653 - timing_s/reshard:0.386 - timing_s/gen:49.993 - timing_s/reward:0.137 - timing_s/old_log_prob:4.697 - timing_s/ref:5.980 - timing_s/adv:0.018 - timing_s/update_actor:14.923 - timing_s/step:75.806 - timing_per_token_ms/gen:0.158 - timing_per_token_ms/update_actor:0.040 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/ref:0.016 - perf/total_num_tokens:369848.000 - perf/time_per_step:75.806 - perf/throughput:1219.717
+[33m(raylet)[0m [2025-07-04 22:36:45,712 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.12137 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:36:55,719 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.12133 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:37:05,726 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.12127 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:37:15,732 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11987 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:37:25,739 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11975 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:37:35,744 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11959 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:37:45,750 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11791 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[36m(TaskRunner pid=1677145)[0m Training Progress:  29%|██▊       | 2/7 [02:31<06:18, 75.73s/it]
+[36m(TaskRunner pid=1677145)[0m step:2 - global_seqlen/min:89384.000 - global_seqlen/max:102725.000 - global_seqlen/minmax_diff:13341.000 - global_seqlen/balanced_min:96185.000 - global_seqlen/balanced_max:96186.000 - global_seqlen/mean:96185.250 - actor/entropy:0.986 - actor/kl_loss:0.000 - actor/kl_coef:0.001 - actor/pg_loss:0.000 - actor/pg_clipfrac:0.000 - actor/ppo_kl:-0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.000 - perf/mfu/actor:0.249 - perf/max_memory_allocated_gb:51.484 - perf/max_memory_reserved_gb:63.143 - perf/cpu_memory_used_gb:84.010 - actor/lr:0.000 - training/global_step:2.000 - training/epoch:0.000 - critic/score/mean:0.000 - critic/score/max:0.000 - critic/score/min:0.000 - critic/rewards/mean:0.000 - critic/rewards/max:0.000 - critic/rewards/min:0.000 - critic/advantages/mean:0.000 - critic/advantages/max:0.000 - critic/advantages/min:0.000 - critic/returns/mean:0.000 - critic/returns/max:0.000 - critic/returns/min:0.000 - response_length/mean:634.291 - response_length/max:3072.000 - response_length/min:2.000 - response_length/clip_ratio:0.047 - prompt_length/mean:117.156 - prompt_length/max:237.000 - prompt_length/min:70.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:50.393 - timing_s/reshard:0.763 - timing_s/gen:53.262 - timing_s/reward:0.136 - timing_s/old_log_prob:3.735 - timing_s/ref:4.168 - timing_s/adv:0.025 - timing_s/update_actor:14.168 - timing_s/step:75.520 - timing_per_token_ms/gen:0.164 - timing_per_token_ms/update_actor:0.037 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/ref:0.011 - perf/total_num_tokens:384741.000 - perf/time_per_step:75.520 - perf/throughput:1273.647
+[33m(raylet)[0m [2025-07-04 22:37:55,756 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11784 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:38:05,762 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11778 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:38:15,768 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.1177 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:38:25,774 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11759 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:38:35,780 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11744 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:38:45,786 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11687 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:38:55,790 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11687 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:39:05,796 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11735 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[36m(TaskRunner pid=1677145)[0m Training Progress:  43%|████▎     | 3/7 [03:46<05:02, 75.57s/it]
+[36m(TaskRunner pid=1677145)[0m step:3 - global_seqlen/min:83872.000 - global_seqlen/max:113578.000 - global_seqlen/minmax_diff:29706.000 - global_seqlen/balanced_min:95335.000 - global_seqlen/balanced_max:95336.000 - global_seqlen/mean:95335.750 - actor/entropy:1.022 - actor/kl_loss:0.000 - actor/kl_coef:0.001 - actor/pg_loss:0.000 - actor/pg_clipfrac:0.000 - actor/ppo_kl:0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.000 - perf/mfu/actor:0.225 - perf/max_memory_allocated_gb:51.484 - perf/max_memory_reserved_gb:63.143 - perf/cpu_memory_used_gb:56.807 - actor/lr:0.000 - training/global_step:3.000 - training/epoch:0.000 - critic/score/mean:0.000 - critic/score/max:0.000 - critic/score/min:0.000 - critic/rewards/mean:0.000 - critic/rewards/max:0.000 - critic/rewards/min:0.000 - critic/advantages/mean:0.000 - critic/advantages/max:0.000 - critic/advantages/min:0.000 - critic/returns/mean:0.000 - critic/returns/max:0.000 - critic/returns/min:0.000 - response_length/mean:633.498 - response_length/max:3072.000 - response_length/min:3.000 - response_length/clip_ratio:0.051 - prompt_length/mean:111.312 - prompt_length/max:169.000 - prompt_length/min:73.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:48.770 - timing_s/reshard:0.664 - timing_s/gen:50.987 - timing_s/reward:0.133 - timing_s/old_log_prob:4.215 - timing_s/ref:4.378 - timing_s/adv:0.016 - timing_s/update_actor:15.592 - timing_s/step:75.349 - timing_per_token_ms/gen:0.157 - timing_per_token_ms/update_actor:0.041 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/ref:0.011 - perf/total_num_tokens:381343.000 - perf/time_per_step:75.349 - perf/throughput:1265.257
+[33m(raylet)[0m [2025-07-04 22:39:15,801 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11732 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:39:25,807 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11729 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:39:35,811 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11723 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:39:45,816 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11635 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:39:55,821 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11634 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:40:05,825 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11634 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:40:15,830 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11631 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[36m(TaskRunner pid=1677145)[0m Training Progress:  57%|█████▋    | 4/7 [05:01<03:45, 75.11s/it]
+[36m(TaskRunner pid=1677145)[0m step:4 - global_seqlen/min:96484.000 - global_seqlen/max:103058.000 - global_seqlen/minmax_diff:6574.000 - global_seqlen/balanced_min:99583.000 - global_seqlen/balanced_max:99584.000 - global_seqlen/mean:99583.500 - actor/entropy:1.075 - actor/kl_loss:0.000 - actor/kl_coef:0.001 - actor/pg_loss:0.000 - actor/pg_clipfrac:0.000 - actor/ppo_kl:-0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.000 - perf/mfu/actor:0.243 - perf/max_memory_allocated_gb:52.043 - perf/max_memory_reserved_gb:65.467 - perf/cpu_memory_used_gb:56.743 - actor/lr:0.000 - training/global_step:4.000 - training/epoch:0.000 - critic/score/mean:0.000 - critic/score/max:0.000 - critic/score/min:0.000 - critic/rewards/mean:0.000 - critic/rewards/max:0.000 - critic/rewards/min:0.000 - critic/advantages/mean:0.000 - critic/advantages/max:0.000 - critic/advantages/min:0.000 - critic/returns/mean:0.000 - critic/returns/max:0.000 - critic/returns/min:0.000 - response_length/mean:663.699 - response_length/max:3072.000 - response_length/min:2.000 - response_length/clip_ratio:0.055 - prompt_length/mean:114.297 - prompt_length/max:182.000 - prompt_length/min:77.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:48.394 - timing_s/reshard:0.750 - timing_s/gen:50.679 - timing_s/reward:0.134 - timing_s/old_log_prob:4.053 - timing_s/ref:4.380 - timing_s/adv:0.020 - timing_s/update_actor:15.112 - timing_s/step:74.397 - timing_per_token_ms/gen:0.149 - timing_per_token_ms/update_actor:0.038 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/ref:0.011 - perf/total_num_tokens:398334.000 - perf/time_per_step:74.397 - perf/throughput:1338.546
+[33m(raylet)[0m [2025-07-04 22:40:25,835 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11626 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:40:35,841 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11621 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:40:45,846 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11576 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:40:55,851 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11574 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:41:05,855 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11574 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:41:15,864 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11571 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:41:25,868 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11568 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:41:35,873 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11562 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[36m(TaskRunner pid=1677145)[0m Training Progress:  71%|███████▏  | 5/7 [06:16<02:30, 75.10s/it]
+[36m(TaskRunner pid=1677145)[0m step:5 - global_seqlen/min:90379.000 - global_seqlen/max:111827.000 - global_seqlen/minmax_diff:21448.000 - global_seqlen/balanced_min:103618.000 - global_seqlen/balanced_max:103618.000 - global_seqlen/mean:103618.000 - actor/entropy:0.918 - actor/kl_loss:0.000 - actor/kl_coef:0.001 - actor/pg_loss:0.000 - actor/pg_clipfrac:0.000 - actor/ppo_kl:-0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.000 - perf/mfu/actor:0.250 - perf/max_memory_allocated_gb:52.043 - perf/max_memory_reserved_gb:65.467 - perf/cpu_memory_used_gb:56.893 - actor/lr:0.000 - training/global_step:5.000 - training/epoch:0.000 - critic/score/mean:0.000 - critic/score/max:0.000 - critic/score/min:0.000 - critic/rewards/mean:0.000 - critic/rewards/max:0.000 - critic/rewards/min:0.000 - critic/advantages/mean:0.000 - critic/advantages/max:0.000 - critic/advantages/min:0.000 - critic/returns/mean:0.000 - critic/returns/max:0.000 - critic/returns/min:0.000 - response_length/mean:698.500 - response_length/max:3072.000 - response_length/min:2.000 - response_length/clip_ratio:0.072 - prompt_length/mean:111.016 - prompt_length/max:162.000 - prompt_length/min:66.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:49.094 - timing_s/reshard:0.706 - timing_s/gen:50.957 - timing_s/reward:0.142 - timing_s/old_log_prob:4.312 - timing_s/ref:4.264 - timing_s/adv:0.016 - timing_s/update_actor:15.340 - timing_s/step:75.057 - timing_per_token_ms/gen:0.142 - timing_per_token_ms/update_actor:0.037 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/ref:0.010 - perf/total_num_tokens:414472.000 - perf/time_per_step:75.057 - perf/throughput:1380.526
+[33m(raylet)[0m [2025-07-04 22:41:45,879 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11475 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:41:55,884 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11474 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:42:05,889 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11473 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:42:15,894 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11471 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:42:25,898 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11467 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:42:35,903 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11461 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:42:45,909 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11393 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[36m(TaskRunner pid=1677145)[0m Training Progress:  86%|████████▌ | 6/7 [07:29<01:14, 74.43s/it]
+[36m(TaskRunner pid=1677145)[0m step:6 - global_seqlen/min:84073.000 - global_seqlen/max:100211.000 - global_seqlen/minmax_diff:16138.000 - global_seqlen/balanced_min:93420.000 - global_seqlen/balanced_max:93421.000 - global_seqlen/mean:93420.750 - actor/entropy:1.004 - actor/kl_loss:0.000 - actor/kl_coef:0.001 - actor/pg_loss:0.000 - actor/pg_clipfrac:0.000 - actor/ppo_kl:-0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.000 - perf/mfu/actor:0.242 - perf/max_memory_allocated_gb:54.881 - perf/max_memory_reserved_gb:65.467 - perf/cpu_memory_used_gb:56.825 - actor/lr:0.000 - training/global_step:6.000 - training/epoch:0.000 - critic/score/mean:0.000 - critic/score/max:0.000 - critic/score/min:0.000 - critic/rewards/mean:0.000 - critic/rewards/max:0.000 - critic/rewards/min:0.000 - critic/advantages/mean:0.000 - critic/advantages/max:0.000 - critic/advantages/min:0.000 - critic/returns/mean:0.000 - critic/returns/max:0.000 - critic/returns/min:0.000 - response_length/mean:618.240 - response_length/max:3072.000 - response_length/min:2.000 - response_length/clip_ratio:0.045 - prompt_length/mean:111.609 - prompt_length/max:178.000 - prompt_length/min:69.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:48.816 - timing_s/reshard:0.694 - timing_s/gen:50.413 - timing_s/reward:0.131 - timing_s/old_log_prob:4.166 - timing_s/ref:4.201 - timing_s/adv:0.016 - timing_s/update_actor:14.140 - timing_s/step:73.085 - timing_per_token_ms/gen:0.159 - timing_per_token_ms/update_actor:0.038 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/ref:0.011 - perf/total_num_tokens:373683.000 - perf/time_per_step:73.085 - perf/throughput:1278.244
+[33m(raylet)[0m [2025-07-04 22:42:55,915 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11392 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:43:05,920 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11391 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:43:15,925 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11388 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:43:25,930 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11383 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:43:35,936 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11378 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:43:45,943 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11314 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:43:55,948 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11313 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[36m(TaskRunner pid=1677145)[0m test_gen_batch meta info: {'eos_token_id': 151643, 'pad_token_id': 151643, 'recompute_log_prob': False, 'do_sample': False, 'validate': True}
+[33m(raylet)[0m [2025-07-04 22:44:05,953 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11311 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:44:15,959 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11309 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:44:25,964 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11304 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:44:35,968 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11298 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:44:45,972 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.11211 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[33m(raylet)[0m [2025-07-04 22:44:55,976 E 1663382 1663447] (raylet) file_system_monitor.cc:116: /tmp/ray/session_2025-07-04_22-32-31_314555_1661537 is over 95% full, available space: 8.1121 GB; capacity: 300 GB. Object creation will fail if spilling is required.
+[36m(TaskRunner pid=1677145)[0m validation generation end
+[36m(TaskRunner pid=1677145)[0m [prompt] system
+[36m(TaskRunner pid=1677145)[0m Please reason step by step, and put your final answer within \boxed{}.
+[36m(TaskRunner pid=1677145)[0m user
+[36m(TaskRunner pid=1677145)[0m Janet’s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every day with four. She sells the remainder at the farmers' market daily for $2 per fresh duck egg. How much in dollars does she make every day at the farmers' market? Let's think step by step and output the final answer after "####".
+[36m(TaskRunner pid=1677145)[0m assistant
+[36m(TaskRunner pid=1677145)[0m 
+[36m(TaskRunner pid=1677145)[0m [response] Janet's ducks lay 16 eggs per day. She eats 3 eggs for breakfast every morning and bakes 4 eggs for her friends every day. The remaining eggs are sold at the farmers' market for $2 per egg. We need to calculate how much she makes every day at the farmers' market.
+[36m(TaskRunner pid=1677145)[0m 
+[36m(TaskRunner pid=1677145)[0m First, let's calculate the number of eggs that are sold at the farmers' market:
+[36m(TaskRunner pid=1677145)[0m \[ \text{Eggs sold} = \text{Total eggs} - \text{Eggs eaten for breakfast} - \text{Eggs baked for friends} \]
+[36m(TaskRunner pid=1677145)[0m \[ \text{Eggs sold} = 16 - 3 - 4 = 9 \]
+[36m(TaskRunner pid=1677145)[0m 
+[36m(TaskRunner pid=1677145)[0m Next, we calculate the total revenue from selling these eggs:
+[36m(TaskRunner pid=1677145)[0m \[ \text{Revenue} = \text{Eggs sold} \times \text{Price per egg} \]
+[36m(TaskRunner pid=1677145)[0m \[ \text{Revenue} = 9 \times 2 = 18 \]
+[36m(TaskRunner pid=1677145)[0m 
+[36m(TaskRunner pid=1677145)[0m So, Janet makes $18 every day at the farmers' market. Let's confirm this with Python code.
+[36m(TaskRunner pid=1677145)[0m ```python
+[36m(TaskRunner pid=1677145)[0m # Constants
+[36m(TaskRunner pid=1677145)[0m total_eggs_per_day = 16
+[36m(TaskRunner pid=1677145)[0m eggs_eaten_for_breakfast = 3
+[36m(TaskRunner pid=1677145)[0m eggs_baked_for_friends = 4
+[36m(TaskRunner pid=1677145)[0m price_per_egg = 2
+[36m(TaskRunner pid=1677145)[0m 
+[36m(TaskRunner pid=1677145)[0m # Calculate the number of eggs sold at the farmers' market
+[36m(TaskRunner pid=1677145)[0m eggs_sold = total_eggs_per_day - eggs_eaten_for_breakfast - eggs_baked_for_friends
+[36m(TaskRunner pid=1677145)[0m 
+[36m(TaskRunner pid=1677145)[0m # Calculate the total revenue
+[36m(TaskRunner pid=1677145)[0m revenue = eggs_sold * price_per_egg
+[36m(TaskRunner pid=1677145)[0m print(revenue)
+[36m(TaskRunner pid=1677145)[0m ```
+[36m(TaskRunner pid=1677145)[0m ```output
+[36m(TaskRunner pid=1677145)[0m 18
+[36m(TaskRunner pid=1677145)[0m ```
+[36m(TaskRunner pid=1677145)[0m The final answer is \(\boxed{18}\).
+[36m(TaskRunner pid=1677145)[0m [ground_truth] 18
+[36m(TaskRunner pid=1677145)[0m [score] 0.0
+[36m(TaskRunner pid=1677145)[0m len reward_extra_infos_dict['reward']: 1319
+[36m(TaskRunner pid=1677145)[0m Training Progress: 100%|██████████| 7/7 [09:36<00:00, 91.63s/it]Training Progress: 100%|██████████| 7/7 [09:36<00:00, 82.37s/it]
+[36m(TaskRunner pid=1677145)[0m Dumped generations to checkpoints/grpo/hard_8_gsm8k_Qwen2.5-Math-1.5B/validation/7.jsonl
+[36m(TaskRunner pid=1677145)[0m step:7 - global_seqlen/min:90173.000 - global_seqlen/max:98749.000 - global_seqlen/minmax_diff:8576.000 - global_seqlen/balanced_min:95657.000 - global_seqlen/balanced_max:95658.000 - global_seqlen/mean:95657.750 - actor/entropy:0.938 - actor/kl_loss:0.000 - actor/kl_coef:0.001 - actor/pg_loss:0.000 - actor/pg_clipfrac:0.000 - actor/ppo_kl:0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.000 - perf/mfu/actor:0.245 - perf/max_memory_allocated_gb:54.881 - perf/max_memory_reserved_gb:65.467 - perf/cpu_memory_used_gb:57.287 - actor/lr:0.000 - val-core/openai/gsm8k/reward/mean@1:0.000 - val-core/openai/gsm8k/reward/pass@1:0.000 - training/global_step:7.000 - training/epoch:0.000 - critic/score/mean:0.000 - critic/score/max:0.000 - critic/score/min:0.000 - critic/rewards/mean:0.000 - critic/rewards/max:0.000 - critic/rewards/min:0.000 - critic/advantages/mean:0.000 - critic/advantages/max:0.000 - critic/advantages/min:0.000 - critic/returns/mean:0.000 - critic/returns/max:0.000 - critic/returns/min:0.000 - response_length/mean:636.061 - response_length/max:3072.000 - response_length/min:2.000 - response_length/clip_ratio:0.051 - prompt_length/mean:111.266 - prompt_length/max:214.000 - prompt_length/min:75.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:47.755 - timing_s/reshard:0.743 - timing_s/gen:49.284 - timing_s/reward:0.132 - timing_s/old_log_prob:3.873 - timing_s/ref:4.210 - timing_s/adv:0.020 - timing_s/update_actor:14.325 - timing_s/testing:55.155 - timing_s/step:127.022 - timing_per_token_ms/gen:0.151 - timing_per_token_ms/update_actor:0.037 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/ref:0.011 - perf/total_num_tokens:382631.000 - perf/time_per_step:127.022 - perf/throughput:753.083
+[36m(TaskRunner pid=1677145)[0m ("Final validation metrics: {'val-core/openai/gsm8k/reward/mean@1': "
+[36m(TaskRunner pid=1677145)[0m  "np.float64(0.0), 'val-core/openai/gsm8k/reward/pass@1': np.float64(0.0)}")
+[36m(TaskRunner pid=1677145)[0m wandb: uploading output.log; uploading config.yaml
+[36m(TaskRunner pid=1677145)[0m wandb: uploading history steps 6-7, summary, console lines 59-101
+[36m(TaskRunner pid=1677145)[0m wandb:                                                                                
+[36m(TaskRunner pid=1677145)[0m wandb: 
+[36m(TaskRunner pid=1677145)[0m wandb: Run history:
+[36m(TaskRunner pid=1677145)[0m wandb:                       actor/entropy ▁▄▆█▁▅▂
+[36m(TaskRunner pid=1677145)[0m wandb:                     actor/grad_norm █▁▆▂▁▆▆
+[36m(TaskRunner pid=1677145)[0m wandb:                       actor/kl_coef ▁▁▁▁▁▁▁
+[36m(TaskRunner pid=1677145)[0m wandb:                       actor/kl_loss ▄▃▆▄█▃▁
+[36m(TaskRunner pid=1677145)[0m wandb:                            actor/lr ██▇▅▃▂▁
+[36m(TaskRunner pid=1677145)[0m wandb:                   actor/pg_clipfrac ▁▁▁▁▁▁▁
+[36m(TaskRunner pid=1677145)[0m wandb:             actor/pg_clipfrac_lower ▁▁▁▁▁▁▁
+[36m(TaskRunner pid=1677145)[0m wandb:                       actor/pg_loss ▁▁▁▁▁▁▁
+[36m(TaskRunner pid=1677145)[0m wandb:                        actor/ppo_kl ▆▄█▁▃▂█
+[36m(TaskRunner pid=1677145)[0m wandb:               critic/advantages/max ▁▁▁▁▁▁▁
+[36m(TaskRunner pid=1677145)[0m wandb:              critic/advantages/mean ▁▁▁▁▁▁▁
+[36m(TaskRunner pid=1677145)[0m wandb:               critic/advantages/min ▁▁▁▁▁▁▁
+[36m(TaskRunner pid=1677145)[0m wandb:                  critic/returns/max ▁▁▁▁▁▁▁
+[36m(TaskRunner pid=1677145)[0m wandb:                 critic/returns/mean ▁▁▁▁▁▁▁
+[36m(TaskRunner pid=1677145)[0m wandb:                  critic/returns/min ▁▁▁▁▁▁▁
+[36m(TaskRunner pid=1677145)[0m wandb:                  critic/rewards/max ▁▁▁▁▁▁▁
+[36m(TaskRunner pid=1677145)[0m wandb:                 critic/rewards/mean ▁▁▁▁▁▁▁
+[36m(TaskRunner pid=1677145)[0m wandb:                  critic/rewards/min ▁▁▁▁▁▁▁
+[36m(TaskRunner pid=1677145)[0m wandb:                    critic/score/max ▁▁▁▁▁▁▁
+[36m(TaskRunner pid=1677145)[0m wandb:                   critic/score/mean ▁▁▁▁▁▁▁
+[36m(TaskRunner pid=1677145)[0m wandb:                    critic/score/min ▁▁▁▁▁▁▁
+[36m(TaskRunner pid=1677145)[0m wandb:          global_seqlen/balanced_max ▁▃▃▅█▂▃
+[36m(TaskRunner pid=1677145)[0m wandb:          global_seqlen/balanced_min ▁▃▃▅█▂▃
+[36m(TaskRunner pid=1677145)[0m wandb:                   global_seqlen/max ▂▃█▃▇▂▁
+[36m(TaskRunner pid=1677145)[0m wandb:                  global_seqlen/mean ▁▃▃▅█▂▃
+[36m(TaskRunner pid=1677145)[0m wandb:                   global_seqlen/min ▂▄▁█▅▁▄
+[36m(TaskRunner pid=1677145)[0m wandb:           global_seqlen/minmax_diff ▃▃█▁▆▄▂
+[36m(TaskRunner pid=1677145)[0m wandb:             perf/cpu_memory_used_gb █▇▁▁▁▁▁
+[36m(TaskRunner pid=1677145)[0m wandb:        perf/max_memory_allocated_gb ▁▁▁▂▂██
+[36m(TaskRunner pid=1677145)[0m wandb:         perf/max_memory_reserved_gb ▁▁▁████
+[36m(TaskRunner pid=1677145)[0m wandb:                      perf/mfu/actor ▂█▁▆█▆▇
+[36m(TaskRunner pid=1677145)[0m wandb:                     perf/throughput ▆▇▇██▇▁
+[36m(TaskRunner pid=1677145)[0m wandb:                  perf/time_per_step ▁▁▁▁▁▁█
+[36m(TaskRunner pid=1677145)[0m wandb:               perf/total_num_tokens ▁▃▃▅█▂▃
+[36m(TaskRunner pid=1677145)[0m wandb:            prompt_length/clip_ratio ▁▁▁▁▁▁▁
+[36m(TaskRunner pid=1677145)[0m wandb:                   prompt_length/max ▂█▂▃▁▂▆
+[36m(TaskRunner pid=1677145)[0m wandb:                  prompt_length/mean ▁█▄▆▄▅▄
+[36m(TaskRunner pid=1677145)[0m wandb:                   prompt_length/min ▂▄▅█▁▃▇
+[36m(TaskRunner pid=1677145)[0m wandb:          response_length/clip_ratio ▃▁▃▃█▁▃
+[36m(TaskRunner pid=1677145)[0m wandb:                 response_length/max ▁▁▁▁▁▁▁
+[36m(TaskRunner pid=1677145)[0m wandb:                response_length/mean ▁▃▂▅█▁▃
+[36m(TaskRunner pid=1677145)[0m wandb:                 response_length/min █▁▅▁▁▁▁
+[36m(TaskRunner pid=1677145)[0m wandb:             timing_per_token_ms/adv ▃█▂▄▁▂▄
+[36m(TaskRunner pid=1677145)[0m wandb:             timing_per_token_ms/gen ▆█▆▃▁▆▄
+[36m(TaskRunner pid=1677145)[0m wandb:             timing_per_token_ms/ref █▂▂▂▁▂▂
+[36m(TaskRunner pid=1677145)[0m wandb:    timing_per_token_ms/update_actor ▇▁█▃▁▃▂
+[36m(TaskRunner pid=1677145)[0m wandb:                        timing_s/adv ▃█▁▄▂▁▄
+[36m(TaskRunner pid=1677145)[0m wandb:                        timing_s/gen ▂█▄▃▄▃▁
+[36m(TaskRunner pid=1677145)[0m wandb:         timing_s/generate_sequences ▃█▄▃▅▄▁
+[36m(TaskRunner pid=1677145)[0m wandb:               timing_s/old_log_prob █▁▄▃▅▄▂
+[36m(TaskRunner pid=1677145)[0m wandb:                        timing_s/ref █▁▂▂▁▁▁
+[36m(TaskRunner pid=1677145)[0m wandb:                    timing_s/reshard ▁█▆█▇▇█
+[36m(TaskRunner pid=1677145)[0m wandb:                     timing_s/reward ▅▅▃▃█▁▂
+[36m(TaskRunner pid=1677145)[0m wandb:                       timing_s/step ▁▁▁▁▁▁█
+[36m(TaskRunner pid=1677145)[0m wandb:                    timing_s/testing ▁
+[36m(TaskRunner pid=1677145)[0m wandb:               timing_s/update_actor ▅▁█▆▇▁▂
+[36m(TaskRunner pid=1677145)[0m wandb:                      training/epoch ▁▁▁▁▁▁▁
+[36m(TaskRunner pid=1677145)[0m wandb:                training/global_step ▁▂▃▅▆▇█
+[36m(TaskRunner pid=1677145)[0m wandb: val-core/openai/gsm8k/reward/mean@1 ▁▁
+[36m(TaskRunner pid=1677145)[0m wandb: val-core/openai/gsm8k/reward/pass@1 ▁▁
+[36m(TaskRunner pid=1677145)[0m wandb: 
+[36m(TaskRunner pid=1677145)[0m wandb: Run summary:
+[36m(TaskRunner pid=1677145)[0m wandb:                       actor/entropy 0.93776
+[36m(TaskRunner pid=1677145)[0m wandb:                     actor/grad_norm 3e-05
+[36m(TaskRunner pid=1677145)[0m wandb:                       actor/kl_coef 0.001
+[36m(TaskRunner pid=1677145)[0m wandb:                       actor/kl_loss 0.00013
+[36m(TaskRunner pid=1677145)[0m wandb:                            actor/lr 0.0
+[36m(TaskRunner pid=1677145)[0m wandb:                   actor/pg_clipfrac 0
+[36m(TaskRunner pid=1677145)[0m wandb:             actor/pg_clipfrac_lower 0
+[36m(TaskRunner pid=1677145)[0m wandb:                       actor/pg_loss 0
+[36m(TaskRunner pid=1677145)[0m wandb:                        actor/ppo_kl 8e-05
+[36m(TaskRunner pid=1677145)[0m wandb:               critic/advantages/max 0
+[36m(TaskRunner pid=1677145)[0m wandb:              critic/advantages/mean 0
+[36m(TaskRunner pid=1677145)[0m wandb:               critic/advantages/min 0
+[36m(TaskRunner pid=1677145)[0m wandb:                  critic/returns/max 0
+[36m(TaskRunner pid=1677145)[0m wandb:                 critic/returns/mean 0
+[36m(TaskRunner pid=1677145)[0m wandb:                  critic/returns/min 0
+[36m(TaskRunner pid=1677145)[0m wandb:                  critic/rewards/max 0
+[36m(TaskRunner pid=1677145)[0m wandb:                 critic/rewards/mean 0
+[36m(TaskRunner pid=1677145)[0m wandb:                  critic/rewards/min 0
+[36m(TaskRunner pid=1677145)[0m wandb:                    critic/score/max 0
+[36m(TaskRunner pid=1677145)[0m wandb:                   critic/score/mean 0
+[36m(TaskRunner pid=1677145)[0m wandb:                    critic/score/min 0
+[36m(TaskRunner pid=1677145)[0m wandb:          global_seqlen/balanced_max 95658
+[36m(TaskRunner pid=1677145)[0m wandb:          global_seqlen/balanced_min 95657
+[36m(TaskRunner pid=1677145)[0m wandb:                   global_seqlen/max 98749
+[36m(TaskRunner pid=1677145)[0m wandb:                  global_seqlen/mean 95657.75
+[36m(TaskRunner pid=1677145)[0m wandb:                   global_seqlen/min 90173
+[36m(TaskRunner pid=1677145)[0m wandb:           global_seqlen/minmax_diff 8576
+[36m(TaskRunner pid=1677145)[0m wandb:             perf/cpu_memory_used_gb 57.28697
+[36m(TaskRunner pid=1677145)[0m wandb:        perf/max_memory_allocated_gb 54.88053
+[36m(TaskRunner pid=1677145)[0m wandb:         perf/max_memory_reserved_gb 65.4668
+[36m(TaskRunner pid=1677145)[0m wandb:                      perf/mfu/actor 0.24512
+[36m(TaskRunner pid=1677145)[0m wandb:                     perf/throughput 753.08263
+[36m(TaskRunner pid=1677145)[0m wandb:                  perf/time_per_step 127.02159
+[36m(TaskRunner pid=1677145)[0m wandb:               perf/total_num_tokens 382631
+[36m(TaskRunner pid=1677145)[0m wandb:            prompt_length/clip_ratio 0
+[36m(TaskRunner pid=1677145)[0m wandb:                   prompt_length/max 214
+[36m(TaskRunner pid=1677145)[0m wandb:                  prompt_length/mean 111.26562
+[36m(TaskRunner pid=1677145)[0m wandb:                   prompt_length/min 75
+[36m(TaskRunner pid=1677145)[0m wandb:          response_length/clip_ratio 0.05078
+[36m(TaskRunner pid=1677145)[0m wandb:                 response_length/max 3072
+[36m(TaskRunner pid=1677145)[0m wandb:                response_length/mean 636.06055
+[36m(TaskRunner pid=1677145)[0m wandb:                 response_length/min 2
+[36m(TaskRunner pid=1677145)[0m wandb:             timing_per_token_ms/adv 5e-05
+[36m(TaskRunner pid=1677145)[0m wandb:             timing_per_token_ms/gen 0.15133
+[36m(TaskRunner pid=1677145)[0m wandb:             timing_per_token_ms/ref 0.011
+[36m(TaskRunner pid=1677145)[0m wandb:    timing_per_token_ms/update_actor 0.03744
+[36m(TaskRunner pid=1677145)[0m wandb:                        timing_s/adv 0.0201
+[36m(TaskRunner pid=1677145)[0m wandb:                        timing_s/gen 49.28358
+[36m(TaskRunner pid=1677145)[0m wandb:         timing_s/generate_sequences 47.7547
+[36m(TaskRunner pid=1677145)[0m wandb:               timing_s/old_log_prob 3.87252
+[36m(TaskRunner pid=1677145)[0m wandb:                        timing_s/ref 4.20994
+[36m(TaskRunner pid=1677145)[0m wandb:                    timing_s/reshard 0.74339
+[36m(TaskRunner pid=1677145)[0m wandb:                     timing_s/reward 0.13226
+[36m(TaskRunner pid=1677145)[0m wandb:                       timing_s/step 127.02159
+[36m(TaskRunner pid=1677145)[0m wandb:                    timing_s/testing 55.15477
+[36m(TaskRunner pid=1677145)[0m wandb:               timing_s/update_actor 14.32482
+[36m(TaskRunner pid=1677145)[0m wandb:                      training/epoch 0
+[36m(TaskRunner pid=1677145)[0m wandb:                training/global_step 7
+[36m(TaskRunner pid=1677145)[0m wandb: val-core/openai/gsm8k/reward/mean@1 0
+[36m(TaskRunner pid=1677145)[0m wandb: val-core/openai/gsm8k/reward/pass@1 0
+[36m(TaskRunner pid=1677145)[0m wandb: 
+[36m(TaskRunner pid=1677145)[0m wandb: 🚀 View run grpo_hard_8_gsm8k_Qwen2.5-Math-1.5B at: https://wandb.ai/bjtu-jiajun/verl/runs/lv0cxu8r
+[36m(TaskRunner pid=1677145)[0m wandb: ⭐️ View project at: https://wandb.ai/bjtu-jiajun/verl
+[36m(TaskRunner pid=1677145)[0m wandb: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+[36m(TaskRunner pid=1677145)[0m wandb: Find logs at: ./wandb/run-20250704_223423-lv0cxu8r/logs

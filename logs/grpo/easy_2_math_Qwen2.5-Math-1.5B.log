@@ -1,0 +1,1025 @@
+/obs/conda_envs/verl/lib/python3.11/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+/obs/conda_envs/verl/lib/python3.11/site-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+2025-07-16 01:38:07,175	INFO worker.py:1908 -- Started a local Ray instance. View the dashboard at [1m[32m127.0.0.1:8265 [39m[22m
+[36m(pid=2275535)[0m /obs/conda_envs/verl/lib/python3.11/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+[36m(pid=2275535)[0m   warnings.warn(
+[36m(pid=2275535)[0m /obs/conda_envs/verl/lib/python3.11/site-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+[36m(pid=2275535)[0m   warnings.warn(
+[36m(TaskRunner pid=2275535)[0m TaskRunner hostname: os-node-created-94fqb, PID: 2275535
+[36m(TaskRunner pid=2275535)[0m {'actor_rollout_ref': {'actor': {'checkpoint': {'load_contents': ['model',
+[36m(TaskRunner pid=2275535)[0m                                                                   'optimizer',
+[36m(TaskRunner pid=2275535)[0m                                                                   'extra'],
+[36m(TaskRunner pid=2275535)[0m                                                 'save_contents': ['model',
+[36m(TaskRunner pid=2275535)[0m                                                                   'optimizer',
+[36m(TaskRunner pid=2275535)[0m                                                                   'extra']},
+[36m(TaskRunner pid=2275535)[0m                                  'clip_ratio': 0.2,
+[36m(TaskRunner pid=2275535)[0m                                  'clip_ratio_c': 3.0,
+[36m(TaskRunner pid=2275535)[0m                                  'clip_ratio_high': 0.2,
+[36m(TaskRunner pid=2275535)[0m                                  'clip_ratio_low': 0.2,
+[36m(TaskRunner pid=2275535)[0m                                  'entropy_checkpointing': False,
+[36m(TaskRunner pid=2275535)[0m                                  'entropy_coeff': 0,
+[36m(TaskRunner pid=2275535)[0m                                  'entropy_from_logits_with_chunking': False,
+[36m(TaskRunner pid=2275535)[0m                                  'fsdp_config': {'forward_prefetch': False,
+[36m(TaskRunner pid=2275535)[0m                                                  'fsdp_size': -1,
+[36m(TaskRunner pid=2275535)[0m                                                  'offload_policy': False,
+[36m(TaskRunner pid=2275535)[0m                                                  'optimizer_offload': False,
+[36m(TaskRunner pid=2275535)[0m                                                  'param_offload': False,
+[36m(TaskRunner pid=2275535)[0m                                                  'reshard_after_forward': True,
+[36m(TaskRunner pid=2275535)[0m                                                  'wrap_policy': {'min_num_params': 0}},
+[36m(TaskRunner pid=2275535)[0m                                  'grad_clip': 1.0,
+[36m(TaskRunner pid=2275535)[0m                                  'kl_loss_coef': 0.001,
+[36m(TaskRunner pid=2275535)[0m                                  'kl_loss_type': 'low_var_kl',
+[36m(TaskRunner pid=2275535)[0m                                  'loss_agg_mode': 'token-mean',
+[36m(TaskRunner pid=2275535)[0m                                  'optim': {'lr': 3e-06,
+[36m(TaskRunner pid=2275535)[0m                                            'lr_warmup_steps': -1,
+[36m(TaskRunner pid=2275535)[0m                                            'lr_warmup_steps_ratio': 0.0,
+[36m(TaskRunner pid=2275535)[0m                                            'min_lr_ratio': 0.0,
+[36m(TaskRunner pid=2275535)[0m                                            'num_cycles': 0.5,
+[36m(TaskRunner pid=2275535)[0m                                            'total_training_steps': -1,
+[36m(TaskRunner pid=2275535)[0m                                            'warmup_style': 'cosine',
+[36m(TaskRunner pid=2275535)[0m                                            'weight_decay': 0.01},
+[36m(TaskRunner pid=2275535)[0m                                  'policy_loss': {'clip_cov_lb': 1.0,
+[36m(TaskRunner pid=2275535)[0m                                                  'clip_cov_ratio': 0.0002,
+[36m(TaskRunner pid=2275535)[0m                                                  'clip_cov_ub': 5.0,
+[36m(TaskRunner pid=2275535)[0m                                                  'kl_cov_ratio': 0.0002,
+[36m(TaskRunner pid=2275535)[0m                                                  'loss_mode': 'vanilla',
+[36m(TaskRunner pid=2275535)[0m                                                  'ppo_kl_coef': 0.1},
+[36m(TaskRunner pid=2275535)[0m                                  'ppo_epochs': 1,
+[36m(TaskRunner pid=2275535)[0m                                  'ppo_max_token_len_per_gpu': 16384,
+[36m(TaskRunner pid=2275535)[0m                                  'ppo_micro_batch_size': None,
+[36m(TaskRunner pid=2275535)[0m                                  'ppo_micro_batch_size_per_gpu': 8,
+[36m(TaskRunner pid=2275535)[0m                                  'ppo_mini_batch_size': 64,
+[36m(TaskRunner pid=2275535)[0m                                  'profiler': {'all_ranks': False,
+[36m(TaskRunner pid=2275535)[0m                                               'discrete': False,
+[36m(TaskRunner pid=2275535)[0m                                               'ranks': None},
+[36m(TaskRunner pid=2275535)[0m                                  'shuffle': False,
+[36m(TaskRunner pid=2275535)[0m                                  'strategy': 'fsdp',
+[36m(TaskRunner pid=2275535)[0m                                  'ulysses_sequence_parallel_size': 1,
+[36m(TaskRunner pid=2275535)[0m                                  'use_dynamic_bsz': False,
+[36m(TaskRunner pid=2275535)[0m                                  'use_kl_loss': True,
+[36m(TaskRunner pid=2275535)[0m                                  'use_torch_compile': True},
+[36m(TaskRunner pid=2275535)[0m                        'hybrid_engine': True,
+[36m(TaskRunner pid=2275535)[0m                        'model': {'custom_chat_template': None,
+[36m(TaskRunner pid=2275535)[0m                                  'enable_activation_offload': False,
+[36m(TaskRunner pid=2275535)[0m                                  'enable_gradient_checkpointing': True,
+[36m(TaskRunner pid=2275535)[0m                                  'external_lib': None,
+[36m(TaskRunner pid=2275535)[0m                                  'fused_kernel_options': {'impl_backend': 'torch'},
+[36m(TaskRunner pid=2275535)[0m                                  'lora_alpha': 16,
+[36m(TaskRunner pid=2275535)[0m                                  'lora_rank': 0,
+[36m(TaskRunner pid=2275535)[0m                                  'override_config': {},
+[36m(TaskRunner pid=2275535)[0m                                  'path': '/obs/pretrained_models/Qwen/Qwen2.5-Math-1.5B',
+[36m(TaskRunner pid=2275535)[0m                                  'target_modules': 'all-linear',
+[36m(TaskRunner pid=2275535)[0m                                  'trust_remote_code': False,
+[36m(TaskRunner pid=2275535)[0m                                  'use_fused_kernels': False,
+[36m(TaskRunner pid=2275535)[0m                                  'use_liger': False,
+[36m(TaskRunner pid=2275535)[0m                                  'use_remove_padding': True,
+[36m(TaskRunner pid=2275535)[0m                                  'use_shm': False},
+[36m(TaskRunner pid=2275535)[0m                        'ref': {'entropy_checkpointing': False,
+[36m(TaskRunner pid=2275535)[0m                                'entropy_from_logits_with_chunking': False,
+[36m(TaskRunner pid=2275535)[0m                                'fsdp_config': {'forward_prefetch': False,
+[36m(TaskRunner pid=2275535)[0m                                                'param_offload': True,
+[36m(TaskRunner pid=2275535)[0m                                                'reshard_after_forward': True,
+[36m(TaskRunner pid=2275535)[0m                                                'wrap_policy': {'min_num_params': 0}},
+[36m(TaskRunner pid=2275535)[0m                                'log_prob_max_token_len_per_gpu': 16384,
+[36m(TaskRunner pid=2275535)[0m                                'log_prob_micro_batch_size': None,
+[36m(TaskRunner pid=2275535)[0m                                'log_prob_micro_batch_size_per_gpu': 32,
+[36m(TaskRunner pid=2275535)[0m                                'log_prob_use_dynamic_bsz': False,
+[36m(TaskRunner pid=2275535)[0m                                'profiler': {'all_ranks': False,
+[36m(TaskRunner pid=2275535)[0m                                             'discrete': False,
+[36m(TaskRunner pid=2275535)[0m                                             'ranks': None},
+[36m(TaskRunner pid=2275535)[0m                                'strategy': 'fsdp',
+[36m(TaskRunner pid=2275535)[0m                                'ulysses_sequence_parallel_size': 1,
+[36m(TaskRunner pid=2275535)[0m                                'use_torch_compile': True},
+[36m(TaskRunner pid=2275535)[0m                        'rollout': {'calculate_log_probs': False,
+[36m(TaskRunner pid=2275535)[0m                                    'disable_log_stats': True,
+[36m(TaskRunner pid=2275535)[0m                                    'do_sample': True,
+[36m(TaskRunner pid=2275535)[0m                                    'dtype': 'bfloat16',
+[36m(TaskRunner pid=2275535)[0m                                    'enable_chunked_prefill': True,
+[36m(TaskRunner pid=2275535)[0m                                    'enforce_eager': True,
+[36m(TaskRunner pid=2275535)[0m                                    'engine_kwargs': {'sglang': {'attention_backend': None},
+[36m(TaskRunner pid=2275535)[0m                                                      'vllm': {'disable_mm_preprocessor_cache': False,
+[36m(TaskRunner pid=2275535)[0m                                                               'swap_space': None}},
+[36m(TaskRunner pid=2275535)[0m                                    'free_cache_engine': True,
+[36m(TaskRunner pid=2275535)[0m                                    'gpu_memory_utilization': 0.6,
+[36m(TaskRunner pid=2275535)[0m                                    'ignore_eos': False,
+[36m(TaskRunner pid=2275535)[0m                                    'layered_summon': False,
+[36m(TaskRunner pid=2275535)[0m                                    'load_format': 'dummy_dtensor',
+[36m(TaskRunner pid=2275535)[0m                                    'log_prob_max_token_len_per_gpu': 16384,
+[36m(TaskRunner pid=2275535)[0m                                    'log_prob_micro_batch_size': None,
+[36m(TaskRunner pid=2275535)[0m                                    'log_prob_micro_batch_size_per_gpu': 32,
+[36m(TaskRunner pid=2275535)[0m                                    'log_prob_use_dynamic_bsz': False,
+[36m(TaskRunner pid=2275535)[0m                                    'max_model_len': None,
+[36m(TaskRunner pid=2275535)[0m                                    'max_num_batched_tokens': 8192,
+[36m(TaskRunner pid=2275535)[0m                                    'max_num_seqs': 1024,
+[36m(TaskRunner pid=2275535)[0m                                    'mode': 'sync',
+[36m(TaskRunner pid=2275535)[0m                                    'multi_stage_wake_up': False,
+[36m(TaskRunner pid=2275535)[0m                                    'multi_turn': {'completion_callback': None,
+[36m(TaskRunner pid=2275535)[0m                                                   'enable': False,
+[36m(TaskRunner pid=2275535)[0m                                                   'format': 'hermes',
+[36m(TaskRunner pid=2275535)[0m                                                   'interaction_config_path': None,
+[36m(TaskRunner pid=2275535)[0m                                                   'max_assistant_turns': None,
+[36m(TaskRunner pid=2275535)[0m                                                   'max_user_turns': None,
+[36m(TaskRunner pid=2275535)[0m                                                   'tokenization_sanity_check_mode': 'strict',
+[36m(TaskRunner pid=2275535)[0m                                                   'tool_config_path': None,
+[36m(TaskRunner pid=2275535)[0m                                                   'use_inference_chat_template': False},
+[36m(TaskRunner pid=2275535)[0m                                    'n': 8,
+[36m(TaskRunner pid=2275535)[0m                                    'name': 'vllm',
+[36m(TaskRunner pid=2275535)[0m                                    'profiler': {'all_ranks': False,
+[36m(TaskRunner pid=2275535)[0m                                                 'discrete': False,
+[36m(TaskRunner pid=2275535)[0m                                                 'ranks': None},
+[36m(TaskRunner pid=2275535)[0m                                    'prompt_length': 1024,
+[36m(TaskRunner pid=2275535)[0m                                    'response_length': 3072,
+[36m(TaskRunner pid=2275535)[0m                                    'temperature': 1.0,
+[36m(TaskRunner pid=2275535)[0m                                    'tensor_model_parallel_size': 2,
+[36m(TaskRunner pid=2275535)[0m                                    'top_k': -1,
+[36m(TaskRunner pid=2275535)[0m                                    'top_p': 1,
+[36m(TaskRunner pid=2275535)[0m                                    'use_fire_sampling': False,
+[36m(TaskRunner pid=2275535)[0m                                    'val_kwargs': {'do_sample': False,
+[36m(TaskRunner pid=2275535)[0m                                                   'n': 1,
+[36m(TaskRunner pid=2275535)[0m                                                   'temperature': 0,
+[36m(TaskRunner pid=2275535)[0m                                                   'top_k': -1,
+[36m(TaskRunner pid=2275535)[0m                                                   'top_p': 1.0}}},
+[36m(TaskRunner pid=2275535)[0m  'algorithm': {'adv_estimator': 'grpo',
+[36m(TaskRunner pid=2275535)[0m                'gamma': 1.0,
+[36m(TaskRunner pid=2275535)[0m                'kl_ctrl': {'horizon': 10000,
+[36m(TaskRunner pid=2275535)[0m                            'kl_coef': 0.001,
+[36m(TaskRunner pid=2275535)[0m                            'target_kl': 0.1,
+[36m(TaskRunner pid=2275535)[0m                            'type': 'fixed'},
+[36m(TaskRunner pid=2275535)[0m                'kl_penalty': 'kl',
+[36m(TaskRunner pid=2275535)[0m                'lam': 1.0,
+[36m(TaskRunner pid=2275535)[0m                'norm_adv_by_std_in_grpo': True,
+[36m(TaskRunner pid=2275535)[0m                'pf_ppo': {'reweight_method': 'pow', 'weight_pow': 2.0},
+[36m(TaskRunner pid=2275535)[0m                'use_kl_in_reward': False,
+[36m(TaskRunner pid=2275535)[0m                'use_pf_ppo': False},
+[36m(TaskRunner pid=2275535)[0m  'critic': {'checkpoint': {'load_contents': ['model', 'optimizer', 'extra'],
+[36m(TaskRunner pid=2275535)[0m                            'save_contents': ['model', 'optimizer', 'extra']},
+[36m(TaskRunner pid=2275535)[0m             'cliprange_value': 0.5,
+[36m(TaskRunner pid=2275535)[0m             'forward_max_token_len_per_gpu': 32768,
+[36m(TaskRunner pid=2275535)[0m             'forward_micro_batch_size': None,
+[36m(TaskRunner pid=2275535)[0m             'forward_micro_batch_size_per_gpu': None,
+[36m(TaskRunner pid=2275535)[0m             'grad_clip': 1.0,
+[36m(TaskRunner pid=2275535)[0m             'loss_agg_mode': 'token-mean',
+[36m(TaskRunner pid=2275535)[0m             'model': {'enable_activation_offload': False,
+[36m(TaskRunner pid=2275535)[0m                       'enable_gradient_checkpointing': True,
+[36m(TaskRunner pid=2275535)[0m                       'external_lib': None,
+[36m(TaskRunner pid=2275535)[0m                       'fsdp_config': {'forward_prefetch': False,
+[36m(TaskRunner pid=2275535)[0m                                       'fsdp_size': -1,
+[36m(TaskRunner pid=2275535)[0m                                       'offload_policy': False,
+[36m(TaskRunner pid=2275535)[0m                                       'optimizer_offload': False,
+[36m(TaskRunner pid=2275535)[0m                                       'param_offload': False,
+[36m(TaskRunner pid=2275535)[0m                                       'reshard_after_forward': True,
+[36m(TaskRunner pid=2275535)[0m                                       'wrap_policy': {'min_num_params': 0}},
+[36m(TaskRunner pid=2275535)[0m                       'lora_alpha': 16,
+[36m(TaskRunner pid=2275535)[0m                       'lora_rank': 0,
+[36m(TaskRunner pid=2275535)[0m                       'override_config': {},
+[36m(TaskRunner pid=2275535)[0m                       'path': '~/models/deepseek-llm-7b-chat',
+[36m(TaskRunner pid=2275535)[0m                       'target_modules': 'all-linear',
+[36m(TaskRunner pid=2275535)[0m                       'tokenizer_path': '/obs/pretrained_models/Qwen/Qwen2.5-Math-1.5B',
+[36m(TaskRunner pid=2275535)[0m                       'trust_remote_code': False,
+[36m(TaskRunner pid=2275535)[0m                       'use_remove_padding': False,
+[36m(TaskRunner pid=2275535)[0m                       'use_shm': False},
+[36m(TaskRunner pid=2275535)[0m             'optim': {'lr': 1e-05,
+[36m(TaskRunner pid=2275535)[0m                       'lr_warmup_steps_ratio': 0.0,
+[36m(TaskRunner pid=2275535)[0m                       'min_lr_ratio': None,
+[36m(TaskRunner pid=2275535)[0m                       'total_training_steps': -1,
+[36m(TaskRunner pid=2275535)[0m                       'warmup_style': 'constant',
+[36m(TaskRunner pid=2275535)[0m                       'weight_decay': 0.01},
+[36m(TaskRunner pid=2275535)[0m             'ppo_epochs': 1,
+[36m(TaskRunner pid=2275535)[0m             'ppo_max_token_len_per_gpu': 32768,
+[36m(TaskRunner pid=2275535)[0m             'ppo_micro_batch_size': None,
+[36m(TaskRunner pid=2275535)[0m             'ppo_micro_batch_size_per_gpu': None,
+[36m(TaskRunner pid=2275535)[0m             'ppo_mini_batch_size': 64,
+[36m(TaskRunner pid=2275535)[0m             'profiler': {'all_ranks': False, 'discrete': False, 'ranks': None},
+[36m(TaskRunner pid=2275535)[0m             'rollout_n': 8,
+[36m(TaskRunner pid=2275535)[0m             'shuffle': False,
+[36m(TaskRunner pid=2275535)[0m             'strategy': 'fsdp',
+[36m(TaskRunner pid=2275535)[0m             'ulysses_sequence_parallel_size': 1,
+[36m(TaskRunner pid=2275535)[0m             'use_dynamic_bsz': False},
+[36m(TaskRunner pid=2275535)[0m  'custom_reward_function': {'name': 'compute_score', 'path': None},
+[36m(TaskRunner pid=2275535)[0m  'data': {'custom_cls': {'name': None, 'path': None},
+[36m(TaskRunner pid=2275535)[0m           'filter_overlong_prompts': True,
+[36m(TaskRunner pid=2275535)[0m           'filter_overlong_prompts_workers': 1,
+[36m(TaskRunner pid=2275535)[0m           'image_key': 'images',
+[36m(TaskRunner pid=2275535)[0m           'max_prompt_length': 1024,
+[36m(TaskRunner pid=2275535)[0m           'max_response_length': 3072,
+[36m(TaskRunner pid=2275535)[0m           'prompt_key': 'prompt',
+[36m(TaskRunner pid=2275535)[0m           'return_full_prompt': False,
+[36m(TaskRunner pid=2275535)[0m           'return_raw_chat': False,
+[36m(TaskRunner pid=2275535)[0m           'return_raw_input_ids': False,
+[36m(TaskRunner pid=2275535)[0m           'reward_fn_key': 'data_source',
+[36m(TaskRunner pid=2275535)[0m           'shuffle': True,
+[36m(TaskRunner pid=2275535)[0m           'tokenizer': None,
+[36m(TaskRunner pid=2275535)[0m           'train_batch_size': 128,
+[36m(TaskRunner pid=2275535)[0m           'train_files': 'datasets/math/Qwen2.5-Math-1.5B/easy_2.parquet',
+[36m(TaskRunner pid=2275535)[0m           'truncation': 'error',
+[36m(TaskRunner pid=2275535)[0m           'trust_remote_code': False,
+[36m(TaskRunner pid=2275535)[0m           'use_shm': False,
+[36m(TaskRunner pid=2275535)[0m           'val_batch_size': None,
+[36m(TaskRunner pid=2275535)[0m           'val_files': 'datasets/math500/test.parquet',
+[36m(TaskRunner pid=2275535)[0m           'validation_shuffle': False,
+[36m(TaskRunner pid=2275535)[0m           'video_key': 'videos'},
+[36m(TaskRunner pid=2275535)[0m  'ray_init': {'num_cpus': None, 'timeline_json_file': None},
+[36m(TaskRunner pid=2275535)[0m  'reward_model': {'enable': False,
+[36m(TaskRunner pid=2275535)[0m                   'forward_max_token_len_per_gpu': 32768,
+[36m(TaskRunner pid=2275535)[0m                   'launch_reward_fn_async': False,
+[36m(TaskRunner pid=2275535)[0m                   'max_length': None,
+[36m(TaskRunner pid=2275535)[0m                   'micro_batch_size': None,
+[36m(TaskRunner pid=2275535)[0m                   'micro_batch_size_per_gpu': None,
+[36m(TaskRunner pid=2275535)[0m                   'model': {'external_lib': None,
+[36m(TaskRunner pid=2275535)[0m                             'fsdp_config': {'forward_prefetch': False,
+[36m(TaskRunner pid=2275535)[0m                                             'fsdp_size': -1,
+[36m(TaskRunner pid=2275535)[0m                                             'param_offload': False,
+[36m(TaskRunner pid=2275535)[0m                                             'reshard_after_forward': True,
+[36m(TaskRunner pid=2275535)[0m                                             'wrap_policy': {'min_num_params': 0}},
+[36m(TaskRunner pid=2275535)[0m                             'input_tokenizer': '/obs/pretrained_models/Qwen/Qwen2.5-Math-1.5B',
+[36m(TaskRunner pid=2275535)[0m                             'path': '~/models/FsfairX-LLaMA3-RM-v0.1',
+[36m(TaskRunner pid=2275535)[0m                             'trust_remote_code': False,
+[36m(TaskRunner pid=2275535)[0m                             'use_fused_kernels': False,
+[36m(TaskRunner pid=2275535)[0m                             'use_remove_padding': False,
+[36m(TaskRunner pid=2275535)[0m                             'use_shm': False},
+[36m(TaskRunner pid=2275535)[0m                   'profiler': {'all_ranks': False,
+[36m(TaskRunner pid=2275535)[0m                                'discrete': False,
+[36m(TaskRunner pid=2275535)[0m                                'ranks': None},
+[36m(TaskRunner pid=2275535)[0m                   'reward_manager': 'naive',
+[36m(TaskRunner pid=2275535)[0m                   'sandbox_fusion': {'max_concurrent': 64,
+[36m(TaskRunner pid=2275535)[0m                                      'memory_limit_mb': 1024,
+[36m(TaskRunner pid=2275535)[0m                                      'url': None},
+[36m(TaskRunner pid=2275535)[0m                   'strategy': 'fsdp',
+[36m(TaskRunner pid=2275535)[0m                   'ulysses_sequence_parallel_size': 1,
+[36m(TaskRunner pid=2275535)[0m                   'use_dynamic_bsz': False},
+[36m(TaskRunner pid=2275535)[0m  'trainer': {'balance_batch': True,
+[36m(TaskRunner pid=2275535)[0m              'base_format': False,
+[36m(TaskRunner pid=2275535)[0m              'controller_nsight_options': {'cuda-graph-trace': 'graph',
+[36m(TaskRunner pid=2275535)[0m                                            'cuda-memory-usage': 'true',
+[36m(TaskRunner pid=2275535)[0m                                            'trace': 'cuda,nvtx,cublas,ucx'},
+[36m(TaskRunner pid=2275535)[0m              'correctness': False,
+[36m(TaskRunner pid=2275535)[0m              'critic_warmup': 0,
+[36m(TaskRunner pid=2275535)[0m              'default_hdfs_dir': None,
+[36m(TaskRunner pid=2275535)[0m              'default_local_dir': 'checkpoints/grpo/easy_2_math_Qwen2.5-Math-1.5B',
+[36m(TaskRunner pid=2275535)[0m              'del_local_ckpt_after_load': False,
+[36m(TaskRunner pid=2275535)[0m              'device': 'cuda',
+[36m(TaskRunner pid=2275535)[0m              'entropy': {'correctness': False,
+[36m(TaskRunner pid=2275535)[0m                          'enabled': False,
+[36m(TaskRunner pid=2275535)[0m                          'minimization': True},
+[36m(TaskRunner pid=2275535)[0m              'experiment_name': 'grpo_easy_2_math_Qwen2.5-Math-1.5B',
+[36m(TaskRunner pid=2275535)[0m              'length': False,
+[36m(TaskRunner pid=2275535)[0m              'log_val_generations': 0,
+[36m(TaskRunner pid=2275535)[0m              'logger': ['console', 'wandb'],
+[36m(TaskRunner pid=2275535)[0m              'max_actor_ckpt_to_keep': None,
+[36m(TaskRunner pid=2275535)[0m              'max_critic_ckpt_to_keep': None,
+[36m(TaskRunner pid=2275535)[0m              'n_gpus_per_node': 4,
+[36m(TaskRunner pid=2275535)[0m              'nnodes': 1,
+[36m(TaskRunner pid=2275535)[0m              'profile_steps': None,
+[36m(TaskRunner pid=2275535)[0m              'project_name': 'math',
+[36m(TaskRunner pid=2275535)[0m              'ray_wait_register_center_timeout': 300,
+[36m(TaskRunner pid=2275535)[0m              'resume_from_path': None,
+[36m(TaskRunner pid=2275535)[0m              'resume_mode': 'disable',
+[36m(TaskRunner pid=2275535)[0m              'rollout_data_dir': None,
+[36m(TaskRunner pid=2275535)[0m              'save_freq': 2000,
+[36m(TaskRunner pid=2275535)[0m              'test_freq': 10,
+[36m(TaskRunner pid=2275535)[0m              'total_epochs': 1,
+[36m(TaskRunner pid=2275535)[0m              'total_training_steps': None,
+[36m(TaskRunner pid=2275535)[0m              'val_before_train': True,
+[36m(TaskRunner pid=2275535)[0m              'val_only': False,
+[36m(TaskRunner pid=2275535)[0m              'validation_data_dir': 'checkpoints/grpo/easy_2_math_Qwen2.5-Math-1.5B/validation',
+[36m(TaskRunner pid=2275535)[0m              'worker_nsight_options': {'capture-range': 'cudaProfilerApi',
+[36m(TaskRunner pid=2275535)[0m                                        'capture-range-end': None,
+[36m(TaskRunner pid=2275535)[0m                                        'cuda-graph-trace': 'graph',
+[36m(TaskRunner pid=2275535)[0m                                        'cuda-memory-usage': 'true',
+[36m(TaskRunner pid=2275535)[0m                                        'kill': 'none',
+[36m(TaskRunner pid=2275535)[0m                                        'trace': 'cuda,nvtx,cublas,ucx'}}}
+[36m(TaskRunner pid=2275535)[0m INFO:2025-07-16 01:38:33,510:PyTorch version 2.6.0+cu124 available.
+[36m(TaskRunner pid=2275535)[0m Using dataset class: RLHFDataset
+[36m(TaskRunner pid=2275535)[0m Generating train split: 0 examples [00:00, ? examples/s]
+[36m(TaskRunner pid=2275535)[0m Generating train split: 5998 examples [00:00, 211217.10 examples/s]
+[36m(TaskRunner pid=2275535)[0m dataset len: 5998
+[36m(TaskRunner pid=2275535)[0m Filtering prompts longer than 1024 tokens:   0%|          | 0/5998 [00:00<?, ? examples/s]
+[36m(TaskRunner pid=2275535)[0m Filtering prompts longer than 1024 tokens:  17%|█▋        | 1000/5998 [00:00<00:01, 3937.13 examples/s]
+[36m(TaskRunner pid=2275535)[0m Filtering prompts longer than 1024 tokens:  33%|███▎      | 2000/5998 [00:00<00:00, 4191.26 examples/s]
+[36m(TaskRunner pid=2275535)[0m Filtering prompts longer than 1024 tokens:  50%|█████     | 3000/5998 [00:00<00:00, 3928.00 examples/s]
+[36m(TaskRunner pid=2275535)[0m Filtering prompts longer than 1024 tokens:  67%|██████▋   | 4000/5998 [00:01<00:00, 3908.30 examples/s]
+[36m(TaskRunner pid=2275535)[0m Filtering prompts longer than 1024 tokens:  83%|████████▎ | 5000/5998 [00:01<00:00, 4049.25 examples/s]
+[36m(TaskRunner pid=2275535)[0m filter dataset len: 5997
+[36m(TaskRunner pid=2275535)[0m Using dataset class: RLHFDataset
+[36m(TaskRunner pid=2275535)[0m Filtering prompts longer than 1024 tokens: 100%|██████████| 5998/5998 [00:01<00:00, 4102.89 examples/s]Filtering prompts longer than 1024 tokens: 100%|██████████| 5998/5998 [00:01<00:00, 3978.28 examples/s]
+[36m(TaskRunner pid=2275535)[0m dataset len: 500
+[36m(TaskRunner pid=2275535)[0m Filtering prompts longer than 1024 tokens:   0%|          | 0/500 [00:00<?, ? examples/s]
+[36m(TaskRunner pid=2275535)[0m filter dataset len: 500
+[36m(TaskRunner pid=2275535)[0m [validate_config] All configuration checks passed successfully!
+[36m(TaskRunner pid=2275535)[0m Filtering prompts longer than 1024 tokens: 100%|██████████| 500/500 [00:00<00:00, 3729.52 examples/s]Filtering prompts longer than 1024 tokens: 100%|██████████| 500/500 [00:00<00:00, 3135.21 examples/s]
+[36m(TaskRunner pid=2275535)[0m Size of train dataloader: 46, Size of val dataloader: 1
+[36m(TaskRunner pid=2275535)[0m Total training steps: 46
+[36m(TaskRunner pid=2275535)[0m colocated worker base class <class 'verl.single_controller.base.worker.Worker'>
+[36m(TaskRunner pid=2275535)[0m DeprecationWarning: `ray.state.available_resources_per_node` is a private attribute and access will be removed in a future Ray version.
+[36m(TaskRunner pid=2275535)[0m WARNING:2025-07-16 01:38:42,699:Waiting for register center actor 1RPnvQ_register_center to be ready. Elapsed time: 0 seconds out of 300 seconds.
+[36m(pid=2280062)[0m /obs/conda_envs/verl/lib/python3.11/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+[36m(pid=2280062)[0m   warnings.warn(
+[36m(pid=2280062)[0m /obs/conda_envs/verl/lib/python3.11/site-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+[36m(pid=2280062)[0m   warnings.warn(
+[36m(pid=2280391)[0m /obs/conda_envs/verl/lib/python3.11/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+[36m(pid=2280391)[0m   warnings.warn(
+[36m(pid=2280389)[0m /obs/conda_envs/verl/lib/python3.11/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+[36m(pid=2280389)[0m   warnings.warn(
+[36m(pid=2280391)[0m /obs/conda_envs/verl/lib/python3.11/site-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+[36m(WorkerDict pid=2280062)[0m Model config after override: Qwen2Config {
+[36m(WorkerDict pid=2280062)[0m   "architectures": [
+[36m(WorkerDict pid=2280062)[0m     "Qwen2ForCausalLM"
+[36m(WorkerDict pid=2280062)[0m   ],
+[36m(WorkerDict pid=2280062)[0m   "attention_dropout": 0.0,
+[36m(WorkerDict pid=2280062)[0m   "eos_token_id": 151643,
+[36m(WorkerDict pid=2280062)[0m   "hidden_act": "silu",
+[36m(WorkerDict pid=2280062)[0m   "hidden_size": 1536,
+[36m(WorkerDict pid=2280062)[0m   "initializer_range": 0.02,
+[36m(WorkerDict pid=2280062)[0m   "intermediate_size": 8960,
+[36m(WorkerDict pid=2280062)[0m   "max_position_embeddings": 4096,
+[36m(WorkerDict pid=2280062)[0m   "max_window_layers": 21,
+[36m(WorkerDict pid=2280062)[0m   "model_type": "qwen2",
+[36m(WorkerDict pid=2280062)[0m   "num_attention_heads": 12,
+[36m(WorkerDict pid=2280062)[0m   "num_hidden_layers": 28,
+[36m(WorkerDict pid=2280062)[0m   "num_key_value_heads": 2,
+[36m(WorkerDict pid=2280062)[0m   "pad_token_id": 151643,
+[36m(WorkerDict pid=2280062)[0m   "rms_norm_eps": 1e-06,
+[36m(WorkerDict pid=2280062)[0m   "rope_scaling": null,
+[36m(WorkerDict pid=2280062)[0m   "rope_theta": 10000,
+[36m(WorkerDict pid=2280062)[0m   "sliding_window": 4096,
+[36m(WorkerDict pid=2280062)[0m   "tie_word_embeddings": true,
+[36m(WorkerDict pid=2280062)[0m   "torch_dtype": "bfloat16",
+[36m(WorkerDict pid=2280062)[0m   "transformers_version": "4.52.4",
+[36m(WorkerDict pid=2280062)[0m   "use_cache": true,
+[36m(WorkerDict pid=2280062)[0m   "use_mrope": false,
+[36m(WorkerDict pid=2280062)[0m   "use_sliding_window": false,
+[36m(WorkerDict pid=2280062)[0m   "vocab_size": 151936
+[36m(WorkerDict pid=2280062)[0m }
+[36m(WorkerDict pid=2280062)[0m 
+[36m(WorkerDict pid=2280062)[0m You are attempting to use Flash Attention 2.0 with a model not initialized on GPU. Make sure to move the model to GPU after initializing it on CPU with `model.to('cuda')`.
+[36m(pid=2280390)[0m /obs/conda_envs/verl/lib/python3.11/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+[36m(pid=2280390)[0m   warnings.warn([32m [repeated 4x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+[36m(pid=2280390)[0m /obs/conda_envs/verl/lib/python3.11/site-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.[32m [repeated 2x across cluster][0m
+[36m(WorkerDict pid=2280062)[0m None
+[36m(WorkerDict pid=2280062)[0m Monkey patch _flash_attention_forward in transformers.integrations.flash_attention
+[36m(WorkerDict pid=2280062)[0m Skipping monkey patch for Qwen2ForCausalLM as use_fused_kernels is False or fused_kernels_backend is torch
+[36m(WorkerDict pid=2280062)[0m Qwen2ForCausalLM contains 1.54B parameters
+[36m(WorkerDict pid=2280062)[0m wrap_policy: functools.partial(<function _or_policy at 0x7f5bed4a4d60>, policies=[functools.partial(<function transformer_auto_wrap_policy at 0x7f5bed4a4c20>, transformer_layer_cls={<class 'transformers.models.qwen2.modeling_qwen2.Qwen2DecoderLayer'>})])
+[36m(WorkerDict pid=2280062)[0m NCCL version 2.21.5+cuda12.4
+[36m(WorkerDict pid=2280062)[0m Actor use_remove_padding=True
+[36m(WorkerDict pid=2280062)[0m Actor use_fused_kernels=False
+[36m(WorkerDict pid=2280062)[0m Model config after override: Qwen2Config {
+[36m(WorkerDict pid=2280062)[0m   "architectures": [
+[36m(WorkerDict pid=2280062)[0m     "Qwen2ForCausalLM"
+[36m(WorkerDict pid=2280062)[0m   ],
+[36m(WorkerDict pid=2280062)[0m   "attention_dropout": 0.0,
+[36m(WorkerDict pid=2280062)[0m   "eos_token_id": 151643,
+[36m(WorkerDict pid=2280062)[0m   "hidden_act": "silu",
+[36m(WorkerDict pid=2280062)[0m   "hidden_size": 1536,
+[36m(WorkerDict pid=2280062)[0m   "initializer_range": 0.02,
+[36m(WorkerDict pid=2280062)[0m   "intermediate_size": 8960,
+[36m(WorkerDict pid=2280062)[0m   "max_position_embeddings": 4096,
+[36m(WorkerDict pid=2280062)[0m   "max_window_layers": 21,
+[36m(WorkerDict pid=2280062)[0m   "model_type": "qwen2",
+[36m(WorkerDict pid=2280062)[0m   "num_attention_heads": 12,
+[36m(WorkerDict pid=2280062)[0m   "num_hidden_layers": 28,
+[36m(WorkerDict pid=2280062)[0m   "num_key_value_heads": 2,
+[36m(WorkerDict pid=2280062)[0m   "pad_token_id": 151643,
+[36m(WorkerDict pid=2280062)[0m   "rms_norm_eps": 1e-06,
+[36m(WorkerDict pid=2280062)[0m   "rope_scaling": null,
+[36m(WorkerDict pid=2280062)[0m   "rope_theta": 10000,
+[36m(WorkerDict pid=2280062)[0m   "sliding_window": 4096,
+[36m(WorkerDict pid=2280062)[0m   "tie_word_embeddings": true,
+[36m(WorkerDict pid=2280062)[0m   "torch_dtype": "bfloat16",
+[36m(WorkerDict pid=2280062)[0m   "transformers_version": "4.52.4",
+[36m(WorkerDict pid=2280062)[0m   "use_cache": true,
+[36m(WorkerDict pid=2280062)[0m   "use_mrope": false,
+[36m(WorkerDict pid=2280062)[0m   "use_sliding_window": false,
+[36m(WorkerDict pid=2280062)[0m   "vocab_size": 151936
+[36m(WorkerDict pid=2280062)[0m }
+[36m(WorkerDict pid=2280062)[0m 
+[36m(WorkerDict pid=2280389)[0m None[32m [repeated 3x across cluster][0m
+[36m(WorkerDict pid=2280389)[0m Monkey patch _flash_attention_forward in transformers.integrations.flash_attention[32m [repeated 3x across cluster][0m
+[36m(WorkerDict pid=2280389)[0m Skipping monkey patch for Qwen2ForCausalLM as use_fused_kernels is False or fused_kernels_backend is torch[32m [repeated 3x across cluster][0m
+[36m(WorkerDict pid=2280062)[0m Flash Attention 2.0 only supports torch.float16 and torch.bfloat16 dtypes, but the current dype in Qwen2ForCausalLM is torch.float32. You should run training or inference using Automatic Mixed-Precision via the `with torch.autocast(device_type='torch_device'):` decorator, or load the model with the `torch_dtype` argument. Example: `model = AutoModel.from_pretrained("openai/whisper-tiny", attn_implementation="flash_attention_2", torch_dtype=torch.float16)`
+[36m(WorkerDict pid=2280390)[0m You are attempting to use Flash Attention 2.0 with a model not initialized on GPU. Make sure to move the model to GPU after initializing it on CPU with `model.to('cuda')`.[32m [repeated 3x across cluster][0m
+[36m(WorkerDict pid=2280062)[0m /obs/conda_envs/verl/lib/python3.11/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+[36m(WorkerDict pid=2280062)[0m   warnings.warn(
+[36m(WorkerDict pid=2280062)[0m Qwen2ForCausalLM contains 1.54B parameters
+[36m(WorkerDict pid=2280062)[0m wrap_policy: functools.partial(<function _or_policy at 0x7f5bed4a4d60>, policies=[functools.partial(<function transformer_auto_wrap_policy at 0x7f5bed4a4c20>, transformer_layer_cls={<class 'transformers.models.qwen2.modeling_qwen2.Qwen2DecoderLayer'>})])
+[36m(WorkerDict pid=2280062)[0m Total steps: 46, num_warmup_steps: 0
+[36m(WorkerDict pid=2280062)[0m Actor use_remove_padding=True
+[36m(WorkerDict pid=2280062)[0m Actor use_fused_kernels=False
+[36m(WorkerDict pid=2280062)[0m WARNING 07-16 01:39:33 [cuda.py:96] To see benefits of async output processing, enable CUDA graph. Since, enforce-eager is enabled, async output processor cannot be used
+[36m(WorkerDict pid=2280389)[0m Monkey patch _flash_attention_forward in transformers.integrations.flash_attention[32m [repeated 4x across cluster][0m
+[36m(WorkerDict pid=2280389)[0m Skipping monkey patch for Qwen2ForCausalLM as use_fused_kernels is False or fused_kernels_backend is torch[32m [repeated 4x across cluster][0m
+[36m(WorkerDict pid=2280062)[0m WARNING 07-16 01:39:35 [utils.py:2413] Methods determine_num_available_blocks,device_config,get_cache_block_size_bytes,initialize_cache not implemented in <vllm.v1.worker.gpu_worker.Worker object at 0x7f59f3b7ebd0>
+[36m(WorkerDict pid=2280390)[0m NCCL version 2.21.5+cuda12.4
+[36m(WorkerDict pid=2280062)[0m WARNING 07-16 01:39:38 [topk_topp_sampler.py:69] FlashInfer is not available. Falling back to the PyTorch-native implementation of top-p & top-k sampling. For the best performance, please install FlashInfer.
+[36m(WorkerDict pid=2280062)[0m kwargs: {'n': 8, 'logprobs': 0, 'max_tokens': 3072, 'detokenize': False, 'temperature': 1.0, 'top_k': -1, 'top_p': 1, 'ignore_eos': False}
+[36m(WorkerDict pid=2280389)[0m WARNING 07-16 01:39:33 [cuda.py:96] To see benefits of async output processing, enable CUDA graph. Since, enforce-eager is enabled, async output processor cannot be used[32m [repeated 3x across cluster][0m
+[36m(WorkerDict pid=2280389)[0m WARNING 07-16 01:39:35 [utils.py:2413] Methods determine_num_available_blocks,device_config,get_cache_block_size_bytes,initialize_cache not implemented in <vllm.v1.worker.gpu_worker.Worker object at 0x7ef13a2d5a90>[32m [repeated 3x across cluster][0m
+[36m(WorkerDict pid=2280391)[0m WARNING 07-16 01:39:38 [topk_topp_sampler.py:69] FlashInfer is not available. Falling back to the PyTorch-native implementation of top-p & top-k sampling. For the best performance, please install FlashInfer.[32m [repeated 3x across cluster][0m
+[36m(WorkerDict pid=2280062)[0m /obs/conda_envs/verl/lib/python3.11/site-packages/torch/distributed/fsdp/fully_sharded_data_parallel.py:690: FutureWarning: FSDP.state_dict_type() and FSDP.set_state_dict_type() are being deprecated. Please use APIs, get_state_dict() and set_state_dict(), which can support different parallelisms, FSDP1, FSDP2, DDP. API doc: https://pytorch.org/docs/stable/distributed.checkpoint.html#torch.distributed.checkpoint.state_dict.get_state_dict .Tutorial: https://pytorch.org/tutorials/recipes/distributed_checkpoint_recipe.html .
+[36m(WorkerDict pid=2280390)[0m Flash Attention 2.0 only supports torch.float16 and torch.bfloat16 dtypes, but the current dype in Qwen2ForCausalLM is torch.float32. You should run training or inference using Automatic Mixed-Precision via the `with torch.autocast(device_type='torch_device'):` decorator, or load the model with the `torch_dtype` argument. Example: `model = AutoModel.from_pretrained("openai/whisper-tiny", attn_implementation="flash_attention_2", torch_dtype=torch.float16)`[32m [repeated 3x across cluster][0m
+[36m(WorkerDict pid=2280390)[0m /obs/conda_envs/verl/lib/python3.11/site-packages/_distutils_hack/__init__.py:53: UserWarning: Reliance on distutils from stdlib is deprecated. Users must rely on setuptools to provide the distutils module. Avoid importing distutils or import setuptools first, and avoid setting SETUPTOOLS_USE_DISTUTILS=stdlib. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml[32m [repeated 3x across cluster][0m
+[36m(WorkerDict pid=2280062)[0m   warnings.warn([32m [repeated 4x across cluster][0m
+[36m(TaskRunner pid=2275535)[0m wandb: Currently logged in as: zjj1423115494 (bjtu-jiajun) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+[36m(TaskRunner pid=2275535)[0m wandb: Tracking run with wandb version 0.20.1
+[36m(TaskRunner pid=2275535)[0m wandb: Run data is saved locally in /obs/users/jiajun/verl/wandb/run-20250716_013950-hy3gtyca
+[36m(TaskRunner pid=2275535)[0m wandb: Run `wandb offline` to turn off syncing.
+[36m(TaskRunner pid=2275535)[0m wandb: Syncing run grpo_easy_2_math_Qwen2.5-Math-1.5B
+[36m(TaskRunner pid=2275535)[0m wandb: ⭐️ View project at https://wandb.ai/bjtu-jiajun/math
+[36m(TaskRunner pid=2275535)[0m wandb: 🚀 View run at https://wandb.ai/bjtu-jiajun/math/runs/hy3gtyca
+[36m(TaskRunner pid=2275535)[0m test_gen_batch meta info: {'eos_token_id': 151643, 'pad_token_id': 151643, 'recompute_log_prob': False, 'do_sample': False, 'validate': True}
+[36m(TaskRunner pid=2275535)[0m validation generation end
+[36m(WorkerDict pid=2280389)[0m kwargs: {'n': 8, 'logprobs': 0, 'max_tokens': 3072, 'detokenize': False, 'temperature': 1.0, 'top_k': -1, 'top_p': 1, 'ignore_eos': False}[32m [repeated 3x across cluster][0m
+[36m(TaskRunner pid=2275535)[0m [prompt] system
+[36m(TaskRunner pid=2275535)[0m Please reason step by step, and put your final answer within \boxed{}.
+[36m(TaskRunner pid=2275535)[0m user
+[36m(TaskRunner pid=2275535)[0m Convert the point $(0,3)$ in rectangular coordinates to polar coordinates.  Enter your answer in the form $(r,\theta),$ where $r > 0$ and $0 \le \theta < 2 \pi.$ Let's think step by step and output the final answer within \boxed{}.
+[36m(TaskRunner pid=2275535)[0m assistant
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m [response] To convert the point \((0, 3)\) from rectangular coordinates to polar coordinates, we need to find the radius \(r\) and the angle \(\theta\).
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m 1. **Radius \(r\)**:
+[36m(TaskRunner pid=2275535)[0m    The radius \(r\) is the distance from the origin to the point \((0, 3)\). It can be calculated using the Pythagorean theorem:
+[36m(TaskRunner pid=2275535)[0m    \[
+[36m(TaskRunner pid=2275535)[0m    r = \sqrt{x^2 + y^2}
+[36m(TaskRunner pid=2275535)[0m    \]
+[36m(TaskRunner pid=2275535)[0m    where \(x = 0\) and \(y = 3\).
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m 2. **Angle \(\theta\)**:
+[36m(TaskRunner pid=2275535)[0m    The angle \(\theta\) is the angle formed with the positive x-axis. It can be calculated using the arctangent function:
+[36m(TaskRunner pid=2275535)[0m    \[
+[36m(TaskRunner pid=2275535)[0m    \theta = \arctan\left(\frac{y}{x}\right)
+[36m(TaskRunner pid=2275535)[0m    \]
+[36m(TaskRunner pid=2275535)[0m    However, since \(x = 0\), we need to consider the special case where the point lies on the y-axis. In this case, \(\theta = \frac{\pi}{2}\) if \(y > 0\) and \(\theta = \frac{3\pi}{2}\) if \(y < 0\).
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m Let's calculate these values using Python.
+[36m(TaskRunner pid=2275535)[0m ```python
+[36m(TaskRunner pid=2275535)[0m import math
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m # Given rectangular coordinates
+[36m(TaskRunner pid=2275535)[0m x = 0
+[36m(TaskRunner pid=2275535)[0m y = 3
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m # Calculate radius r
+[36m(TaskRunner pid=2275535)[0m r = math.sqrt(x**2 + y**2)
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m # Calculate angle theta
+[36m(TaskRunner pid=2275535)[0m # Since x = 0, we need to handle the special case
+[36m(TaskRunner pid=2275535)[0m if x == 0:
+[36m(TaskRunner pid=2275535)[0m     if y > 0:
+[36m(TaskRunner pid=2275535)[0m         theta = math.pi / 2
+[36m(TaskRunner pid=2275535)[0m     else:
+[36m(TaskRunner pid=2275535)[0m         theta = 3 * math.pi / 2
+[36m(TaskRunner pid=2275535)[0m else:
+[36m(TaskRunner pid=2275535)[0m     theta = math.atan2(y, x)
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m # Ensure theta is in the range [0, 2*pi)
+[36m(TaskRunner pid=2275535)[0m if theta < 0:
+[36m(TaskRunner pid=2275535)[0m     theta += 2 * math.pi
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m print(((r, theta)))
+[36m(TaskRunner pid=2275535)[0m ```
+[36m(TaskRunner pid=2275535)[0m ```output
+[36m(TaskRunner pid=2275535)[0m (3.0, 1.5707963267948966)
+[36m(TaskRunner pid=2275535)[0m ```
+[36m(TaskRunner pid=2275535)[0m The polar coordinates for the point \((0, 3)\) are \((3.0, 1.5707963267948966)\).
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m In terms of \(\pi\), this is \((3, \frac{\pi}{2})\).
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m Thus, the final answer is:
+[36m(TaskRunner pid=2275535)[0m \[
+[36m(TaskRunner pid=2275535)[0m \boxed{(3, \frac{\pi}{2})}
+[36m(TaskRunner pid=2275535)[0m \]
+[36m(TaskRunner pid=2275535)[0m [ground_truth] \left( 3, \frac{\pi}{2} \right)
+[36m(TaskRunner pid=2275535)[0m [score] 1.0
+[36m(TaskRunner pid=2275535)[0m len reward_extra_infos_dict['reward']: 500
+[36m(TaskRunner pid=2275535)[0m len reward_extra_infos_dict['index']: 500
+[36m(TaskRunner pid=2275535)[0m len reward_extra_infos_dict['ground_truth']: 500
+[36m(TaskRunner pid=2275535)[0m len reward_extra_infos_dict['entropys']: 500
+[36m(TaskRunner pid=2275535)[0m Dumped generations to checkpoints/grpo/easy_2_math_Qwen2.5-Math-1.5B/validation/0.jsonl
+[36m(TaskRunner pid=2275535)[0m ('Initial validation metrics: '
+[36m(TaskRunner pid=2275535)[0m  "{'val-core/HuggingFaceH4/MATH-500/reward/mean@1': np.float64(0.642), "
+[36m(TaskRunner pid=2275535)[0m  "'val-core/HuggingFaceH4/MATH-500/reward/pass@1': np.float64(0.642), "
+[36m(TaskRunner pid=2275535)[0m  "'val-aux/HuggingFaceH4/MATH-500/index/mean@1': np.float64(249.5), "
+[36m(TaskRunner pid=2275535)[0m  "'val-aux/HuggingFaceH4/MATH-500/index/pass@1': np.float64(0.998), "
+[36m(TaskRunner pid=2275535)[0m  "'val-aux/HuggingFaceH4/MATH-500/entropys/mean@1': "
+[36m(TaskRunner pid=2275535)[0m  
+[36m(TaskRunner pid=2275535)[0m 'np.float64(0.1772461023516953), '
+[36m(TaskRunner pid=2275535)[0m  "'val-aux/HuggingFaceH4/MATH-500/entropys/pass@1': np.float64(1.0)}")
+[36m(TaskRunner pid=2275535)[0m step:0 - val-core/HuggingFaceH4/MATH-500/reward/mean@1:0.642 - val-core/HuggingFaceH4/MATH-500/reward/pass@1:0.642 - val-aux/HuggingFaceH4/MATH-500/index/mean@1:249.500 - val-aux/HuggingFaceH4/MATH-500/index/pass@1:0.998 - val-aux/HuggingFaceH4/MATH-500/entropys/mean@1:0.177 - val-aux/HuggingFaceH4/MATH-500/entropys/pass@1:1.000
+[36m(TaskRunner pid=2275535)[0m Training Progress:   0%|          | 0/46 [00:00<?, ?it/s]
+[36m(WorkerDict pid=2280390)[0m /obs/conda_envs/verl/lib/python3.11/site-packages/torch/distributed/fsdp/fully_sharded_data_parallel.py:690: FutureWarning: FSDP.state_dict_type() and FSDP.set_state_dict_type() are being deprecated. Please use APIs, get_state_dict() and set_state_dict(), which can support different parallelisms, FSDP1, FSDP2, DDP. API doc: https://pytorch.org/docs/stable/distributed.checkpoint.html#torch.distributed.checkpoint.state_dict.get_state_dict .Tutorial: https://pytorch.org/tutorials/recipes/distributed_checkpoint_recipe.html .[32m [repeated 3x across cluster][0m
+[36m(WorkerDict pid=2280390)[0m   warnings.warn([32m [repeated 3x across cluster][0m
+[36m(TaskRunner pid=2275535)[0m WARNING:2025-07-16 01:41:48,033:We did not manage to extract a prediction in the correct format. Gold: ['\\boxed{5}'], Pred: ['Compute\nFirst, perform calculations step by step and output the final answer within \\boxed{}. bigot>sum 다르atio #},\n• \\\\2^n\n,\\rule{18em}{0ex}\npermill improvised']
+[36m(TaskRunner pid=2275535)[0m WARNING:2025-07-16 01:41:49,127:We did not manage to extract a prediction in the correct format. Gold: ['\\boxed{30}'], Pred: ['ready \\boxed{}']
+[36m(TaskRunner pid=2275535)[0m WARNING:2025-07-16 01:41:49,243:We did not manage to extract a prediction in the correct format. Gold: ['\\boxed{5}'], Pred: [' $$\n\\boxed{\\text{##II']
+[36m(TaskRunner pid=2275535)[0m WARNING:2025-07-16 01:41:49,308:We did not manage to extract a prediction in the correct format. Gold: ['\\boxed{(-2,-9)}'], Pred: ['一会儿{switch}引领ETHz {switch} {switch} {switch} {switch}\n\nCorrection: The solution to the problem is presented below.']
+[36m(TaskRunner pid=2275535)[0m WARNING:2025-07-16 01:41:50,938:We did not manage to extract a prediction in the correct format. Gold: ['\\boxed{18}'], Pred: ['Numerical Analysis\nIn step-time\n纯洁 McDonnell-']
+[36m(TaskRunner pid=2275535)[0m WARNING:2025-07-16 01:41:51,939:We did not manage to extract a prediction in the correct format. Gold: ['\\boxed{64}'], Pred: ['Calculate the result!']
+[36m(TaskRunner pid=2275535)[0m WARNING:2025-07-16 01:41:51,948:We did not manage to extract a prediction in the correct format. Gold: ['\\boxed{\\frac{1}{64}}'], Pred: ['事宜数解题哈。 thanks for your attention!某 Aleph pure).\n(the original expression was D']
+[36m(TaskRunner pid=2275535)[0m WARNING:2025-07-16 01:41:51,981:We did not manage to extract a prediction in the correct format. Gold: ['\\boxed{73}'], Pred: ['Given that are the largest and smallest geom']
+[36m(TaskRunner pid=2275535)[0m step:1 - global_seqlen/min:222578.000 - global_seqlen/max:250551.000 - global_seqlen/minmax_diff:27973.000 - global_seqlen/balanced_min:231675.000 - global_seqlen/balanced_max:231676.000 - global_seqlen/mean:231675.500 - actor/entropy:0.452 - actor/kl_loss:0.000 - actor/kl_coef:0.001 - actor/pg_loss:0.221 - actor/pg_clipfrac:0.000 - actor/ppo_kl:-0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.104 - perf/mfu/actor:0.314 - perf/max_memory_allocated_gb:49.381 - perf/max_memory_reserved_gb:61.631 - perf/cpu_memory_used_gb:197.766 - actor/lr:0.000 - training/global_step:1.000 - training/epoch:0.000 - critic/score/mean:0.518 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.518 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.246 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.246 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:804.248 - response_length/max:3072.000 - response_length/min:3.000 - response_length/clip_ratio:0.067 - prompt_length/mean:100.734 - prompt_length/max:683.000 - prompt_length/min:52.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:56.490 - timing_s/reshard:0.590 - timing_s/gen:59.197 - timing_s/reward:4.389 - timing_s/old_log_prob:6.158 - timing_s/ref:7.072 - timing_s/adv:0.052 - timing_s/update_actor:27.297 - timing_s/step:104.256 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.072 - timing_per_token_ms/ref:0.008 - timing_per_token_ms/update_actor:0.029 - perf/total_num_tokens:926702.000 - perf/time_per_step:104.256 - perf/throughput:2222.182
+[36m(TaskRunner pid=2275535)[0m Training Progress:   2%|▏         | 1/46 [01:44<1:18:25, 104.56s/it]
+[36m(TaskRunner pid=2275535)[0m WARNING:2025-07-16 01:43:31,045:We did not manage to extract a prediction in the correct format. Gold: ['\\boxed{-38}'], Pred: ['Express']
+[36m(TaskRunner pid=2275535)[0m WARNING:2025-07-16 01:43:31,636:We did not manage to extract a prediction in the correct format. Gold: ['\\boxed{14}'], Pred: ['Please reason step by step, and put your final answer within \\boxed{}.cant随时随地在线答题\n聪聪每晚7点(19时)总能投诉“不要再坐了…”一直_COUNT到两点(14时).时间榍 Kulauli强太大了.чик给你25乘以a加上75乘以b来解决(25a+75b). Please reason step by step, and put your final answer within \\boxed{}.cant随时随地在线答题\n聪聪每晚7点(19时)总能投诉“不要再坐了…”一直_COUNT到两点(14时).时间_POINTERPELL too big.快给25乘以a加上75乘以b来解决(25a+75b). Please reason step by step, and put your final answer within \\boxed{}.cant随时随地在线答题\n聪聪每晚7点(19时)总能投诉“不要再坐了…”一直_COUNT到两点(14时).时间ometer强太大了.чик给你25乘以a加上75乘以b来解决(25a+75b).( \\boxed)Please reason step by step, and put your final answer within \\boxed{}.cant随时随地在线答题\n broadcaster']
+[36m(TaskRunner pid=2275535)[0m WARNING:2025-07-16 01:43:32,487:We did not manage to extract a prediction in the correct format. Gold: ['\\boxed{12}'], Pred: ['To solve this problem, we need to identify the divisors that are common to all the given numbers in the list \n\n! rhet']
+[36m(TaskRunner pid=2275535)[0m WARNING:2025-07-16 01:43:33,627:We did not manage to extract a prediction in the correct format. Gold: ['\\boxed{4\\sqrt{6}}'], Pred: ["I'm sorry, but I can't interpret the given diagram without more context. It is difficult to understand the problem without a clear diagram or description of the setup. Please provide more information or clarify if I can assist you any further."]
+[36m(TaskRunner pid=2275535)[0m step:2 - global_seqlen/min:206510.000 - global_seqlen/max:220624.000 - global_seqlen/minmax_diff:14114.000 - global_seqlen/balanced_min:215973.000 - global_seqlen/balanced_max:215974.000 - global_seqlen/mean:215973.250 - actor/entropy:0.621 - actor/kl_loss:0.000 - actor/kl_coef:0.001 - actor/pg_loss:0.184 - actor/pg_clipfrac:0.000 - actor/ppo_kl:-0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.117 - perf/mfu/actor:0.318 - perf/max_memory_allocated_gb:49.381 - perf/max_memory_reserved_gb:83.559 - perf/cpu_memory_used_gb:198.732 - actor/lr:0.000 - training/global_step:2.000 - training/epoch:0.000 - critic/score/mean:0.575 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.575 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.291 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.291 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:740.528 - response_length/max:3072.000 - response_length/min:2.000 - response_length/clip_ratio:0.047 - prompt_length/mean:103.117 - prompt_length/max:298.000 - prompt_length/min:53.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:55.124 - timing_s/reshard:0.580 - timing_s/gen:57.753 - timing_s/reward:4.384 - timing_s/old_log_prob:6.451 - timing_s/ref:5.314 - timing_s/adv:0.041 - timing_s/update_actor:24.952 - timing_s/step:98.968 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.076 - timing_per_token_ms/ref:0.006 - timing_per_token_ms/update_actor:0.029 - perf/total_num_tokens:863893.000 - perf/time_per_step:98.968 - perf/throughput:2182.259
+[36m(TaskRunner pid=2275535)[0m Training Progress:   4%|▍         | 2/46 [03:23<1:14:17, 101.30s/it]
+[36m(TaskRunner pid=2275535)[0m step:3 - global_seqlen/min:195962.000 - global_seqlen/max:224186.000 - global_seqlen/minmax_diff:28224.000 - global_seqlen/balanced_min:213507.000 - global_seqlen/balanced_max:213508.000 - global_seqlen/mean:213507.500 - actor/entropy:0.507 - actor/kl_loss:0.000 - actor/kl_coef:0.001 - actor/pg_loss:0.189 - actor/pg_clipfrac:0.000 - actor/ppo_kl:-0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.110 - perf/mfu/actor:0.303 - perf/max_memory_allocated_gb:49.381 - perf/max_memory_reserved_gb:83.559 - perf/cpu_memory_used_gb:198.346 - actor/lr:0.000 - training/global_step:3.000 - training/epoch:0.000 - critic/score/mean:0.650 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.650 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.291 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.291 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:730.904 - response_length/max:3072.000 - response_length/min:3.000 - response_length/clip_ratio:0.054 - prompt_length/mean:103.109 - prompt_length/max:330.000 - prompt_length/min:52.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:55.706 - timing_s/reshard:0.751 - timing_s/gen:59.464 - timing_s/reward:4.105 - timing_s/old_log_prob:6.401 - timing_s/ref:5.622 - timing_s/adv:0.054 - timing_s/update_actor:25.973 - timing_s/step:101.697 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.079 - timing_per_token_ms/ref:0.007 - timing_per_token_ms/update_actor:0.030 - perf/total_num_tokens:854030.000 - perf/time_per_step:101.697 - perf/throughput:2099.444
+[36m(TaskRunner pid=2275535)[0m Training Progress:   7%|▋         | 3/46 [05:05<1:12:44, 101.51s/it]
+[36m(TaskRunner pid=2275535)[0m WARNING:2025-07-16 01:46:52,181:We did not manage to extract a prediction in the correct format. Gold: ['\\boxed{5600}'], Pred: ["Let's solve this problem step-by-step using Python and SymPy."]
+[36m(TaskRunner pid=2275535)[0m WARNING:2025-07-16 01:46:54,456:We did not manage to extract a prediction in the correct format. Gold: ['\\boxed{8}'], Pred: ['Brainly electrons are what free users can see step by step and output the final answer within \\boxed{}. TimeInterval time. Noted by STOP.异常fty. Noted by STOP.异常fty.']
+[36m(TaskRunner pid=2275535)[0m WARNING:2025-07-16 01:46:54,670:We did not manage to extract a prediction in the correct format. Gold: ['\\boxed{2010}'], Pred: ['Please reason step by step, and put your final answer within \\boxed{}. Sgt.']
+[36m(TaskRunner pid=2275535)[0m step:4 - global_seqlen/min:198808.000 - global_seqlen/max:239674.000 - global_seqlen/minmax_diff:40866.000 - global_seqlen/balanced_min:222349.000 - global_seqlen/balanced_max:222350.000 - global_seqlen/mean:222349.250 - actor/entropy:0.408 - actor/kl_loss:0.001 - actor/kl_coef:0.001 - actor/pg_loss:0.151 - actor/pg_clipfrac:0.000 - actor/ppo_kl:-0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.105 - perf/mfu/actor:0.317 - perf/max_memory_allocated_gb:50.567 - perf/max_memory_reserved_gb:83.559 - perf/cpu_memory_used_gb:198.376 - actor/lr:0.000 - training/global_step:4.000 - training/epoch:0.000 - critic/score/mean:0.636 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.636 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.230 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.230 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:755.716 - response_length/max:3072.000 - response_length/min:10.000 - response_length/clip_ratio:0.040 - prompt_length/mean:112.836 - prompt_length/max:882.000 - prompt_length/min:53.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:56.595 - timing_s/reshard:0.640 - timing_s/gen:57.954 - timing_s/reward:3.167 - timing_s/old_log_prob:5.896 - timing_s/ref:5.502 - timing_s/adv:0.039 - timing_s/update_actor:25.838 - timing_s/step:98.456 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.075 - timing_per_token_ms/ref:0.006 - timing_per_token_ms/update_actor:0.029 - perf/total_num_tokens:889397.000 - perf/time_per_step:98.456 - perf/throughput:2258.357
+[36m(TaskRunner pid=2275535)[0m Training Progress:   9%|▊         | 4/46 [06:43<1:10:13, 100.32s/it]
+[36m(TaskRunner pid=2275535)[0m WARNING:2025-07-16 01:48:31,754:We did not manage to extract a prediction in the correct format. Gold: ['\\boxed{\\frac{29}{19}}'], Pred: ['Hint: Splitting into parts is often easier']
+[36m(TaskRunner pid=2275535)[0m step:5 - global_seqlen/min:200469.000 - global_seqlen/max:262168.000 - global_seqlen/minmax_diff:61699.000 - global_seqlen/balanced_min:221251.000 - global_seqlen/balanced_max:221252.000 - global_seqlen/mean:221251.250 - actor/entropy:0.334 - actor/kl_loss:0.001 - actor/kl_coef:0.001 - actor/pg_loss:0.304 - actor/pg_clipfrac:0.000 - actor/ppo_kl:0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.106 - perf/mfu/actor:0.315 - perf/max_memory_allocated_gb:50.567 - perf/max_memory_reserved_gb:83.559 - perf/cpu_memory_used_gb:198.688 - actor/lr:0.000 - training/global_step:5.000 - training/epoch:0.000 - critic/score/mean:0.619 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.619 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.247 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.247 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:748.708 - response_length/max:3072.000 - response_length/min:7.000 - response_length/clip_ratio:0.043 - prompt_length/mean:115.555 - prompt_length/max:883.000 - prompt_length/min:51.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:55.762 - timing_s/reshard:0.579 - timing_s/gen:58.092 - timing_s/reward:3.160 - timing_s/old_log_prob:5.840 - timing_s/ref:5.435 - timing_s/adv:0.051 - timing_s/update_actor:25.777 - timing_s/step:98.456 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.076 - timing_per_token_ms/ref:0.006 - timing_per_token_ms/update_actor:0.029 - perf/total_num_tokens:885005.000 - perf/time_per_step:98.456 - perf/throughput:2247.218
+[36m(TaskRunner pid=2275535)[0m Training Progress:  11%|█         | 5/46 [08:22<1:08:06, 99.66s/it] 
+[36m(TaskRunner pid=2275535)[0m WARNING:2025-07-16 01:50:08,872:We did not manage to extract a prediction in the correct format. Gold: ['\\boxed{2800}'], Pred: ['##']
+[36m(TaskRunner pid=2275535)[0m step:6 - global_seqlen/min:186010.000 - global_seqlen/max:231374.000 - global_seqlen/minmax_diff:45364.000 - global_seqlen/balanced_min:211152.000 - global_seqlen/balanced_max:211153.000 - global_seqlen/mean:211152.250 - actor/entropy:0.348 - actor/kl_loss:0.001 - actor/kl_coef:0.001 - actor/pg_loss:0.190 - actor/pg_clipfrac:0.000 - actor/ppo_kl:-0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.104 - perf/mfu/actor:0.311 - perf/max_memory_allocated_gb:50.851 - perf/max_memory_reserved_gb:83.559 - perf/cpu_memory_used_gb:198.038 - actor/lr:0.000 - training/global_step:6.000 - training/epoch:0.000 - critic/score/mean:0.653 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.653 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.225 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.225 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:722.087 - response_length/max:3072.000 - response_length/min:2.000 - response_length/clip_ratio:0.051 - prompt_length/mean:102.727 - prompt_length/max:334.000 - prompt_length/min:53.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:55.335 - timing_s/reshard:0.612 - timing_s/gen:57.297 - timing_s/reward:3.410 - timing_s/old_log_prob:5.528 - timing_s/ref:5.213 - timing_s/adv:0.047 - timing_s/update_actor:24.882 - timing_s/step:96.462 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.077 - timing_per_token_ms/ref:0.006 - timing_per_token_ms/update_actor:0.029 - perf/total_num_tokens:844609.000 - perf/time_per_step:96.462 - perf/throughput:2188.972
+[36m(TaskRunner pid=2275535)[0m Training Progress:  13%|█▎        | 6/46 [09:58<1:05:43, 98.59s/it]
+[36m(TaskRunner pid=2275535)[0m step:7 - global_seqlen/min:175642.000 - global_seqlen/max:195686.000 - global_seqlen/minmax_diff:20044.000 - global_seqlen/balanced_min:182661.000 - global_seqlen/balanced_max:182662.000 - global_seqlen/mean:182661.250 - actor/entropy:0.268 - actor/kl_loss:0.002 - actor/kl_coef:0.001 - actor/pg_loss:0.220 - actor/pg_clipfrac:0.000 - actor/ppo_kl:0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.102 - perf/mfu/actor:0.302 - perf/max_memory_allocated_gb:50.851 - perf/max_memory_reserved_gb:83.559 - perf/cpu_memory_used_gb:198.915 - actor/lr:0.000 - training/global_step:7.000 - training/epoch:0.000 - critic/score/mean:0.759 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.759 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.313 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.313 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:616.646 - response_length/max:3072.000 - response_length/min:14.000 - response_length/clip_ratio:0.030 - prompt_length/mean:96.875 - prompt_length/max:423.000 - prompt_length/min:53.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:53.916 - timing_s/reshard:0.596 - timing_s/gen:55.923 - timing_s/reward:2.559 - timing_s/old_log_prob:4.928 - timing_s/ref:4.626 - timing_s/adv:0.047 - timing_s/update_actor:22.100 - timing_s/step:90.307 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.089 - timing_per_token_ms/ref:0.006 - timing_per_token_ms/update_actor:0.030 - perf/total_num_tokens:730645.000 - perf/time_per_step:90.307 - perf/throughput:2022.677
+[36m(TaskRunner pid=2275535)[0m Training Progress:  15%|█▌        | 7/46 [11:29<1:02:19, 95.89s/it]
+[36m(TaskRunner pid=2275535)[0m step:8 - global_seqlen/min:175583.000 - global_seqlen/max:201749.000 - global_seqlen/minmax_diff:26166.000 - global_seqlen/balanced_min:190537.000 - global_seqlen/balanced_max:190537.000 - global_seqlen/mean:190537.000 - actor/entropy:0.262 - actor/kl_loss:0.001 - actor/kl_coef:0.001 - actor/pg_loss:0.178 - actor/pg_clipfrac:0.000 - actor/ppo_kl:0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.108 - perf/mfu/actor:0.307 - perf/max_memory_allocated_gb:50.851 - perf/max_memory_reserved_gb:83.559 - perf/cpu_memory_used_gb:175.791 - actor/lr:0.000 - training/global_step:8.000 - training/epoch:0.000 - critic/score/mean:0.740 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.740 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.257 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.257 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:642.168 - response_length/max:3072.000 - response_length/min:12.000 - response_length/clip_ratio:0.025 - prompt_length/mean:102.117 - prompt_length/max:346.000 - prompt_length/min:52.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:53.629 - timing_s/reshard:0.605 - timing_s/gen:55.348 - timing_s/reward:4.180 - timing_s/old_log_prob:5.069 - timing_s/ref:4.689 - timing_s/adv:0.035 - timing_s/update_actor:22.535 - timing_s/step:91.936 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.084 - timing_per_token_ms/ref:0.006 - timing_per_token_ms/update_actor:0.030 - perf/total_num_tokens:762148.000 - perf/time_per_step:91.936 - perf/throughput:2072.502
+[36m(TaskRunner pid=2275535)[0m Training Progress:  17%|█▋        | 8/46 [13:01<59:56, 94.65s/it]  
+[36m(TaskRunner pid=2275535)[0m step:9 - global_seqlen/min:172541.000 - global_seqlen/max:188794.000 - global_seqlen/minmax_diff:16253.000 - global_seqlen/balanced_min:180273.000 - global_seqlen/balanced_max:180273.000 - global_seqlen/mean:180273.000 - actor/entropy:0.242 - actor/kl_loss:0.002 - actor/kl_coef:0.001 - actor/pg_loss:0.227 - actor/pg_clipfrac:0.000 - actor/ppo_kl:0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.107 - perf/mfu/actor:0.318 - perf/max_memory_allocated_gb:50.851 - perf/max_memory_reserved_gb:83.559 - perf/cpu_memory_used_gb:175.481 - actor/lr:0.000 - training/global_step:9.000 - training/epoch:0.000 - critic/score/mean:0.782 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.782 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.257 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.257 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:603.527 - response_length/max:3072.000 - response_length/min:31.000 - response_length/clip_ratio:0.026 - prompt_length/mean:100.664 - prompt_length/max:457.000 - prompt_length/min:55.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:53.162 - timing_s/reshard:0.700 - timing_s/gen:57.470 - timing_s/reward:1.539 - timing_s/old_log_prob:5.386 - timing_s/ref:4.294 - timing_s/adv:0.030 - timing_s/update_actor:20.510 - timing_s/step:89.274 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.093 - timing_per_token_ms/ref:0.006 - timing_per_token_ms/update_actor:0.028 - perf/total_num_tokens:721092.000 - perf/time_per_step:89.274 - perf/throughput:2019.320
+[36m(TaskRunner pid=2275535)[0m Training Progress:  20%|█▉        | 9/46 [14:30<57:20, 92.98s/it]
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m test_gen_batch meta info: {'eos_token_id': 151643, 'pad_token_id': 151643, 'recompute_log_prob': False, 'do_sample': False, 'validate': True}
+[36m(TaskRunner pid=2275535)[0m validation generation end
+[36m(TaskRunner pid=2275535)[0m [prompt] system
+[36m(TaskRunner pid=2275535)[0m Please reason step by step, and put your final answer within \boxed{}.
+[36m(TaskRunner pid=2275535)[0m user
+[36m(TaskRunner pid=2275535)[0m Convert the point $(0,3)$ in rectangular coordinates to polar coordinates.  Enter your answer in the form $(r,\theta),$ where $r > 0$ and $0 \le \theta < 2 \pi.$ Let's think step by step and output the final answer within \boxed{}.
+[36m(TaskRunner pid=2275535)[0m assistant
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m [response] To convert the point $(0,3)$ from rectangular coordinates to polar coordinates, we need to find the radius $r$ and the angle $\theta$.
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m The radius $r$ is the distance from the origin to the point, which can be calculated using the Pythagorean theorem:
+[36m(TaskRunner pid=2275535)[0m \[ r = \sqrt{x^2 + y^2} \]
+[36m(TaskRunner pid=2275535)[0m For the point $(0,3)$, we have:
+[36m(TaskRunner pid=2275535)[0m \[ r = \sqrt{0^2 + 3^2} = \sqrt{9} = 3 \]
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m The angle $\theta$ is the angle formed with the positive x-axis. For the point $(0,3)$, the angle is $\frac{\pi}{2}$ radians (or 90 degrees) because the point lies on the positive y-axis.
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m So, the polar coordinates of the point $(0,3)$ are $(3, \frac{\pi}{2})$.
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m Let's confirm this with Python code.
+[36m(TaskRunner pid=2275535)[0m ```python
+[36m(TaskRunner pid=2275535)[0m import math
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m # Rectangular coordinates
+[36m(TaskRunner pid=2275535)[0m x = 0
+[36m(TaskRunner pid=2275535)[0m y = 3
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m # Calculate the radius r
+[36m(TaskRunner pid=2275535)[0m r = math.sqrt(x**2 + y**2)
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m # Calculate the angle theta
+[36m(TaskRunner pid=2275535)[0m theta = math.atan2(y, x)
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m # Convert theta to the range [0, 2*pi)
+[36m(TaskRunner pid=2275535)[0m if theta < 0:
+[36m(TaskRunner pid=2275535)[0m     theta += 2 * math.pi
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m print(((r, theta)))
+[36m(TaskRunner pid=2275535)[0m ```
+[36m(TaskRunner pid=2275535)[0m ```output
+[36m(TaskRunner pid=2275535)[0m (3.0, 1.5707963267948966)
+[36m(TaskRunner pid=2275535)[0m ```
+[36m(TaskRunner pid=2275535)[0m The polar coordinates of the point $(0,3)$ are \(\boxed{(3, \frac{\pi}{2})}\).
+[36m(TaskRunner pid=2275535)[0m [ground_truth] \left( 3, \frac{\pi}{2} \right)
+[36m(TaskRunner pid=2275535)[0m [score] 1.0
+[36m(TaskRunner pid=2275535)[0m len reward_extra_infos_dict['reward']: 500
+[36m(TaskRunner pid=2275535)[0m len reward_extra_infos_dict['index']: 500
+[36m(TaskRunner pid=2275535)[0m len reward_extra_infos_dict['ground_truth']: 500
+[36m(TaskRunner pid=2275535)[0m len reward_extra_infos_dict['entropys']: 500
+[36m(TaskRunner pid=2275535)[0m Dumped generations to checkpoints/grpo/easy_2_math_Qwen2.5-Math-1.5B/validation/10.jsonl
+[36m(TaskRunner pid=2275535)[0m step:10 - global_seqlen/min:158723.000 - global_seqlen/max:172694.000 - global_seqlen/minmax_diff:13971.000 - global_seqlen/balanced_min:165511.000 - global_seqlen/balanced_max:165512.000 - global_seqlen/mean:165511.750 - actor/entropy:0.198 - actor/kl_loss:0.006 - actor/kl_coef:0.001 - actor/pg_loss:0.133 - actor/pg_clipfrac:0.000 - actor/ppo_kl:0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.083 - perf/mfu/actor:0.305 - perf/max_memory_allocated_gb:50.851 - perf/max_memory_reserved_gb:83.559 - perf/cpu_memory_used_gb:175.231 - actor/lr:0.000 - val-core/HuggingFaceH4/MATH-500/reward/mean@1:0.682 - val-core/HuggingFaceH4/MATH-500/reward/pass@1:0.682 - val-aux/HuggingFaceH4/MATH-500/index/mean@1:249.500 - val-aux/HuggingFaceH4/MATH-500/index/pass@1:0.998 - val-aux/HuggingFaceH4/MATH-500/entropys/mean@1:0.151 - val-aux/HuggingFaceH4/MATH-500/entropys/pass@1:1.000 - training/global_step:10.000 - training/epoch:0.000 - critic/score/mean:0.789 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.789 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.162 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.162 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:542.749 - response_length/max:3072.000 - response_length/min:116.000 - response_length/clip_ratio:0.014 - prompt_length/mean:103.781 - prompt_length/max:860.000 - prompt_length/min:52.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:51.679 - timing_s/reshard:0.623 - timing_s/gen:54.240 - timing_s/reward:2.487 - timing_s/old_log_prob:4.220 - timing_s/ref:4.026 - timing_s/adv:0.043 - timing_s/update_actor:19.483 - timing_s/testing:53.428 - timing_s/step:137.981 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.098 - timing_per_token_ms/ref:0.006 - timing_per_token_ms/update_actor:0.029 - perf/total_num_tokens:662047.000 - perf/time_per_step:137.981 - perf/throughput:1199.524
+[36m(TaskRunner pid=2275535)[0m Training Progress:  22%|██▏       | 10/46 [16:48<1:04:07, 106.89s/it]
+[36m(TaskRunner pid=2275535)[0m step:11 - global_seqlen/min:166727.000 - global_seqlen/max:192637.000 - global_seqlen/minmax_diff:25910.000 - global_seqlen/balanced_min:184421.000 - global_seqlen/balanced_max:184422.000 - global_seqlen/mean:184421.250 - actor/entropy:0.207 - actor/kl_loss:0.007 - actor/kl_coef:0.001 - actor/pg_loss:0.088 - actor/pg_clipfrac:0.000 - actor/ppo_kl:0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.100 - perf/mfu/actor:0.323 - perf/max_memory_allocated_gb:50.851 - perf/max_memory_reserved_gb:83.559 - perf/cpu_memory_used_gb:175.673 - actor/lr:0.000 - training/global_step:11.000 - training/epoch:0.000 - critic/score/mean:0.795 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.795 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.191 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.191 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:622.177 - response_length/max:3072.000 - response_length/min:99.000 - response_length/clip_ratio:0.019 - prompt_length/mean:98.219 - prompt_length/max:885.000 - prompt_length/min:51.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:53.794 - timing_s/reshard:1.250 - timing_s/gen:57.025 - timing_s/reward:3.042 - timing_s/old_log_prob:4.913 - timing_s/ref:4.492 - timing_s/adv:0.045 - timing_s/update_actor:20.695 - timing_s/step:90.260 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.090 - timing_per_token_ms/ref:0.006 - timing_per_token_ms/update_actor:0.028 - perf/total_num_tokens:737685.000 - perf/time_per_step:90.260 - perf/throughput:2043.225
+[36m(TaskRunner pid=2275535)[0m Training Progress:  24%|██▍       | 11/46 [18:18<59:23, 101.81s/it]  
+[36m(TaskRunner pid=2275535)[0m step:12 - global_seqlen/min:168517.000 - global_seqlen/max:202640.000 - global_seqlen/minmax_diff:34123.000 - global_seqlen/balanced_min:184827.000 - global_seqlen/balanced_max:184827.000 - global_seqlen/mean:184827.000 - actor/entropy:0.194 - actor/kl_loss:0.002 - actor/kl_coef:0.001 - actor/pg_loss:0.139 - actor/pg_clipfrac:0.000 - actor/ppo_kl:-0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.079 - perf/mfu/actor:0.305 - perf/max_memory_allocated_gb:50.851 - perf/max_memory_reserved_gb:83.559 - perf/cpu_memory_used_gb:175.600 - actor/lr:0.000 - training/global_step:12.000 - training/epoch:0.000 - critic/score/mean:0.776 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.776 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.162 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.162 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:609.832 - response_length/max:3072.000 - response_length/min:72.000 - response_length/clip_ratio:0.023 - prompt_length/mean:112.148 - prompt_length/max:617.000 - prompt_length/min:52.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:53.162 - timing_s/reshard:0.591 - timing_s/gen:54.507 - timing_s/reward:2.633 - timing_s/old_log_prob:4.978 - timing_s/ref:4.832 - timing_s/adv:0.035 - timing_s/update_actor:21.963 - timing_s/step:89.007 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.087 - timing_per_token_ms/ref:0.007 - timing_per_token_ms/update_actor:0.030 - perf/total_num_tokens:739308.000 - perf/time_per_step:89.007 - perf/throughput:2076.541
+[36m(TaskRunner pid=2275535)[0m Training Progress:  26%|██▌       | 12/46 [19:47<55:29, 97.93s/it] 
+[36m(TaskRunner pid=2275535)[0m step:13 - global_seqlen/min:173191.000 - global_seqlen/max:198494.000 - global_seqlen/minmax_diff:25303.000 - global_seqlen/balanced_min:187296.000 - global_seqlen/balanced_max:187297.000 - global_seqlen/mean:187296.500 - actor/entropy:0.187 - actor/kl_loss:0.004 - actor/kl_coef:0.001 - actor/pg_loss:0.051 - actor/pg_clipfrac:0.000 - actor/ppo_kl:0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.087 - perf/mfu/actor:0.327 - perf/max_memory_allocated_gb:50.851 - perf/max_memory_reserved_gb:83.559 - perf/cpu_memory_used_gb:175.908 - actor/lr:0.000 - training/global_step:13.000 - training/epoch:0.000 - critic/score/mean:0.732 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.732 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.143 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.143 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:615.150 - response_length/max:3072.000 - response_length/min:81.000 - response_length/clip_ratio:0.018 - prompt_length/mean:116.477 - prompt_length/max:881.000 - prompt_length/min:53.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:54.591 - timing_s/reshard:1.517 - timing_s/gen:56.845 - timing_s/reward:3.728 - timing_s/old_log_prob:5.144 - timing_s/ref:5.186 - timing_s/adv:0.041 - timing_s/update_actor:20.701 - timing_s/step:91.708 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.090 - timing_per_token_ms/ref:0.007 - timing_per_token_ms/update_actor:0.028 - perf/total_num_tokens:749186.000 - perf/time_per_step:91.708 - perf/throughput:2042.310
+[36m(TaskRunner pid=2275535)[0m Training Progress:  28%|██▊       | 13/46 [21:19<52:49, 96.05s/it]
+[36m(TaskRunner pid=2275535)[0m step:14 - global_seqlen/min:185885.000 - global_seqlen/max:199644.000 - global_seqlen/minmax_diff:13759.000 - global_seqlen/balanced_min:191156.000 - global_seqlen/balanced_max:191157.000 - global_seqlen/mean:191156.750 - actor/entropy:0.187 - actor/kl_loss:0.004 - actor/kl_coef:0.001 - actor/pg_loss:0.179 - actor/pg_clipfrac:0.000 - actor/ppo_kl:0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.091 - perf/mfu/actor:0.304 - perf/max_memory_allocated_gb:50.851 - perf/max_memory_reserved_gb:83.559 - perf/cpu_memory_used_gb:176.019 - actor/lr:0.000 - training/global_step:14.000 - training/epoch:0.000 - critic/score/mean:0.800 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.800 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.233 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.233 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:631.292 - response_length/max:3072.000 - response_length/min:109.000 - response_length/clip_ratio:0.028 - prompt_length/mean:115.414 - prompt_length/max:752.000 - prompt_length/min:54.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:53.543 - timing_s/reshard:0.604 - timing_s/gen:56.324 - timing_s/reward:2.407 - timing_s/old_log_prob:5.452 - timing_s/ref:4.543 - timing_s/adv:0.040 - timing_s/update_actor:22.784 - timing_s/step:91.601 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.087 - timing_per_token_ms/ref:0.006 - timing_per_token_ms/update_actor:0.030 - perf/total_num_tokens:764627.000 - perf/time_per_step:91.601 - perf/throughput:2086.847
+[36m(TaskRunner pid=2275535)[0m Training Progress:  30%|███       | 14/46 [22:51<50:30, 94.72s/it]
+[36m(TaskRunner pid=2275535)[0m step:15 - global_seqlen/min:188988.000 - global_seqlen/max:197144.000 - global_seqlen/minmax_diff:8156.000 - global_seqlen/balanced_min:191798.000 - global_seqlen/balanced_max:191799.000 - global_seqlen/mean:191798.250 - actor/entropy:0.204 - actor/kl_loss:0.006 - actor/kl_coef:0.001 - actor/pg_loss:0.241 - actor/pg_clipfrac:0.000 - actor/ppo_kl:-0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.099 - perf/mfu/actor:0.311 - perf/max_memory_allocated_gb:50.851 - perf/max_memory_reserved_gb:84.453 - perf/cpu_memory_used_gb:175.807 - actor/lr:0.000 - training/global_step:15.000 - training/epoch:0.000 - critic/score/mean:0.804 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.804 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.291 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.291 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:645.142 - response_length/max:3072.000 - response_length/min:99.000 - response_length/clip_ratio:0.033 - prompt_length/mean:104.070 - prompt_length/max:431.000 - prompt_length/min:51.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:52.979 - timing_s/reshard:0.638 - timing_s/gen:54.741 - timing_s/reward:2.994 - timing_s/old_log_prob:5.089 - timing_s/ref:5.047 - timing_s/adv:0.040 - timing_s/update_actor:22.358 - timing_s/step:90.323 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.083 - timing_per_token_ms/ref:0.007 - timing_per_token_ms/update_actor:0.029 - perf/total_num_tokens:767193.000 - perf/time_per_step:90.323 - perf/throughput:2123.464
+[36m(TaskRunner pid=2275535)[0m Training Progress:  33%|███▎      | 15/46 [24:21<48:15, 93.41s/it]
+[36m(TaskRunner pid=2275535)[0m step:16 - global_seqlen/min:162492.000 - global_seqlen/max:200297.000 - global_seqlen/minmax_diff:37805.000 - global_seqlen/balanced_min:178465.000 - global_seqlen/balanced_max:178466.000 - global_seqlen/mean:178465.500 - actor/entropy:0.191 - actor/kl_loss:0.007 - actor/kl_coef:0.001 - actor/pg_loss:0.102 - actor/pg_clipfrac:0.000 - actor/ppo_kl:0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.085 - perf/mfu/actor:0.318 - perf/max_memory_allocated_gb:50.851 - perf/max_memory_reserved_gb:84.453 - perf/cpu_memory_used_gb:175.251 - actor/lr:0.000 - training/global_step:16.000 - training/epoch:0.000 - critic/score/mean:0.808 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.808 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.166 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.166 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:597.451 - response_length/max:3072.000 - response_length/min:60.000 - response_length/clip_ratio:0.017 - prompt_length/mean:99.680 - prompt_length/max:364.000 - prompt_length/min:54.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:53.704 - timing_s/reshard:0.739 - timing_s/gen:56.045 - timing_s/reward:2.421 - timing_s/old_log_prob:4.432 - timing_s/ref:4.166 - timing_s/adv:0.036 - timing_s/update_actor:20.248 - timing_s/step:87.399 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.092 - timing_per_token_ms/ref:0.006 - timing_per_token_ms/update_actor:0.028 - perf/total_num_tokens:713862.000 - perf/time_per_step:87.399 - perf/throughput:2041.967
+[36m(TaskRunner pid=2275535)[0m Training Progress:  35%|███▍      | 16/46 [25:49<45:48, 91.61s/it]
+[36m(TaskRunner pid=2275535)[0m step:17 - global_seqlen/min:162350.000 - global_seqlen/max:219311.000 - global_seqlen/minmax_diff:56961.000 - global_seqlen/balanced_min:183126.000 - global_seqlen/balanced_max:183127.000 - global_seqlen/mean:183126.750 - actor/entropy:0.207 - actor/kl_loss:0.005 - actor/kl_coef:0.001 - actor/pg_loss:0.083 - actor/pg_clipfrac:0.000 - actor/ppo_kl:0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.093 - perf/mfu/actor:0.311 - perf/max_memory_allocated_gb:52.075 - perf/max_memory_reserved_gb:86.346 - perf/cpu_memory_used_gb:175.461 - actor/lr:0.000 - training/global_step:17.000 - training/epoch:0.000 - critic/score/mean:0.802 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.802 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.234 - critic/advantages/max:1.620 - critic/advantages/min:-2.475 - critic/returns/mean:-0.234 - critic/returns/max:1.620 - critic/returns/min:-2.475 - response_length/mean:607.894 - response_length/max:3072.000 - response_length/min:96.000 - response_length/clip_ratio:0.028 - prompt_length/mean:107.445 - prompt_length/max:330.000 - prompt_length/min:55.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:52.961 - timing_s/reshard:1.245 - timing_s/gen:55.774 - timing_s/reward:2.408 - timing_s/old_log_prob:5.027 - timing_s/ref:4.698 - timing_s/adv:0.036 - timing_s/update_actor:21.340 - timing_s/step:89.337 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.090 - timing_per_token_ms/ref:0.006 - timing_per_token_ms/update_actor:0.029 - perf/total_num_tokens:732507.000 - perf/time_per_step:89.337 - perf/throughput:2049.846
+[36m(TaskRunner pid=2275535)[0m Training Progress:  37%|███▋      | 17/46 [27:18<43:57, 90.94s/it]
+[36m(TaskRunner pid=2275535)[0m step:18 - global_seqlen/min:170911.000 - global_seqlen/max:176704.000 - global_seqlen/minmax_diff:5793.000 - global_seqlen/balanced_min:173719.000 - global_seqlen/balanced_max:173720.000 - global_seqlen/mean:173719.500 - actor/entropy:0.185 - actor/kl_loss:0.004 - actor/kl_coef:0.001 - actor/pg_loss:0.092 - actor/pg_clipfrac:0.000 - actor/ppo_kl:-0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.096 - perf/mfu/actor:0.300 - perf/max_memory_allocated_gb:53.964 - perf/max_memory_reserved_gb:86.346 - perf/cpu_memory_used_gb:174.667 - actor/lr:0.000 - training/global_step:18.000 - training/epoch:0.000 - critic/score/mean:0.797 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.797 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.213 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.213 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:578.803 - response_length/max:3072.000 - response_length/min:81.000 - response_length/clip_ratio:0.022 - prompt_length/mean:99.789 - prompt_length/max:424.000 - prompt_length/min:53.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:53.368 - timing_s/reshard:0.731 - timing_s/gen:55.259 - timing_s/reward:2.519 - timing_s/old_log_prob:4.689 - timing_s/ref:4.451 - timing_s/adv:0.044 - timing_s/update_actor:20.928 - timing_s/step:87.934 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.093 - timing_per_token_ms/ref:0.006 - timing_per_token_ms/update_actor:0.030 - perf/total_num_tokens:694878.000 - perf/time_per_step:87.934 - perf/throughput:1975.575
+[36m(TaskRunner pid=2275535)[0m Training Progress:  39%|███▉      | 18/46 [28:46<42:01, 90.06s/it]
+[36m(TaskRunner pid=2275535)[0m step:19 - global_seqlen/min:168175.000 - global_seqlen/max:193378.000 - global_seqlen/minmax_diff:25203.000 - global_seqlen/balanced_min:185432.000 - global_seqlen/balanced_max:185433.000 - global_seqlen/mean:185432.500 - actor/entropy:0.179 - actor/kl_loss:0.004 - actor/kl_coef:0.001 - actor/pg_loss:0.029 - actor/pg_clipfrac:0.000 - actor/ppo_kl:0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.081 - perf/mfu/actor:0.316 - perf/max_memory_allocated_gb:53.964 - perf/max_memory_reserved_gb:86.346 - perf/cpu_memory_used_gb:174.803 - actor/lr:0.000 - training/global_step:19.000 - training/epoch:0.000 - critic/score/mean:0.807 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.807 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.145 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.145 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:624.307 - response_length/max:3072.000 - response_length/min:35.000 - response_length/clip_ratio:0.015 - prompt_length/mean:100.039 - prompt_length/max:367.000 - prompt_length/min:57.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:53.070 - timing_s/reshard:0.535 - timing_s/gen:54.524 - timing_s/reward:3.049 - timing_s/old_log_prob:4.724 - timing_s/ref:4.600 - timing_s/adv:0.044 - timing_s/update_actor:21.179 - timing_s/step:88.175 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.085 - timing_per_token_ms/ref:0.006 - timing_per_token_ms/update_actor:0.029 - perf/total_num_tokens:741730.000 - perf/time_per_step:88.175 - perf/throughput:2103.004
+[36m(TaskRunner pid=2275535)[0m Training Progress:  41%|████▏     | 19/46 [30:14<40:16, 89.50s/it]
+[36m(TaskRunner pid=2275535)[0m test_gen_batch meta info: {'eos_token_id': 151643, 'pad_token_id': 151643, 'recompute_log_prob': False, 'do_sample': False, 'validate': True}
+[36m(TaskRunner pid=2275535)[0m validation generation end
+[36m(TaskRunner pid=2275535)[0m [prompt] system
+[36m(TaskRunner pid=2275535)[0m Please reason step by step, and put your final answer within \boxed{}.
+[36m(TaskRunner pid=2275535)[0m user
+[36m(TaskRunner pid=2275535)[0m Convert the point $(0,3)$ in rectangular coordinates to polar coordinates.  Enter your answer in the form $(r,\theta),$ where $r > 0$ and $0 \le \theta < 2 \pi.$ Let's think step by step and output the final answer within \boxed{}.
+[36m(TaskRunner pid=2275535)[0m assistant
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m [response] To convert the point $(0, 3)$ from rectangular coordinates to polar coordinates, we need to find the radius $r$ and the angle $\theta$.
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m The radius $r$ is the distance from the origin to the point, which can be calculated using the Pythagorean theorem:
+[36m(TaskRunner pid=2275535)[0m \[ r = \sqrt{x^2 + y^2} \]
+[36m(TaskRunner pid=2275535)[0m For the point $(0, 3)$, we have:
+[36m(TaskRunner pid=2275535)[0m \[ r = \sqrt{0^2 + 3^2} = \sqrt{9} = 3 \]
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m The angle $\theta$ is the angle formed with the positive x-axis. For the point $(0, 3)$, the angle is $\frac{\pi}{2}$ radians (or 90 degrees) because the point lies on the positive y-axis.
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m So, the polar coordinates of the point $(0, 3)$ are $(3, \frac{\pi}{2})$.
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m Let's confirm this with Python code.
+[36m(TaskRunner pid=2275535)[0m ```python
+[36m(TaskRunner pid=2275535)[0m import math
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m # Rectangular coordinates
+[36m(TaskRunner pid=2275535)[0m x = 0
+[36m(TaskRunner pid=2275535)[0m y = 3
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m # Calculate the radius r
+[36m(TaskRunner pid=2275535)[0m r = math.sqrt(x**2 + y**2)
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m # Calculate the angle theta
+[36m(TaskRunner pid=2275535)[0m theta = math.atan2(y, x)
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m # Convert theta to the range [0, 2*pi)
+[36m(TaskRunner pid=2275535)[0m if theta < 0:
+[36m(TaskRunner pid=2275535)[0m     theta += 2 * math.pi
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m print(((r, theta)))
+[36m(TaskRunner pid=2275535)[0m ```
+[36m(TaskRunner pid=2275535)[0m ```output
+[36m(TaskRunner pid=2275535)[0m (3.0, 1.5707963267948966)
+[36m(TaskRunner pid=2275535)[0m ```
+[36m(TaskRunner pid=2275535)[0m The polar coordinates of the point $(0, 3)$ are \(\boxed{(3, \frac{\pi}{2})}\).
+[36m(TaskRunner pid=2275535)[0m [ground_truth] \left( 3, \frac{\pi}{2} \right)
+[36m(TaskRunner pid=2275535)[0m [score] 1.0
+[36m(TaskRunner pid=2275535)[0m len reward_extra_infos_dict['reward']: 500
+[36m(TaskRunner pid=2275535)[0m len reward_extra_infos_dict['index']: 500
+[36m(TaskRunner pid=2275535)[0m len reward_extra_infos_dict['ground_truth']: 500
+[36m(TaskRunner pid=2275535)[0m len reward_extra_infos_dict['entropys']: 500
+[36m(TaskRunner pid=2275535)[0m Dumped generations to checkpoints/grpo/easy_2_math_Qwen2.5-Math-1.5B/validation/20.jsonl
+[36m(TaskRunner pid=2275535)[0m step:20 - global_seqlen/min:170584.000 - global_seqlen/max:194100.000 - global_seqlen/minmax_diff:23516.000 - global_seqlen/balanced_min:181523.000 - global_seqlen/balanced_max:181524.000 - global_seqlen/mean:181523.250 - actor/entropy:0.182 - actor/kl_loss:0.012 - actor/kl_coef:0.001 - actor/pg_loss:0.098 - actor/pg_clipfrac:0.000 - actor/ppo_kl:-0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.087 - perf/mfu/actor:0.306 - perf/max_memory_allocated_gb:53.964 - perf/max_memory_reserved_gb:86.346 - perf/cpu_memory_used_gb:174.410 - actor/lr:0.000 - val-core/HuggingFaceH4/MATH-500/reward/mean@1:0.716 - val-core/HuggingFaceH4/MATH-500/reward/pass@1:0.716 - val-aux/HuggingFaceH4/MATH-500/index/mean@1:249.500 - val-aux/HuggingFaceH4/MATH-500/index/pass@1:0.998 - val-aux/HuggingFaceH4/MATH-500/entropys/mean@1:0.147 - val-aux/HuggingFaceH4/MATH-500/entropys/pass@1:1.000 - training/global_step:20.000 - training/epoch:0.000 - critic/score/mean:0.786 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.786 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.149 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.149 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:601.849 - response_length/max:3072.000 - response_length/min:102.000 - response_length/clip_ratio:0.012 - prompt_length/mean:107.227 - prompt_length/max:516.000 - prompt_length/min:53.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:53.474 - timing_s/reshard:0.558 - timing_s/gen:57.112 - timing_s/reward:3.129 - timing_s/old_log_prob:4.909 - timing_s/ref:4.452 - timing_s/adv:0.050 - timing_s/update_actor:21.359 - timing_s/testing:56.148 - timing_s/step:147.221 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.093 - timing_per_token_ms/ref:0.006 - timing_per_token_ms/update_actor:0.029 - perf/total_num_tokens:726093.000 - perf/time_per_step:147.221 - perf/throughput:1233.000
+[36m(TaskRunner pid=2275535)[0m Training Progress:  43%|████▎     | 20/46 [32:41<46:17, 106.84s/it]
+[36m(TaskRunner pid=2275535)[0m step:21 - global_seqlen/min:182630.000 - global_seqlen/max:196871.000 - global_seqlen/minmax_diff:14241.000 - global_seqlen/balanced_min:191367.000 - global_seqlen/balanced_max:191368.000 - global_seqlen/mean:191367.250 - actor/entropy:0.181 - actor/kl_loss:0.004 - actor/kl_coef:0.001 - actor/pg_loss:0.162 - actor/pg_clipfrac:0.000 - actor/ppo_kl:0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.085 - perf/mfu/actor:0.304 - perf/max_memory_allocated_gb:53.964 - perf/max_memory_reserved_gb:86.346 - perf/cpu_memory_used_gb:174.436 - actor/lr:0.000 - training/global_step:21.000 - training/epoch:0.000 - critic/score/mean:0.769 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.769 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.163 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.163 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:644.450 - response_length/max:3072.000 - response_length/min:107.000 - response_length/clip_ratio:0.015 - prompt_length/mean:103.078 - prompt_length/max:728.000 - prompt_length/min:54.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:55.404 - timing_s/reshard:3.773 - timing_s/gen:61.603 - timing_s/reward:2.047 - timing_s/old_log_prob:5.253 - timing_s/ref:4.777 - timing_s/adv:0.066 - timing_s/update_actor:22.763 - timing_s/step:96.560 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.093 - timing_per_token_ms/ref:0.006 - timing_per_token_ms/update_actor:0.030 - perf/total_num_tokens:765469.000 - perf/time_per_step:96.560 - perf/throughput:1981.844
+[36m(TaskRunner pid=2275535)[0m Training Progress:  46%|████▌     | 21/46 [34:18<43:14, 103.78s/it]
+[36m(TaskRunner pid=2275535)[0m step:22 - global_seqlen/min:166611.000 - global_seqlen/max:197281.000 - global_seqlen/minmax_diff:30670.000 - global_seqlen/balanced_min:185643.000 - global_seqlen/balanced_max:185644.000 - global_seqlen/mean:185643.500 - actor/entropy:0.184 - actor/kl_loss:0.008 - actor/kl_coef:0.001 - actor/pg_loss:0.152 - actor/pg_clipfrac:0.000 - actor/ppo_kl:-0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.081 - perf/mfu/actor:0.316 - perf/max_memory_allocated_gb:53.964 - perf/max_memory_reserved_gb:86.346 - perf/cpu_memory_used_gb:174.442 - actor/lr:0.000 - training/global_step:22.000 - training/epoch:0.000 - critic/score/mean:0.775 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.775 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.171 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.171 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:623.467 - response_length/max:3072.000 - response_length/min:83.000 - response_length/clip_ratio:0.019 - prompt_length/mean:101.703 - prompt_length/max:339.000 - prompt_length/min:50.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:52.626 - timing_s/reshard:0.719 - timing_s/gen:54.137 - timing_s/reward:2.611 - timing_s/old_log_prob:4.864 - timing_s/ref:4.635 - timing_s/adv:0.046 - timing_s/update_actor:21.291 - timing_s/step:87.657 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.085 - timing_per_token_ms/ref:0.006 - timing_per_token_ms/update_actor:0.029 - perf/total_num_tokens:742574.000 - perf/time_per_step:87.657 - perf/throughput:2117.833
+[36m(TaskRunner pid=2275535)[0m Training Progress:  48%|████▊     | 22/46 [35:46<39:34, 98.95s/it] 
+[36m(TaskRunner pid=2275535)[0m step:23 - global_seqlen/min:166468.000 - global_seqlen/max:186351.000 - global_seqlen/minmax_diff:19883.000 - global_seqlen/balanced_min:173292.000 - global_seqlen/balanced_max:173293.000 - global_seqlen/mean:173292.250 - actor/entropy:0.168 - actor/kl_loss:0.006 - actor/kl_coef:0.001 - actor/pg_loss:0.049 - actor/pg_clipfrac:0.000 - actor/ppo_kl:0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.080 - perf/mfu/actor:0.302 - perf/max_memory_allocated_gb:53.964 - perf/max_memory_reserved_gb:86.346 - perf/cpu_memory_used_gb:174.309 - actor/lr:0.000 - training/global_step:23.000 - training/epoch:0.000 - critic/score/mean:0.807 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.807 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.173 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.173 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:573.321 - response_length/max:3072.000 - response_length/min:53.000 - response_length/clip_ratio:0.014 - prompt_length/mean:103.602 - prompt_length/max:839.000 - prompt_length/min:52.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:54.162 - timing_s/reshard:0.618 - timing_s/gen:57.260 - timing_s/reward:2.444 - timing_s/old_log_prob:4.725 - timing_s/ref:4.378 - timing_s/adv:0.063 - timing_s/update_actor:20.768 - timing_s/step:89.725 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.098 - timing_per_token_ms/ref:0.006 - timing_per_token_ms/update_actor:0.030 - perf/total_num_tokens:693169.000 - perf/time_per_step:89.725 - perf/throughput:1931.376
+[36m(TaskRunner pid=2275535)[0m Training Progress:  50%|█████     | 23/46 [37:15<36:52, 96.19s/it]
+[36m(TaskRunner pid=2275535)[0m step:24 - global_seqlen/min:152338.000 - global_seqlen/max:194498.000 - global_seqlen/minmax_diff:42160.000 - global_seqlen/balanced_min:172075.000 - global_seqlen/balanced_max:172076.000 - global_seqlen/mean:172075.750 - actor/entropy:0.174 - actor/kl_loss:0.004 - actor/kl_coef:0.001 - actor/pg_loss:0.016 - actor/pg_clipfrac:0.000 - actor/ppo_kl:0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.091 - perf/mfu/actor:0.313 - perf/max_memory_allocated_gb:53.964 - perf/max_memory_reserved_gb:86.346 - perf/cpu_memory_used_gb:174.672 - actor/lr:0.000 - training/global_step:24.000 - training/epoch:0.000 - critic/score/mean:0.825 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.825 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.166 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.166 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:574.015 - response_length/max:3072.000 - response_length/min:110.000 - response_length/clip_ratio:0.019 - prompt_length/mean:98.156 - prompt_length/max:429.000 - prompt_length/min:53.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:52.025 - timing_s/reshard:0.615 - timing_s/gen:53.546 - timing_s/reward:2.482 - timing_s/old_log_prob:4.295 - timing_s/ref:4.140 - timing_s/adv:0.063 - timing_s/update_actor:19.881 - timing_s/step:84.488 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.091 - timing_per_token_ms/ref:0.006 - timing_per_token_ms/update_actor:0.029 - perf/total_num_tokens:688303.000 - perf/time_per_step:84.488 - perf/throughput:2036.695
+[36m(TaskRunner pid=2275535)[0m Training Progress:  52%|█████▏    | 24/46 [38:40<33:59, 92.70s/it]
+[36m(TaskRunner pid=2275535)[0m step:25 - global_seqlen/min:160720.000 - global_seqlen/max:175010.000 - global_seqlen/minmax_diff:14290.000 - global_seqlen/balanced_min:170728.000 - global_seqlen/balanced_max:170728.000 - global_seqlen/mean:170728.000 - actor/entropy:0.184 - actor/kl_loss:0.006 - actor/kl_coef:0.001 - actor/pg_loss:0.062 - actor/pg_clipfrac:0.000 - actor/ppo_kl:-0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.078 - perf/mfu/actor:0.303 - perf/max_memory_allocated_gb:53.964 - perf/max_memory_reserved_gb:86.346 - perf/cpu_memory_used_gb:174.938 - actor/lr:0.000 - training/global_step:25.000 - training/epoch:0.000 - critic/score/mean:0.818 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.818 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.151 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.151 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:568.539 - response_length/max:3072.000 - response_length/min:101.000 - response_length/clip_ratio:0.016 - prompt_length/mean:98.367 - prompt_length/max:656.000 - prompt_length/min:51.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:52.258 - timing_s/reshard:0.712 - timing_s/gen:54.674 - timing_s/reward:2.764 - timing_s/old_log_prob:5.182 - timing_s/ref:4.257 - timing_s/adv:0.059 - timing_s/update_actor:20.354 - timing_s/step:87.341 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.094 - timing_per_token_ms/ref:0.006 - timing_per_token_ms/update_actor:0.030 - perf/total_num_tokens:682912.000 - perf/time_per_step:87.341 - perf/throughput:1954.733
+[36m(TaskRunner pid=2275535)[0m Training Progress:  54%|█████▍    | 25/46 [40:07<31:53, 91.11s/it]
+[36m(TaskRunner pid=2275535)[0m step:26 - global_seqlen/min:161484.000 - global_seqlen/max:195486.000 - global_seqlen/minmax_diff:34002.000 - global_seqlen/balanced_min:175153.000 - global_seqlen/balanced_max:175153.000 - global_seqlen/mean:175153.000 - actor/entropy:0.175 - actor/kl_loss:0.005 - actor/kl_coef:0.001 - actor/pg_loss:0.223 - actor/pg_clipfrac:0.000 - actor/ppo_kl:0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.090 - perf/mfu/actor:0.315 - perf/max_memory_allocated_gb:53.964 - perf/max_memory_reserved_gb:86.346 - perf/cpu_memory_used_gb:174.576 - actor/lr:0.000 - training/global_step:26.000 - training/epoch:0.000 - critic/score/mean:0.818 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.818 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.245 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.245 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:583.504 - response_length/max:3072.000 - response_length/min:44.000 - response_length/clip_ratio:0.024 - prompt_length/mean:100.688 - prompt_length/max:637.000 - prompt_length/min:50.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:53.057 - timing_s/reshard:0.841 - timing_s/gen:56.468 - timing_s/reward:2.083 - timing_s/old_log_prob:5.173 - timing_s/ref:4.384 - timing_s/adv:0.047 - timing_s/update_actor:20.226 - timing_s/step:88.477 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.095 - timing_per_token_ms/ref:0.006 - timing_per_token_ms/update_actor:0.029 - perf/total_num_tokens:700612.000 - perf/time_per_step:88.477 - perf/throughput:1979.647
+[36m(TaskRunner pid=2275535)[0m Training Progress:  57%|█████▋    | 26/46 [41:36<30:06, 90.34s/it]
+[36m(TaskRunner pid=2275535)[0m step:27 - global_seqlen/min:163794.000 - global_seqlen/max:187569.000 - global_seqlen/minmax_diff:23775.000 - global_seqlen/balanced_min:176768.000 - global_seqlen/balanced_max:176769.000 - global_seqlen/mean:176768.750 - actor/entropy:0.186 - actor/kl_loss:0.005 - actor/kl_coef:0.001 - actor/pg_loss:0.116 - actor/pg_clipfrac:0.000 - actor/ppo_kl:-0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.078 - perf/mfu/actor:0.307 - perf/max_memory_allocated_gb:53.964 - perf/max_memory_reserved_gb:86.346 - perf/cpu_memory_used_gb:174.484 - actor/lr:0.000 - training/global_step:27.000 - training/epoch:0.000 - critic/score/mean:0.811 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.811 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.141 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.141 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:589.831 - response_length/max:3072.000 - response_length/min:48.000 - response_length/clip_ratio:0.019 - prompt_length/mean:100.672 - prompt_length/max:608.000 - prompt_length/min:54.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:52.877 - timing_s/reshard:1.048 - timing_s/gen:56.210 - timing_s/reward:2.373 - timing_s/old_log_prob:4.741 - timing_s/ref:4.562 - timing_s/adv:0.041 - timing_s/update_actor:20.862 - timing_s/step:88.864 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.093 - timing_per_token_ms/ref:0.006 - timing_per_token_ms/update_actor:0.030 - perf/total_num_tokens:707075.000 - perf/time_per_step:88.864 - perf/throughput:1989.213
+[36m(TaskRunner pid=2275535)[0m Training Progress:  59%|█████▊    | 27/46 [43:05<28:28, 89.91s/it]
+[36m(TaskRunner pid=2275535)[0m WARNING:2025-07-16 02:24:55,287:Timeout during comparison
+[36m(TaskRunner pid=2275535)[0m step:28 - global_seqlen/min:162445.000 - global_seqlen/max:190954.000 - global_seqlen/minmax_diff:28509.000 - global_seqlen/balanced_min:176169.000 - global_seqlen/balanced_max:176170.000 - global_seqlen/mean:176169.250 - actor/entropy:0.171 - actor/kl_loss:0.003 - actor/kl_coef:0.001 - actor/pg_loss:0.090 - actor/pg_clipfrac:0.000 - actor/ppo_kl:-0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.082 - perf/mfu/actor:0.307 - perf/max_memory_allocated_gb:53.964 - perf/max_memory_reserved_gb:86.346 - perf/cpu_memory_used_gb:174.729 - actor/lr:0.000 - training/global_step:28.000 - training/epoch:0.000 - critic/score/mean:0.833 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.833 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.168 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.168 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:584.771 - response_length/max:3072.000 - response_length/min:116.000 - response_length/clip_ratio:0.018 - prompt_length/mean:103.391 - prompt_length/max:507.000 - prompt_length/min:53.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:52.737 - timing_s/reshard:0.558 - timing_s/gen:55.575 - timing_s/reward:7.282 - timing_s/old_log_prob:4.855 - timing_s/ref:4.593 - timing_s/adv:0.050 - timing_s/update_actor:20.685 - timing_s/step:93.108 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.093 - timing_per_token_ms/ref:0.007 - timing_per_token_ms/update_actor:0.029 - perf/total_num_tokens:704677.000 - perf/time_per_step:93.108 - perf/throughput:1892.086
+[36m(TaskRunner pid=2275535)[0m Training Progress:  61%|██████    | 28/46 [44:38<27:15, 90.88s/it]
+[36m(TaskRunner pid=2275535)[0m step:29 - global_seqlen/min:167096.000 - global_seqlen/max:198777.000 - global_seqlen/minmax_diff:31681.000 - global_seqlen/balanced_min:184116.000 - global_seqlen/balanced_max:184117.000 - global_seqlen/mean:184116.750 - actor/entropy:0.161 - actor/kl_loss:0.007 - actor/kl_coef:0.001 - actor/pg_loss:0.111 - actor/pg_clipfrac:0.000 - actor/ppo_kl:-0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.076 - perf/mfu/actor:0.304 - perf/max_memory_allocated_gb:53.964 - perf/max_memory_reserved_gb:86.346 - perf/cpu_memory_used_gb:174.279 - actor/lr:0.000 - training/global_step:29.000 - training/epoch:0.000 - critic/score/mean:0.803 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.803 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.188 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.188 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:609.644 - response_length/max:3072.000 - response_length/min:107.000 - response_length/clip_ratio:0.021 - prompt_length/mean:109.562 - prompt_length/max:512.000 - prompt_length/min:57.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:53.807 - timing_s/reshard:0.534 - timing_s/gen:56.150 - timing_s/reward:2.362 - timing_s/old_log_prob:4.779 - timing_s/ref:4.983 - timing_s/adv:0.050 - timing_s/update_actor:21.966 - timing_s/step:90.366 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.090 - timing_per_token_ms/ref:0.007 - timing_per_token_ms/update_actor:0.030 - perf/total_num_tokens:736467.000 - perf/time_per_step:90.366 - perf/throughput:2037.457
+[36m(TaskRunner pid=2275535)[0m Training Progress:  63%|██████▎   | 29/46 [46:08<25:42, 90.74s/it]
+[36m(TaskRunner pid=2275535)[0m test_gen_batch meta info: {'eos_token_id': 151643, 'pad_token_id': 151643, 'recompute_log_prob': False, 'do_sample': False, 'validate': True}
+[36m(TaskRunner pid=2275535)[0m validation generation end
+[36m(TaskRunner pid=2275535)[0m [prompt] system
+[36m(TaskRunner pid=2275535)[0m Please reason step by step, and put your final answer within \boxed{}.
+[36m(TaskRunner pid=2275535)[0m user
+[36m(TaskRunner pid=2275535)[0m Convert the point $(0,3)$ in rectangular coordinates to polar coordinates.  Enter your answer in the form $(r,\theta),$ where $r > 0$ and $0 \le \theta < 2 \pi.$ Let's think step by step and output the final answer within \boxed{}.
+[36m(TaskRunner pid=2275535)[0m assistant
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m [response] To convert the point $(0,3)$ from rectangular coordinates to polar coordinates, we need to find the radius $r$ and the angle $\theta$.
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m The radius $r$ is the distance from the origin to the point, which can be calculated using the Pythagorean theorem:
+[36m(TaskRunner pid=2275535)[0m \[ r = \sqrt{x^2 + y^2} \]
+[36m(TaskRunner pid=2275535)[0m For the point $(0,3)$, we have:
+[36m(TaskRunner pid=2275535)[0m \[ r = \sqrt{0^2 + 3^2} = \sqrt{9} = 3 \]
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m The angle $\theta$ is the angle formed with the positive x-axis. For the point $(0,3)$, the angle is $\frac{\pi}{2}$ radians (or 90 degrees) because the point lies on the positive y-axis.
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m So, the polar coordinates of the point $(0,3)$ are $(3, \frac{\pi}{2})$.
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m Let's confirm this with Python code.
+[36m(TaskRunner pid=2275535)[0m ```python
+[36m(TaskRunner pid=2275535)[0m import math
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m # Rectangular coordinates
+[36m(TaskRunner pid=2275535)[0m x = 0
+[36m(TaskRunner pid=2275535)[0m y = 3
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m # Calculate the radius r
+[36m(TaskRunner pid=2275535)[0m r = math.sqrt(x**2 + y**2)
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m # Calculate the angle theta
+[36m(TaskRunner pid=2275535)[0m theta = math.atan2(y, x)
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m # Convert theta to the range [0, 2*pi)
+[36m(TaskRunner pid=2275535)[0m if theta < 0:
+[36m(TaskRunner pid=2275535)[0m     theta += 2 * math.pi
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m print(((r, theta)))
+[36m(TaskRunner pid=2275535)[0m ```
+[36m(TaskRunner pid=2275535)[0m ```output
+[36m(TaskRunner pid=2275535)[0m (3.0, 1.5707963267948966)
+[36m(TaskRunner pid=2275535)[0m ```
+[36m(TaskRunner pid=2275535)[0m The polar coordinates of the point $(0,3)$ are \(\boxed{(3, \frac{\pi}{2})}\).
+[36m(TaskRunner pid=2275535)[0m [ground_truth] \left( 3, \frac{\pi}{2} \right)
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m [score] 1.0
+[36m(TaskRunner pid=2275535)[0m len reward_extra_infos_dict['reward']: 500
+[36m(TaskRunner pid=2275535)[0m len reward_extra_infos_dict['index']: 500
+[36m(TaskRunner pid=2275535)[0m len reward_extra_infos_dict['ground_truth']: 500
+[36m(TaskRunner pid=2275535)[0m len reward_extra_infos_dict['entropys']: 500
+[36m(TaskRunner pid=2275535)[0m Dumped generations to checkpoints/grpo/easy_2_math_Qwen2.5-Math-1.5B/validation/30.jsonl
+[36m(TaskRunner pid=2275535)[0m step:30 - global_seqlen/min:167319.000 - global_seqlen/max:195320.000 - global_seqlen/minmax_diff:28001.000 - global_seqlen/balanced_min:183957.000 - global_seqlen/balanced_max:183957.000 - global_seqlen/mean:183957.000 - actor/entropy:0.175 - actor/kl_loss:0.005 - actor/kl_coef:0.001 - actor/pg_loss:0.162 - actor/pg_clipfrac:0.000 - actor/ppo_kl:-0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.090 - perf/mfu/actor:0.308 - perf/max_memory_allocated_gb:53.964 - perf/max_memory_reserved_gb:86.346 - perf/cpu_memory_used_gb:173.612 - actor/lr:0.000 - val-core/HuggingFaceH4/MATH-500/reward/mean@1:0.708 - val-core/HuggingFaceH4/MATH-500/reward/pass@1:0.708 - val-aux/HuggingFaceH4/MATH-500/index/mean@1:249.500 - val-aux/HuggingFaceH4/MATH-500/index/pass@1:0.998 - val-aux/HuggingFaceH4/MATH-500/entropys/mean@1:0.144 - val-aux/HuggingFaceH4/MATH-500/entropys/pass@1:1.000 - training/global_step:30.000 - training/epoch:0.000 - critic/score/mean:0.799 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.799 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.186 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.186 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:609.379 - response_length/max:3072.000 - response_length/min:119.000 - response_length/clip_ratio:0.018 - prompt_length/mean:109.203 - prompt_length/max:816.000 - prompt_length/min:52.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:53.582 - timing_s/reshard:0.512 - timing_s/gen:55.194 - timing_s/reward:1.796 - timing_s/old_log_prob:4.966 - timing_s/ref:4.694 - timing_s/adv:0.044 - timing_s/update_actor:21.625 - timing_s/testing:56.214 - timing_s/step:144.621 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.088 - timing_per_token_ms/ref:0.006 - timing_per_token_ms/update_actor:0.029 - perf/total_num_tokens:735828.000 - perf/time_per_step:144.621 - perf/throughput:1271.991
+[36m(TaskRunner pid=2275535)[0m Training Progress:  65%|██████▌   | 30/46 [48:33<28:30, 106.92s/it]
+[36m(TaskRunner pid=2275535)[0m step:31 - global_seqlen/min:160852.000 - global_seqlen/max:170004.000 - global_seqlen/minmax_diff:9152.000 - global_seqlen/balanced_min:163894.000 - global_seqlen/balanced_max:163895.000 - global_seqlen/mean:163894.250 - actor/entropy:0.180 - actor/kl_loss:0.003 - actor/kl_coef:0.001 - actor/pg_loss:0.052 - actor/pg_clipfrac:0.000 - actor/ppo_kl:0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.097 - perf/mfu/actor:0.284 - perf/max_memory_allocated_gb:53.964 - perf/max_memory_reserved_gb:86.346 - perf/cpu_memory_used_gb:174.339 - actor/lr:0.000 - training/global_step:31.000 - training/epoch:0.000 - critic/score/mean:0.857 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.857 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.277 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.277 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:546.798 - response_length/max:3072.000 - response_length/min:85.000 - response_length/clip_ratio:0.023 - prompt_length/mean:93.414 - prompt_length/max:392.000 - prompt_length/min:55.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:52.357 - timing_s/reshard:1.133 - timing_s/gen:54.479 - timing_s/reward:2.361 - timing_s/old_log_prob:4.812 - timing_s/ref:4.544 - timing_s/adv:0.059 - timing_s/update_actor:20.887 - timing_s/step:87.221 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.097 - timing_per_token_ms/ref:0.007 - timing_per_token_ms/update_actor:0.032 - perf/total_num_tokens:655577.000 - perf/time_per_step:87.221 - perf/throughput:1879.067
+[36m(TaskRunner pid=2275535)[0m Training Progress:  67%|██████▋   | 31/46 [50:00<25:15, 101.02s/it]
+[36m(TaskRunner pid=2275535)[0m step:32 - global_seqlen/min:152386.000 - global_seqlen/max:193486.000 - global_seqlen/minmax_diff:41100.000 - global_seqlen/balanced_min:173826.000 - global_seqlen/balanced_max:173826.000 - global_seqlen/mean:173826.000 - actor/entropy:0.166 - actor/kl_loss:0.005 - actor/kl_coef:0.001 - actor/pg_loss:0.081 - actor/pg_clipfrac:0.000 - actor/ppo_kl:0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.083 - perf/mfu/actor:0.307 - perf/max_memory_allocated_gb:53.964 - perf/max_memory_reserved_gb:86.346 - perf/cpu_memory_used_gb:173.524 - actor/lr:0.000 - training/global_step:32.000 - training/epoch:0.000 - critic/score/mean:0.835 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.835 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.163 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.163 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:575.344 - response_length/max:3072.000 - response_length/min:124.000 - response_length/clip_ratio:0.017 - prompt_length/mean:103.664 - prompt_length/max:865.000 - prompt_length/min:54.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:53.131 - timing_s/reshard:1.264 - timing_s/gen:55.152 - timing_s/reward:2.603 - timing_s/old_log_prob:5.281 - timing_s/ref:4.718 - timing_s/adv:0.049 - timing_s/update_actor:20.526 - timing_s/step:88.390 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.094 - timing_per_token_ms/ref:0.007 - timing_per_token_ms/update_actor:0.030 - perf/total_num_tokens:695304.000 - perf/time_per_step:88.390 - perf/throughput:1966.573
+[36m(TaskRunner pid=2275535)[0m Training Progress:  70%|██████▉   | 32/46 [51:29<22:41, 97.25s/it] 
+[36m(TaskRunner pid=2275535)[0m step:33 - global_seqlen/min:162258.000 - global_seqlen/max:193054.000 - global_seqlen/minmax_diff:30796.000 - global_seqlen/balanced_min:178404.000 - global_seqlen/balanced_max:178404.000 - global_seqlen/mean:178404.000 - actor/entropy:0.189 - actor/kl_loss:0.004 - actor/kl_coef:0.001 - actor/pg_loss:0.192 - actor/pg_clipfrac:0.000 - actor/ppo_kl:-0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.091 - perf/mfu/actor:0.305 - perf/max_memory_allocated_gb:53.964 - perf/max_memory_reserved_gb:86.346 - perf/cpu_memory_used_gb:173.759 - actor/lr:0.000 - training/global_step:33.000 - training/epoch:0.000 - critic/score/mean:0.808 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.808 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.214 - critic/advantages/max:1.620 - critic/advantages/min:-2.475 - critic/returns/mean:-0.214 - critic/returns/max:1.620 - critic/returns/min:-2.475 - response_length/mean:585.148 - response_length/max:3072.000 - response_length/min:104.000 - response_length/clip_ratio:0.021 - prompt_length/mean:111.742 - prompt_length/max:946.000 - prompt_length/min:53.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:54.232 - timing_s/reshard:0.599 - timing_s/gen:55.886 - timing_s/reward:3.887 - timing_s/old_log_prob:4.779 - timing_s/ref:4.539 - timing_s/adv:0.043 - timing_s/update_actor:21.179 - timing_s/step:90.356 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.093 - timing_per_token_ms/ref:0.006 - timing_per_token_ms/update_actor:0.030 - perf/total_num_tokens:713616.000 - perf/time_per_step:90.356 - perf/throughput:1974.453
+[36m(TaskRunner pid=2275535)[0m Training Progress:  72%|███████▏  | 33/46 [52:59<20:37, 95.20s/it]
+[36m(TaskRunner pid=2275535)[0m step:34 - global_seqlen/min:145520.000 - global_seqlen/max:171344.000 - global_seqlen/minmax_diff:25824.000 - global_seqlen/balanced_min:157124.000 - global_seqlen/balanced_max:157125.000 - global_seqlen/mean:157124.250 - actor/entropy:0.185 - actor/kl_loss:0.006 - actor/kl_coef:0.001 - actor/pg_loss:0.036 - actor/pg_clipfrac:0.000 - actor/ppo_kl:0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.085 - perf/mfu/actor:0.297 - perf/max_memory_allocated_gb:53.964 - perf/max_memory_reserved_gb:86.346 - perf/cpu_memory_used_gb:173.554 - actor/lr:0.000 - training/global_step:34.000 - training/epoch:0.000 - critic/score/mean:0.846 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.846 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.209 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.209 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:520.274 - response_length/max:3072.000 - response_length/min:86.000 - response_length/clip_ratio:0.017 - prompt_length/mean:93.492 - prompt_length/max:311.000 - prompt_length/min:52.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:51.805 - timing_s/reshard:0.576 - timing_s/gen:53.470 - timing_s/reward:2.122 - timing_s/old_log_prob:5.681 - timing_s/ref:4.005 - timing_s/adv:0.042 - timing_s/update_actor:19.041 - timing_s/step:84.423 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.100 - timing_per_token_ms/ref:0.006 - timing_per_token_ms/update_actor:0.030 - perf/total_num_tokens:628497.000 - perf/time_per_step:84.423 - perf/throughput:1861.161
+[36m(TaskRunner pid=2275535)[0m Training Progress:  74%|███████▍  | 34/46 [54:24<18:23, 91.99s/it]
+[36m(TaskRunner pid=2275535)[0m step:35 - global_seqlen/min:154043.000 - global_seqlen/max:178974.000 - global_seqlen/minmax_diff:24931.000 - global_seqlen/balanced_min:168733.000 - global_seqlen/balanced_max:168734.000 - global_seqlen/mean:168733.750 - actor/entropy:0.191 - actor/kl_loss:0.005 - actor/kl_coef:0.001 - actor/pg_loss:0.116 - actor/pg_clipfrac:0.000 - actor/ppo_kl:-0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.089 - perf/mfu/actor:0.301 - perf/max_memory_allocated_gb:53.964 - perf/max_memory_reserved_gb:86.346 - perf/cpu_memory_used_gb:173.662 - actor/lr:0.000 - training/global_step:35.000 - training/epoch:0.000 - critic/score/mean:0.785 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.785 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.165 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.165 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:559.944 - response_length/max:3072.000 - response_length/min:101.000 - response_length/clip_ratio:0.017 - prompt_length/mean:99.172 - prompt_length/max:354.000 - prompt_length/min:51.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:51.766 - timing_s/reshard:0.566 - timing_s/gen:54.005 - timing_s/reward:2.222 - timing_s/old_log_prob:4.271 - timing_s/ref:3.985 - timing_s/adv:0.056 - timing_s/update_actor:20.200 - timing_s/step:84.821 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.094 - timing_per_token_ms/ref:0.006 - timing_per_token_ms/update_actor:0.030 - perf/total_num_tokens:674935.000 - perf/time_per_step:84.821 - perf/throughput:1989.286
+[36m(TaskRunner pid=2275535)[0m Training Progress:  76%|███████▌  | 35/46 [55:49<16:28, 89.85s/it]
+[36m(TaskRunner pid=2275535)[0m step:36 - global_seqlen/min:164719.000 - global_seqlen/max:179537.000 - global_seqlen/minmax_diff:14818.000 - global_seqlen/balanced_min:172198.000 - global_seqlen/balanced_max:172198.000 - global_seqlen/mean:172198.000 - actor/entropy:0.174 - actor/kl_loss:0.004 - actor/kl_coef:0.001 - actor/pg_loss:0.116 - actor/pg_clipfrac:0.000 - actor/ppo_kl:-0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.084 - perf/mfu/actor:0.307 - perf/max_memory_allocated_gb:53.964 - perf/max_memory_reserved_gb:86.346 - perf/cpu_memory_used_gb:173.331 - actor/lr:0.000 - training/global_step:36.000 - training/epoch:0.000 - critic/score/mean:0.839 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.839 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.200 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.200 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:556.000 - response_length/max:3072.000 - response_length/min:98.000 - response_length/clip_ratio:0.018 - prompt_length/mean:116.648 - prompt_length/max:862.000 - prompt_length/min:54.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:52.160 - timing_s/reshard:0.822 - timing_s/gen:54.624 - timing_s/reward:2.429 - timing_s/old_log_prob:4.821 - timing_s/ref:4.267 - timing_s/adv:0.045 - timing_s/update_actor:20.246 - timing_s/step:86.500 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.096 - timing_per_token_ms/ref:0.006 - timing_per_token_ms/update_actor:0.029 - perf/total_num_tokens:688792.000 - perf/time_per_step:86.500 - perf/throughput:1990.739
+[36m(TaskRunner pid=2275535)[0m Training Progress:  78%|███████▊  | 36/46 [57:15<14:48, 88.86s/it]
+[36m(TaskRunner pid=2275535)[0m step:37 - global_seqlen/min:161078.000 - global_seqlen/max:191802.000 - global_seqlen/minmax_diff:30724.000 - global_seqlen/balanced_min:175904.000 - global_seqlen/balanced_max:175905.000 - global_seqlen/mean:175904.250 - actor/entropy:0.171 - actor/kl_loss:0.005 - actor/kl_coef:0.001 - actor/pg_loss:0.091 - actor/pg_clipfrac:0.000 - actor/ppo_kl:0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.087 - perf/mfu/actor:0.305 - perf/max_memory_allocated_gb:53.964 - perf/max_memory_reserved_gb:86.346 - perf/cpu_memory_used_gb:173.842 - actor/lr:0.000 - training/global_step:37.000 - training/epoch:0.000 - critic/score/mean:0.842 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.842 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.174 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.174 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:580.610 - response_length/max:3072.000 - response_length/min:85.000 - response_length/clip_ratio:0.022 - prompt_length/mean:106.516 - prompt_length/max:446.000 - prompt_length/min:53.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:53.144 - timing_s/reshard:0.550 - timing_s/gen:55.480 - timing_s/reward:2.654 - timing_s/old_log_prob:4.810 - timing_s/ref:4.271 - timing_s/adv:0.051 - timing_s/update_actor:20.884 - timing_s/step:88.227 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.093 - timing_per_token_ms/ref:0.006 - timing_per_token_ms/update_actor:0.030 - perf/total_num_tokens:703617.000 - perf/time_per_step:88.227 - perf/throughput:1993.770
+[36m(TaskRunner pid=2275535)[0m Training Progress:  80%|████████  | 37/46 [58:43<13:18, 88.68s/it]
+[36m(TaskRunner pid=2275535)[0m step:38 - global_seqlen/min:165795.000 - global_seqlen/max:191233.000 - global_seqlen/minmax_diff:25438.000 - global_seqlen/balanced_min:175500.000 - global_seqlen/balanced_max:175500.000 - global_seqlen/mean:175500.000 - actor/entropy:0.166 - actor/kl_loss:0.005 - actor/kl_coef:0.001 - actor/pg_loss:0.093 - actor/pg_clipfrac:0.000 - actor/ppo_kl:-0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.079 - perf/mfu/actor:0.319 - perf/max_memory_allocated_gb:53.964 - perf/max_memory_reserved_gb:86.346 - perf/cpu_memory_used_gb:174.055 - actor/lr:0.000 - training/global_step:38.000 - training/epoch:0.000 - critic/score/mean:0.799 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.799 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.173 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.173 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:583.648 - response_length/max:3072.000 - response_length/min:87.000 - response_length/clip_ratio:0.015 - prompt_length/mean:101.898 - prompt_length/max:358.000 - prompt_length/min:54.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:52.755 - timing_s/reshard:0.560 - timing_s/gen:55.040 - timing_s/reward:2.117 - timing_s/old_log_prob:5.648 - timing_s/ref:4.907 - timing_s/adv:0.061 - timing_s/update_actor:19.895 - timing_s/step:87.726 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.092 - timing_per_token_ms/ref:0.007 - timing_per_token_ms/update_actor:0.028 - perf/total_num_tokens:702000.000 - perf/time_per_step:87.726 - perf/throughput:2000.558
+[36m(TaskRunner pid=2275535)[0m Training Progress:  83%|████████▎ | 38/46 [1:00:11<11:47, 88.41s/it]
+[36m(TaskRunner pid=2275535)[0m step:39 - global_seqlen/min:144303.000 - global_seqlen/max:188586.000 - global_seqlen/minmax_diff:44283.000 - global_seqlen/balanced_min:162896.000 - global_seqlen/balanced_max:162896.000 - global_seqlen/mean:162896.000 - actor/entropy:0.169 - actor/kl_loss:0.006 - actor/kl_coef:0.001 - actor/pg_loss:0.068 - actor/pg_clipfrac:0.000 - actor/ppo_kl:0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.081 - perf/mfu/actor:0.297 - perf/max_memory_allocated_gb:53.964 - perf/max_memory_reserved_gb:86.346 - perf/cpu_memory_used_gb:173.742 - actor/lr:0.000 - training/global_step:39.000 - training/epoch:0.000 - critic/score/mean:0.853 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.853 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.170 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.170 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:543.352 - response_length/max:3072.000 - response_length/min:56.000 - response_length/clip_ratio:0.012 - prompt_length/mean:92.961 - prompt_length/max:598.000 - prompt_length/min:54.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:51.704 - timing_s/reshard:1.001 - timing_s/gen:53.576 - timing_s/reward:1.652 - timing_s/old_log_prob:4.349 - timing_s/ref:4.104 - timing_s/adv:0.047 - timing_s/update_actor:19.762 - timing_s/step:83.558 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.096 - timing_per_token_ms/ref:0.006 - timing_per_token_ms/update_actor:0.030 - perf/total_num_tokens:651584.000 - perf/time_per_step:83.558 - perf/throughput:1949.495
+[36m(TaskRunner pid=2275535)[0m Training Progress:  85%|████████▍ | 39/46 [1:01:35<10:08, 86.97s/it]
+[36m(TaskRunner pid=2275535)[0m test_gen_batch meta info: {'eos_token_id': 151643, 'pad_token_id': 151643, 'recompute_log_prob': False, 'do_sample': False, 'validate': True}
+[36m(TaskRunner pid=2275535)[0m validation generation end
+[36m(TaskRunner pid=2275535)[0m [prompt] system
+[36m(TaskRunner pid=2275535)[0m Please reason step by step, and put your final answer within \boxed{}.
+[36m(TaskRunner pid=2275535)[0m user
+[36m(TaskRunner pid=2275535)[0m Convert the point $(0,3)$ in rectangular coordinates to polar coordinates.  Enter your answer in the form $(r,\theta),$ where $r > 0$ and $0 \le \theta < 2 \pi.$ Let's think step by step and output the final answer within \boxed{}.
+[36m(TaskRunner pid=2275535)[0m assistant
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m [response] To convert the point $(0,3)$ from rectangular coordinates to polar coordinates, we need to find the radius $r$ and the angle $\theta$.
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m The radius $r$ is the distance from the origin to the point, which can be calculated using the Pythagorean theorem:
+[36m(TaskRunner pid=2275535)[0m \[ r = \sqrt{x^2 + y^2} \]
+[36m(TaskRunner pid=2275535)[0m For the point $(0,3)$, we have:
+[36m(TaskRunner pid=2275535)[0m \[ r = \sqrt{0^2 + 3^2} = \sqrt{9} = 3 \]
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m The angle $\theta$ is the angle formed with the positive x-axis. For the point $(0,3)$, the angle is $\frac{\pi}{2}$ radians (or 90 degrees) because the point lies on the positive y-axis.
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m So, the polar coordinates of the point $(0,3)$ are $(3, \frac{\pi}{2})$.
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m Let's confirm this with Python code.
+[36m(TaskRunner pid=2275535)[0m ```python
+[36m(TaskRunner pid=2275535)[0m import math
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m # Rectangular coordinates
+[36m(TaskRunner pid=2275535)[0m x = 0
+[36m(TaskRunner pid=2275535)[0m y = 3
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m # Calculate the radius r
+[36m(TaskRunner pid=2275535)[0m r = math.sqrt(x**2 + y**2)
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m # Calculate the angle theta
+[36m(TaskRunner pid=2275535)[0m theta = math.atan2(y, x)
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m # Convert theta to the range [0, 2*pi)
+[36m(TaskRunner pid=2275535)[0m if theta < 0:
+[36m(TaskRunner pid=2275535)[0m     theta += 2 * math.pi
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m print(((r, theta)))
+[36m(TaskRunner pid=2275535)[0m ```
+[36m(TaskRunner pid=2275535)[0m ```output
+[36m(TaskRunner pid=2275535)[0m (3.0, 1.5707963267948966)
+[36m(TaskRunner pid=2275535)[0m ```
+[36m(TaskRunner pid=2275535)[0m The polar coordinates of the point $(0,3)$ are \(\boxed{(3, \frac{\pi}{2})}\).
+[36m(TaskRunner pid=2275535)[0m [ground_truth] \left( 3, \frac{\pi}{2} \right)
+[36m(TaskRunner pid=2275535)[0m [score] 1.0
+[36m(TaskRunner pid=2275535)[0m len reward_extra_infos_dict['reward']: 500
+[36m(TaskRunner pid=2275535)[0m len reward_extra_infos_dict['index']: 500
+[36m(TaskRunner pid=2275535)[0m len reward_extra_infos_dict['ground_truth']: 500
+[36m(TaskRunner pid=2275535)[0m len reward_extra_infos_dict['entropys']: 500
+[36m(TaskRunner pid=2275535)[0m Dumped generations to checkpoints/grpo/easy_2_math_Qwen2.5-Math-1.5B/validation/40.jsonl
+[36m(TaskRunner pid=2275535)[0m step:40 - global_seqlen/min:153800.000 - global_seqlen/max:192662.000 - global_seqlen/minmax_diff:38862.000 - global_seqlen/balanced_min:176865.000 - global_seqlen/balanced_max:176866.000 - global_seqlen/mean:176865.750 - actor/entropy:0.176 - actor/kl_loss:0.003 - actor/kl_coef:0.001 - actor/pg_loss:0.030 - actor/pg_clipfrac:0.000 - actor/ppo_kl:0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.077 - perf/mfu/actor:0.288 - perf/max_memory_allocated_gb:53.964 - perf/max_memory_reserved_gb:86.346 - perf/cpu_memory_used_gb:173.333 - actor/lr:0.000 - val-core/HuggingFaceH4/MATH-500/reward/mean@1:0.702 - val-core/HuggingFaceH4/MATH-500/reward/pass@1:0.702 - val-aux/HuggingFaceH4/MATH-500/index/mean@1:249.500 - val-aux/HuggingFaceH4/MATH-500/index/pass@1:0.998 - val-aux/HuggingFaceH4/MATH-500/entropys/mean@1:0.144 - val-aux/HuggingFaceH4/MATH-500/entropys/pass@1:1.000 - training/global_step:40.000 - training/epoch:0.000 - critic/score/mean:0.823 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.823 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.183 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.183 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:582.358 - response_length/max:3072.000 - response_length/min:93.000 - response_length/clip_ratio:0.019 - prompt_length/mean:108.523 - prompt_length/max:472.000 - prompt_length/min:53.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:52.562 - timing_s/reshard:0.614 - timing_s/gen:54.741 - timing_s/reward:3.294 - timing_s/old_log_prob:4.873 - timing_s/ref:4.599 - timing_s/adv:0.050 - timing_s/update_actor:22.147 - timing_s/testing:58.006 - timing_s/step:147.820 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.092 - timing_per_token_ms/ref:0.007 - timing_per_token_ms/update_actor:0.031 - perf/total_num_tokens:707463.000 - perf/time_per_step:147.820 - perf/throughput:1196.491
+[36m(TaskRunner pid=2275535)[0m Training Progress:  87%|████████▋ | 40/46 [1:04:03<10:31, 105.23s/it]
+[36m(TaskRunner pid=2275535)[0m step:41 - global_seqlen/min:166358.000 - global_seqlen/max:194570.000 - global_seqlen/minmax_diff:28212.000 - global_seqlen/balanced_min:178973.000 - global_seqlen/balanced_max:178973.000 - global_seqlen/mean:178973.000 - actor/entropy:0.177 - actor/kl_loss:0.004 - actor/kl_coef:0.001 - actor/pg_loss:0.193 - actor/pg_clipfrac:0.000 - actor/ppo_kl:-0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.078 - perf/mfu/actor:0.319 - perf/max_memory_allocated_gb:53.964 - perf/max_memory_reserved_gb:86.346 - perf/cpu_memory_used_gb:173.596 - actor/lr:0.000 - training/global_step:41.000 - training/epoch:0.000 - critic/score/mean:0.791 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.791 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.160 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.160 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:596.543 - response_length/max:3072.000 - response_length/min:106.000 - response_length/clip_ratio:0.016 - prompt_length/mean:102.570 - prompt_length/max:416.000 - prompt_length/min:55.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:52.290 - timing_s/reshard:0.561 - timing_s/gen:54.560 - timing_s/reward:1.551 - timing_s/old_log_prob:4.534 - timing_s/ref:4.337 - timing_s/adv:0.035 - timing_s/update_actor:20.245 - timing_s/step:85.359 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.089 - timing_per_token_ms/ref:0.006 - timing_per_token_ms/update_actor:0.028 - perf/total_num_tokens:715892.000 - perf/time_per_step:85.359 - perf/throughput:2096.704
+[36m(TaskRunner pid=2275535)[0m Training Progress:  89%|████████▉ | 41/46 [1:05:28<08:16, 99.28s/it] 
+[36m(TaskRunner pid=2275535)[0m step:42 - global_seqlen/min:175010.000 - global_seqlen/max:193784.000 - global_seqlen/minmax_diff:18774.000 - global_seqlen/balanced_min:183154.000 - global_seqlen/balanced_max:183155.000 - global_seqlen/mean:183154.750 - actor/entropy:0.187 - actor/kl_loss:0.011 - actor/kl_coef:0.001 - actor/pg_loss:0.320 - actor/pg_clipfrac:0.000 - actor/ppo_kl:-0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.088 - perf/mfu/actor:0.318 - perf/max_memory_allocated_gb:53.964 - perf/max_memory_reserved_gb:86.346 - perf/cpu_memory_used_gb:173.805 - actor/lr:0.000 - training/global_step:42.000 - training/epoch:0.000 - critic/score/mean:0.807 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.807 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.207 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.207 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:596.269 - response_length/max:3072.000 - response_length/min:77.000 - response_length/clip_ratio:0.022 - prompt_length/mean:119.180 - prompt_length/max:775.000 - prompt_length/min:52.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:52.658 - timing_s/reshard:0.552 - timing_s/gen:54.527 - timing_s/reward:2.240 - timing_s/old_log_prob:4.901 - timing_s/ref:4.658 - timing_s/adv:0.037 - timing_s/update_actor:20.888 - timing_s/step:87.292 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.089 - timing_per_token_ms/ref:0.006 - timing_per_token_ms/update_actor:0.029 - perf/total_num_tokens:732619.000 - perf/time_per_step:87.292 - perf/throughput:2098.176
+[36m(TaskRunner pid=2275535)[0m Training Progress:  91%|█████████▏| 42/46 [1:06:55<06:22, 95.71s/it]
+[36m(TaskRunner pid=2275535)[0m step:43 - global_seqlen/min:167744.000 - global_seqlen/max:195362.000 - global_seqlen/minmax_diff:27618.000 - global_seqlen/balanced_min:179386.000 - global_seqlen/balanced_max:179386.000 - global_seqlen/mean:179386.000 - actor/entropy:0.173 - actor/kl_loss:0.007 - actor/kl_coef:0.001 - actor/pg_loss:0.121 - actor/pg_clipfrac:0.000 - actor/ppo_kl:-0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.072 - perf/mfu/actor:0.305 - perf/max_memory_allocated_gb:53.964 - perf/max_memory_reserved_gb:86.346 - perf/cpu_memory_used_gb:174.339 - actor/lr:0.000 - training/global_step:43.000 - training/epoch:0.000 - critic/score/mean:0.794 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.794 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.158 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.158 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:586.852 - response_length/max:3072.000 - response_length/min:65.000 - response_length/clip_ratio:0.018 - prompt_length/mean:113.875 - prompt_length/max:574.000 - prompt_length/min:53.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:53.676 - timing_s/reshard:0.961 - timing_s/gen:55.564 - timing_s/reward:2.050 - timing_s/old_log_prob:5.035 - timing_s/ref:4.388 - timing_s/adv:0.038 - timing_s/update_actor:21.173 - timing_s/step:88.322 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.092 - timing_per_token_ms/ref:0.006 - timing_per_token_ms/update_actor:0.030 - perf/total_num_tokens:717544.000 - perf/time_per_step:88.322 - perf/throughput:2031.050
+[36m(TaskRunner pid=2275535)[0m Training Progress:  93%|█████████▎| 43/46 [1:08:24<04:40, 93.50s/it]
+[36m(TaskRunner pid=2275535)[0m step:44 - global_seqlen/min:158980.000 - global_seqlen/max:187949.000 - global_seqlen/minmax_diff:28969.000 - global_seqlen/balanced_min:180273.000 - global_seqlen/balanced_max:180273.000 - global_seqlen/mean:180273.000 - actor/entropy:0.172 - actor/kl_loss:0.004 - actor/kl_coef:0.001 - actor/pg_loss:0.067 - actor/pg_clipfrac:0.000 - actor/ppo_kl:-0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.083 - perf/mfu/actor:0.290 - perf/max_memory_allocated_gb:53.964 - perf/max_memory_reserved_gb:86.346 - perf/cpu_memory_used_gb:173.592 - actor/lr:0.000 - training/global_step:44.000 - training/epoch:0.000 - critic/score/mean:0.784 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.784 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.192 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.192 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:589.590 - response_length/max:3072.000 - response_length/min:85.000 - response_length/clip_ratio:0.016 - prompt_length/mean:114.602 - prompt_length/max:605.000 - prompt_length/min:54.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:53.132 - timing_s/reshard:1.354 - timing_s/gen:55.344 - timing_s/reward:2.230 - timing_s/old_log_prob:5.324 - timing_s/ref:4.437 - timing_s/adv:0.031 - timing_s/update_actor:22.430 - timing_s/step:89.849 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.092 - timing_per_token_ms/ref:0.006 - timing_per_token_ms/update_actor:0.031 - perf/total_num_tokens:721092.000 - perf/time_per_step:89.849 - perf/throughput:2006.410
+[36m(TaskRunner pid=2275535)[0m Training Progress:  96%|█████████▌| 44/46 [1:09:54<03:04, 92.42s/it]
+[36m(TaskRunner pid=2275535)[0m step:45 - global_seqlen/min:165953.000 - global_seqlen/max:188917.000 - global_seqlen/minmax_diff:22964.000 - global_seqlen/balanced_min:176992.000 - global_seqlen/balanced_max:176992.000 - global_seqlen/mean:176992.000 - actor/entropy:0.182 - actor/kl_loss:0.005 - actor/kl_coef:0.001 - actor/pg_loss:0.117 - actor/pg_clipfrac:0.000 - actor/ppo_kl:-0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.080 - perf/mfu/actor:0.309 - perf/max_memory_allocated_gb:53.964 - perf/max_memory_reserved_gb:86.346 - perf/cpu_memory_used_gb:173.889 - actor/lr:0.000 - training/global_step:45.000 - training/epoch:0.000 - critic/score/mean:0.838 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.838 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.193 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.193 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:583.562 - response_length/max:3072.000 - response_length/min:101.000 - response_length/clip_ratio:0.020 - prompt_length/mean:107.812 - prompt_length/max:666.000 - prompt_length/min:51.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:53.253 - timing_s/reshard:0.684 - timing_s/gen:55.452 - timing_s/reward:2.022 - timing_s/old_log_prob:4.617 - timing_s/ref:4.422 - timing_s/adv:0.040 - timing_s/update_actor:20.696 - timing_s/step:87.307 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.093 - timing_per_token_ms/ref:0.006 - timing_per_token_ms/update_actor:0.029 - perf/total_num_tokens:707968.000 - perf/time_per_step:87.307 - perf/throughput:2027.229
+[36m(TaskRunner pid=2275535)[0m Training Progress:  98%|█████████▊| 45/46 [1:11:21<01:30, 90.90s/it]
+[36m(TaskRunner pid=2275535)[0m test_gen_batch meta info: {'eos_token_id': 151643, 'pad_token_id': 151643, 'recompute_log_prob': False, 'do_sample': False, 'validate': True}
+[36m(TaskRunner pid=2275535)[0m validation generation end
+[36m(TaskRunner pid=2275535)[0m [prompt] system
+[36m(TaskRunner pid=2275535)[0m Please reason step by step, and put your final answer within \boxed{}.
+[36m(TaskRunner pid=2275535)[0m user
+[36m(TaskRunner pid=2275535)[0m Convert the point $(0,3)$ in rectangular coordinates to polar coordinates.  Enter your answer in the form $(r,\theta),$ where $r > 0$ and $0 \le \theta < 2 \pi.$ Let's think step by step and output the final answer within \boxed{}.
+[36m(TaskRunner pid=2275535)[0m assistant
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m [response] To convert the point $(0,3)$ from rectangular coordinates to polar coordinates, we need to find the radius $r$ and the angle $\theta$.
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m The radius $r$ is the distance from the origin to the point, which can be calculated using the Pythagorean theorem:
+[36m(TaskRunner pid=2275535)[0m \[ r = \sqrt{x^2 + y^2} \]
+[36m(TaskRunner pid=2275535)[0m For the point $(0,3)$, we have:
+[36m(TaskRunner pid=2275535)[0m \[ r = \sqrt{0^2 + 3^2} = \sqrt{9} = 3 \]
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m The angle $\theta$ is the angle formed with the positive x-axis. For the point $(0,3)$, the angle is $\frac{\pi}{2}$ radians (or 90 degrees) because the point lies on the positive y-axis.
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m So, the polar coordinates of the point $(0,3)$ are $(3, \frac{\pi}{2})$.
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m Let's confirm this with Python code.
+[36m(TaskRunner pid=2275535)[0m ```python
+[36m(TaskRunner pid=2275535)[0m import math
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m # Rectangular coordinates
+[36m(TaskRunner pid=2275535)[0m x = 0
+[36m(TaskRunner pid=2275535)[0m y = 3
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m # Calculate the radius r
+[36m(TaskRunner pid=2275535)[0m r = math.sqrt(x**2 + y**2)
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m # Calculate the angle theta
+[36m(TaskRunner pid=2275535)[0m theta = math.atan2(y, x)
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m # Convert theta to the range [0, 2*pi)
+[36m(TaskRunner pid=2275535)[0m if theta < 0:
+[36m(TaskRunner pid=2275535)[0m     theta += 2 * math.pi
+[36m(TaskRunner pid=2275535)[0m 
+[36m(TaskRunner pid=2275535)[0m print(((r, theta)))
+[36m(TaskRunner pid=2275535)[0m ```
+[36m(TaskRunner pid=2275535)[0m ```output
+[36m(TaskRunner pid=2275535)[0m (3.0, 1.5707963267948966)
+[36m(TaskRunner pid=2275535)[0m ```
+[36m(TaskRunner pid=2275535)[0m The polar coordinates of the point $(0,3)$ are \(\boxed{(3, \frac{\pi}{2})}\).
+[36m(TaskRunner pid=2275535)[0m [ground_truth] \left( 3, \frac{\pi}{2} \right)
+[36m(TaskRunner pid=2275535)[0m [score] 1.0
+[36m(TaskRunner pid=2275535)[0m len reward_extra_infos_dict['reward']: 500
+[36m(TaskRunner pid=2275535)[0m len reward_extra_infos_dict['index']: 500
+[36m(TaskRunner pid=2275535)[0m len reward_extra_infos_dict['ground_truth']: 500
+[36m(TaskRunner pid=2275535)[0m len reward_extra_infos_dict['entropys']: 500
+[36m(TaskRunner pid=2275535)[0m Dumped generations to checkpoints/grpo/easy_2_math_Qwen2.5-Math-1.5B/validation/46.jsonl
+[36m(TaskRunner pid=2275535)[0m local_global_step_folder: checkpoints/grpo/easy_2_math_Qwen2.5-Math-1.5B/global_step_46
+[36m(TaskRunner pid=2275535)[0m step:46 - global_seqlen/min:166978.000 - global_seqlen/max:176259.000 - global_seqlen/minmax_diff:9281.000 - global_seqlen/balanced_min:170121.000 - global_seqlen/balanced_max:170122.000 - global_seqlen/mean:170121.750 - actor/entropy:0.175 - actor/kl_loss:0.004 - actor/kl_coef:0.001 - actor/pg_loss:0.186 - actor/pg_clipfrac:0.000 - actor/ppo_kl:0.000 - actor/pg_clipfrac_lower:0.000 - actor/grad_norm:0.086 - perf/mfu/actor:0.308 - perf/max_memory_allocated_gb:53.964 - perf/max_memory_reserved_gb:86.346 - perf/cpu_memory_used_gb:173.731 - actor/lr:0.000 - val-core/HuggingFaceH4/MATH-500/reward/mean@1:0.718 - val-core/HuggingFaceH4/MATH-500/reward/pass@1:0.718 - val-aux/HuggingFaceH4/MATH-500/index/mean@1:249.500 - val-aux/HuggingFaceH4/MATH-500/index/pass@1:0.998 - val-aux/HuggingFaceH4/MATH-500/entropys/mean@1:0.145 - val-aux/HuggingFaceH4/MATH-500/entropys/pass@1:1.000 - training/global_step:46.000 - training/epoch:0.000 - critic/score/mean:0.815 - critic/score/max:1.000 - critic/score/min:0.000 - critic/rewards/mean:0.815 - critic/rewards/max:1.000 - critic/rewards/min:0.000 - critic/advantages/mean:-0.175 - critic/advantages/max:2.475 - critic/advantages/min:-2.475 - critic/returns/mean:-0.175 - critic/returns/max:2.475 - critic/returns/min:-2.475 - response_length/mean:565.187 - response_length/max:3072.000 - response_length/min:65.000 - response_length/clip_ratio:0.016 - prompt_length/mean:99.352 - prompt_length/max:484.000 - prompt_length/min:55.000 - prompt_length/clip_ratio:0.000 - timing_s/generate_sequences:52.472 - timing_s/reshard:0.638 - timing_s/gen:53.924 - timing_s/reward:1.831 - timing_s/old_log_prob:4.338 - timing_s/ref:4.113 - timing_s/adv:0.036 - timing_s/update_actor:19.832 - timing_s/testing:54.831 - timing_s/save_checkpoint:15.431 - timing_s/step:154.411 - timing_per_token_ms/adv:0.000 - timing_per_token_ms/gen:0.093 - timing_per_token_ms/ref:0.006 - timing_per_token_ms/update_actor:0.029 - perf/total_num_tokens:680487.000 - perf/time_per_step:154.411 - perf/throughput:1101.744
+[36m(TaskRunner pid=2275535)[0m ("Final validation metrics: {'val-core/HuggingFaceH4/MATH-500/reward/mean@1': "
+[36m(TaskRunner pid=2275535)[0m  "np.float64(0.718), 'val-core/HuggingFaceH4/MATH-500/reward/pass@1': "
+[36m(TaskRunner pid=2275535)[0m  "np.float64(0.718), 'val-aux/HuggingFaceH4/MATH-500/index/mean@1': "
+[36m(TaskRunner pid=2275535)[0m  "np.float64(249.5), 'val-aux/HuggingFaceH4/MATH-500/index/pass@1': "
+[36m(TaskRunner pid=2275535)[0m  "np.float64(0.998), 'val-aux/HuggingFaceH4/MATH-500/entropys/mean@1': "
+[36m(TaskRunner pid=2275535)[0m  'np.float64(0.1448744480125606), '
+[36m(TaskRunner pid=2275535)[0m  "'val-aux/HuggingFaceH4/MATH-500/entropys/pass@1': np.float64(1.0)}")
+[36m(TaskRunner pid=2275535)[0m Training Progress: 100%|██████████| 46/46 [1:13:55<00:00, 109.96s/it]Training Progress: 100%|██████████| 46/46 [1:13:55<00:00, 96.43s/it] 
+[36m(TaskRunner pid=2275535)[0m wandb: uploading output.log; uploading wandb-summary.json; uploading config.yaml
+[36m(TaskRunner pid=2275535)[0m wandb: uploading history steps 45-46, summary, console lines 393-400
+[36m(TaskRunner pid=2275535)[0m wandb:                                                                                
+[36m(TaskRunner pid=2275535)[0m wandb: 
+[36m(TaskRunner pid=2275535)[0m wandb: Run history:
+[36m(TaskRunner pid=2275535)[0m wandb:                                  actor/entropy ▅█▆▅▄▄▃▂▂▂▂▁▁▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+[36m(TaskRunner pid=2275535)[0m wandb:                                actor/grad_norm ▆█▇▆▆▆▆▆▃▅▂▃▄▅▄▅▂▃▃▂▄▂▄▂▃▂▄▃▄▃▄▃▃▂▂▂▃▁▃▂
+[36m(TaskRunner pid=2275535)[0m wandb:                                  actor/kl_coef ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+[36m(TaskRunner pid=2275535)[0m wandb:                                  actor/kl_loss ▁▁▁▁▂▁▂▂▅▅▂▃▃▄▄▄▃█▃▆▃▅▄▄▃▅▄▄▃▄▄▃▄▅▃▃█▅▄▄
+[36m(TaskRunner pid=2275535)[0m wandb:                                       actor/lr ███████▇▇▇▇▇▇▇▆▆▆▅▅▅▄▄▄▄▄▃▃▃▂▂▂▂▂▁▁▁▁▁▁▁
+[36m(TaskRunner pid=2275535)[0m wandb:                              actor/pg_clipfrac ▄█▆▇▆▅▇▃▄▅▄▃▄▅▄▃▂▄▃▃▄▄▆▄▃▃▄▄▃▁▆▃▃▆▄▃▃▄▃▃
+[36m(TaskRunner pid=2275535)[0m wandb:                        actor/pg_clipfrac_lower ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+[36m(TaskRunner pid=2275535)[0m wandb:                                  actor/pg_loss ▆▅▅▄█▅▆▆▄▃▄▂▅▆▃▃▁▃▄▄▁▂▆▃▃▃▄▂▅▁▃▃▃▂▁▅█▃▂▃
+[36m(TaskRunner pid=2275535)[0m wandb:                                   actor/ppo_kl ▄▁▄▄▅▄█▆█▅▃▇▅▃▆▂▅▁▅▄▅▃▆▄▄▄▄▅▃▅▄▄▅▇▇▄▃▄▄▃
+[36m(TaskRunner pid=2275535)[0m wandb:                          critic/advantages/max ██████████████▁█████████████▁███████████
+[36m(TaskRunner pid=2275535)[0m wandb:                         critic/advantages/mean ▄▂▂▄▄▅▁▃▇▆▇█▄▂▄▅██▇▇▇█▄█▇▆▆▇▅▅▇▆▇▇▆▇▅▇▆▆
+[36m(TaskRunner pid=2275535)[0m wandb:                          critic/advantages/min ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+[36m(TaskRunner pid=2275535)[0m wandb:                             critic/returns/max ██████████████▁█████████████▁███████████
+[36m(TaskRunner pid=2275535)[0m wandb:                            critic/returns/mean ▄▂▂▄▄▅▁▃▇▆▇█▄▂▄▅██▇▇▇█▄█▇▆▆▇▅▅▇▆▇▇▆▇▅▇▆▆
+[36m(TaskRunner pid=2275535)[0m wandb:                             critic/returns/min ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+[36m(TaskRunner pid=2275535)[0m wandb:                             critic/rewards/max ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+[36m(TaskRunner pid=2275535)[0m wandb:                            critic/rewards/mean ▁▂▄▃▃▄▆▇▇▇▆▅▇▇▇▇▇▇▆▆▇▇▇▇█▇▇█▇█▇███▇▇▇▇▇█
+[36m(TaskRunner pid=2275535)[0m wandb:                             critic/rewards/min ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+[36m(TaskRunner pid=2275535)[0m wandb:                               critic/score/max ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+[36m(TaskRunner pid=2275535)[0m wandb:                              critic/score/mean ▁▂▄▃▃▄▆▇▇▇▆▅▇▇▇▇▇▇▆▆▇▇▇▇█▇▇█▇█▇███▇▇▇▇▇█
+[36m(TaskRunner pid=2275535)[0m wandb:                               critic/score/min ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+[36m(TaskRunner pid=2275535)[0m wandb:                     global_seqlen/balanced_max █▇▆▇▇▆▃▃▂▄▄▄▄▄▃▃▄▃▄▄▂▂▃▃▃▄▄▃▃▁▂▂▃▂▃▃▃▃▃▃
+[36m(TaskRunner pid=2275535)[0m wandb:                     global_seqlen/balanced_min █▇▆▇▇▆▃▃▂▄▄▄▄▄▃▃▄▃▄▄▂▂▃▃▃▄▄▃▃▁▂▂▃▂▃▃▃▃▃▃
+[36m(TaskRunner pid=2275535)[0m wandb:                              global_seqlen/max ▇▅▅▆█▆▃▂▁▃▃▃▃▃▅▁▃▃▃▃▃▁▃▂▃▃▃▃▃▁▂▂▃▂▃▃▃▃▂▂
+[36m(TaskRunner pid=2275535)[0m wandb:                             global_seqlen/mean █▇▆▇▇▆▃▃▂▄▄▄▄▄▃▃▄▃▄▄▂▂▃▃▃▄▄▃▃▁▂▂▃▂▃▃▃▃▃▃
+[36m(TaskRunner pid=2275535)[0m wandb:                              global_seqlen/min █▇▆▆▆▅▄▄▂▃▃▄▅▅▃▃▃▃▄▃▂▂▃▃▃▃▃▂▃▁▂▃▃▁▂▃▄▃▂▃
+[36m(TaskRunner pid=2275535)[0m wandb:                      global_seqlen/minmax_diff ▄▂▄▅█▆▃▂▂▄▅▃▂▁▇▁▃▃▂▄▆▂▅▃▄▄▄▅▄▄▃▂▄▆▅▄▃▄▄▃
+[36m(TaskRunner pid=2275535)[0m wandb:                        perf/cpu_memory_used_gb ███████▂▂▂▂▂▂▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+[36m(TaskRunner pid=2275535)[0m wandb:                   perf/max_memory_allocated_gb ▁▁▁▃▃▃▃▃▃▃▃▃▃▃▅█████████████████████████
+[36m(TaskRunner pid=2275535)[0m wandb:                    perf/max_memory_reserved_gb ▁▇▇▇▇▇▇▇▇▇▇▇▇▇██████████████████████████
+[36m(TaskRunner pid=2275535)[0m wandb:                                 perf/mfu/actor ▆▇▄▆▆▅▃▆▄▇▄█▄▅▅▃▆▄▄▆▆▄▆▄▅▄▅▄▄▃▃▅▄▃▁▇▆▄▁▅
+[36m(TaskRunner pid=2275535)[0m wandb:                                perf/throughput █▇▇███▆▆▁▇▇▇▇▇▇▆▇▁▆▇▇▆▆▆▆▇▁▆▆▅▆▆▆▆▁▇▇▇▆▆
+[36m(TaskRunner pid=2275535)[0m wandb:                             perf/time_per_step ▃▃▃▃▃▂▂▂▇▂▂▂▂▂▂▁▂█▂▁▁▁▂▂▂▂█▂▂▁▁▁▂▁█▁▁▂▂▁
+[36m(TaskRunner pid=2275535)[0m wandb:                          perf/total_num_tokens █▇▆▇▇▆▃▃▂▄▄▄▄▄▃▃▄▃▄▄▂▂▃▃▃▄▄▃▃▁▂▂▃▂▃▃▃▃▃▃
+[36m(TaskRunner pid=2275535)[0m wandb:                       prompt_length/clip_ratio ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+[36m(TaskRunner pid=2275535)[0m wandb:                              prompt_length/max ▅▁▁▇▇▁▂▃▇▇▄▇▆▂▁▂▂▃▆▁▂▅▅▄▃▃▇▇█▁▂▇▃▄▃▂▆▄▄▅
+[36m(TaskRunner pid=2275535)[0m wandb:                             prompt_length/mean ▃▄▄▆▇▄▂▃▄▂▆▇▇▄▅▃▃▅▄▃▂▂▃▃▄▅▅▄▆▁▃▇▅▁▅▄█▇▇▅
+[36m(TaskRunner pid=2275535)[0m wandb:                              prompt_length/min ▃▄▃▄▂▄▄▆▃▂▃▄▅▂▆▄█▄▅▁▄▂▁▅▄█▃▅▄▃▂▅▄▅▄▆▃▄▅▂
+[36m(TaskRunner pid=2275535)[0m wandb:                     response_length/clip_ratio █▅▆▅▅▆▃▃▁▂▂▂▃▄▃▂▁▁▁▂▂▁▃▂▂▂▂▂▂▂▂▂▂▁▂▁▂▂▁▂
+[36m(TaskRunner pid=2275535)[0m wandb:                            response_length/max ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+[36m(TaskRunner pid=2275535)[0m wandb:                           response_length/mean █▆▆▇▇▆▃▃▂▄▃▃▄▄▃▂▄▃▄▄▂▂▃▃▃▃▃▂▃▁▂▂▂▂▃▃▃▃▃▃
+[36m(TaskRunner pid=2275535)[0m wandb:                            response_length/min ▁▁▁▁▁▁▂▃█▇▅▆▇▇▆▆▃▇▇▆▇▇▃▄█▇██▇▆▇▇▆▄▆▇▅▅▆▇
+[36m(TaskRunner pid=2275535)[0m wandb:                        timing_per_token_ms/adv ▃▂▄▁▃▃▄▁▄▄▂▃▃▂▂▄▄▅▇▄█▇▅▃▅▅▄▅▄▅▇▄▅▅▅▂▂▃▁▃
+[36m(TaskRunner pid=2275535)[0m wandb:                        timing_per_token_ms/gen ▁▂▃▂▂▂▅▆▇▅▅▆▅▄▅▆▄▆▆▄▆▆▇▆▆▅▅▆▆█▆▇▆▇▆▅▅▆▆▆
+[36m(TaskRunner pid=2275535)[0m wandb:                        timing_per_token_ms/ref █▂▄▂▂▂▃▁▂▂▄▅▁▄▃▃▂▂▂▂▁▂▂▃▃▄▃▅▃▃▁▂▂▃▃▂▃▂▂▂
+[36m(TaskRunner pid=2275535)[0m wandb:               timing_per_token_ms/update_actor ▄▃▆▄▄▄▆▃▄▂▅▁▅▄▄▆▃▄▅▃▃▅▃▅▄▅▄▅▅▆▅▄▅▆█▂▃▅█▄
+[36m(TaskRunner pid=2275535)[0m wandb:                                   timing_s/adv ▅▃▆▃▅▄▄▁▄▄▂▃▃▃▂▄▄▅█▄▇▇▄▃▅▅▄▅▄▃▆▄▅▄▅▂▂▃▁▃
+[36m(TaskRunner pid=2275535)[0m wandb:                                   timing_s/gen ▆▅▆▅▅▄▃▄▂▄▂▄▃▂▃▃▂▄█▂▁▂▄▃▃▃▂▂▃▁▁▂▃▁▂▂▂▃▃▃
+[36m(TaskRunner pid=2275535)[0m wandb:                    timing_s/generate_sequences █▆▇█▇▆▄▃▁▄▃▅▄▃▃▃▃▄▆▂▁▂▃▃▃▄▄▃▅▁▁▂▃▁▂▂▂▄▃▃
+[36m(TaskRunner pid=2275535)[0m wandb:                          timing_s/old_log_prob ▇██▆▆▅▃▅▁▃▃▄▅▄▄▂▃▃▄▃▁▄▄▃▃▃▃▄▃▆▁▃▃▁▃▂▃▄▄▂
+[36m(TaskRunner pid=2275535)[0m wandb:                                   timing_s/ref █▄▅▄▄▄▂▂▁▂▃▄▂▃▃▂▂▂▃▂▁▂▂▂▂▃▃▃▂▁▁▂▂▁▂▂▃▂▂▂
+[36m(TaskRunner pid=2275535)[0m wandb:                               timing_s/reshard ▁▁▂▁▁▁▁▁▁▃▁▃▁▁▃▁▁▁█▁▁▁▂▂▁▁▁▃▁▁▁▂▁▂▁▁▁▂▃▁
+[36m(TaskRunner pid=2275535)[0m wandb:                                timing_s/reward ▄▄▄▃▃▃▂▁▂▃▂▄▂▃▂▂▃▃▂▂▂▂▂▂█▂▁▂▄▂▂▂▂▁▃▁▂▂▂▂
+[36m(TaskRunner pid=2275535)[0m wandb:                       timing_s/save_checkpoint ▁
+[36m(TaskRunner pid=2275535)[0m wandb:                                  timing_s/step ▃▃▃▃▃▂▂▂▇▂▂▂▂▂▂▁▂█▂▁▁▁▂▂▂▂█▂▂▁▁▁▂▁█▁▁▂▂▁
+[36m(TaskRunner pid=2275535)[0m wandb:                               timing_s/testing ▁▅▅█▃
+[36m(TaskRunner pid=2275535)[0m wandb:                          timing_s/update_actor █▆▇▇▇▆▄▂▁▂▃▂▄▄▃▃▃▃▄▃▂▂▂▃▂▃▃▂▃▁▂▂▃▂▄▂▃▃▄▂
+[36m(TaskRunner pid=2275535)[0m wandb:                                 training/epoch ▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+[36m(TaskRunner pid=2275535)[0m wandb:                           training/global_step ▁▁▁▁▂▂▂▂▂▃▃▃▃▃▄▄▄▄▄▄▅▅▅▅▅▅▆▆▆▆▆▇▇▇▇▇████
+[36m(TaskRunner pid=2275535)[0m wandb: val-aux/HuggingFaceH4/MATH-500/entropys/mean@1 █▃▂▁▁▁
+[36m(TaskRunner pid=2275535)[0m wandb: val-aux/HuggingFaceH4/MATH-500/entropys/pass@1 ▁▁▁▁▁▁
+[36m(TaskRunner pid=2275535)[0m wandb:    val-aux/HuggingFaceH4/MATH-500/index/mean@1 ▁▁▁▁▁▁
+[36m(TaskRunner pid=2275535)[0m wandb:    val-aux/HuggingFaceH4/MATH-500/index/pass@1 ▁▁▁▁▁▁
+[36m(TaskRunner pid=2275535)[0m wandb:  val-core/HuggingFaceH4/MATH-500/reward/mean@1 ▁▅█▇▇█
+[36m(TaskRunner pid=2275535)[0m wandb:  val-core/HuggingFaceH4/MATH-500/reward/pass@1 ▁▅█▇▇█
+[36m(TaskRunner pid=2275535)[0m wandb: 
+[36m(TaskRunner pid=2275535)[0m wandb: Run summary:
+[36m(TaskRunner pid=2275535)[0m wandb:                                  actor/entropy 0.17524
+[36m(TaskRunner pid=2275535)[0m wandb:                                actor/grad_norm 0.08585
+[36m(TaskRunner pid=2275535)[0m wandb:                                  actor/kl_coef 0.001
+[36m(TaskRunner pid=2275535)[0m wandb:                                  actor/kl_loss 0.00373
+[36m(TaskRunner pid=2275535)[0m wandb:                                       actor/lr 0.0
+[36m(TaskRunner pid=2275535)[0m wandb:                              actor/pg_clipfrac 8e-05
+[36m(TaskRunner pid=2275535)[0m wandb:                        actor/pg_clipfrac_lower 0
+[36m(TaskRunner pid=2275535)[0m wandb:                                  actor/pg_loss 0.18612
+[36m(TaskRunner pid=2275535)[0m wandb:                                   actor/ppo_kl 5e-05
+[36m(TaskRunner pid=2275535)[0m wandb:                          critic/advantages/max 2.47487
+[36m(TaskRunner pid=2275535)[0m wandb:                         critic/advantages/mean -0.17452
+[36m(TaskRunner pid=2275535)[0m wandb:                          critic/advantages/min -2.47487
+[36m(TaskRunner pid=2275535)[0m wandb:                             critic/returns/max 2.47487
+[36m(TaskRunner pid=2275535)[0m wandb:                            critic/returns/mean -0.17452
+[36m(TaskRunner pid=2275535)[0m wandb:                             critic/returns/min -2.47487
+[36m(TaskRunner pid=2275535)[0m wandb:                             critic/rewards/max 1
+[36m(TaskRunner pid=2275535)[0m wandb:                            critic/rewards/mean 0.81543
+[36m(TaskRunner pid=2275535)[0m wandb:                             critic/rewards/min 0
+[36m(TaskRunner pid=2275535)[0m wandb:                               critic/score/max 1
+[36m(TaskRunner pid=2275535)[0m wandb:                              critic/score/mean 0.81543
+[36m(TaskRunner pid=2275535)[0m wandb:                               critic/score/min 0
+[36m(TaskRunner pid=2275535)[0m wandb:                     global_seqlen/balanced_max 170122
+[36m(TaskRunner pid=2275535)[0m wandb:                     global_seqlen/balanced_min 170121
+[36m(TaskRunner pid=2275535)[0m wandb:                              global_seqlen/max 176259
+[36m(TaskRunner pid=2275535)[0m wandb:                             global_seqlen/mean 170121.75
+[36m(TaskRunner pid=2275535)[0m wandb:                              global_seqlen/min 166978
+[36m(TaskRunner pid=2275535)[0m wandb:                      global_seqlen/minmax_diff 9281
+[36m(TaskRunner pid=2275535)[0m wandb:                        perf/cpu_memory_used_gb 173.73149
+[36m(TaskRunner pid=2275535)[0m wandb:                   perf/max_memory_allocated_gb 53.96374
+[36m(TaskRunner pid=2275535)[0m wandb:                    perf/max_memory_reserved_gb 86.3457
+[36m(TaskRunner pid=2275535)[0m wandb:                                 perf/mfu/actor 0.30828
+[36m(TaskRunner pid=2275535)[0m wandb:                                perf/throughput 1101.74405
+[36m(TaskRunner pid=2275535)[0m wandb:                             perf/time_per_step 154.41132
+[36m(TaskRunner pid=2275535)[0m wandb:                          perf/total_num_tokens 680487
+[36m(TaskRunner pid=2275535)[0m wandb:                       prompt_length/clip_ratio 0
+[36m(TaskRunner pid=2275535)[0m wandb:                              prompt_length/max 484
+[36m(TaskRunner pid=2275535)[0m wandb:                             prompt_length/mean 99.35156
+[36m(TaskRunner pid=2275535)[0m wandb:                              prompt_length/min 55
+[36m(TaskRunner pid=2275535)[0m wandb:                     response_length/clip_ratio 0.01562
+[36m(TaskRunner pid=2275535)[0m wandb:                            response_length/max 3072
+[36m(TaskRunner pid=2275535)[0m wandb:                           response_length/mean 565.18652
+[36m(TaskRunner pid=2275535)[0m wandb:                            response_length/min 65
+[36m(TaskRunner pid=2275535)[0m wandb:                        timing_per_token_ms/adv 5e-05
+[36m(TaskRunner pid=2275535)[0m wandb:                        timing_per_token_ms/gen 0.09317
+[36m(TaskRunner pid=2275535)[0m wandb:                        timing_per_token_ms/ref 0.00604
+[36m(TaskRunner pid=2275535)[0m wandb:               timing_per_token_ms/update_actor 0.02914
+[36m(TaskRunner pid=2275535)[0m wandb:                                   timing_s/adv 0.0362
+[36m(TaskRunner pid=2275535)[0m wandb:                                   timing_s/gen 53.92362
+[36m(TaskRunner pid=2275535)[0m wandb:                    timing_s/generate_sequences 52.47238
+[36m(TaskRunner pid=2275535)[0m wandb:                          timing_s/old_log_prob 4.33783
+[36m(TaskRunner pid=2275535)[0m wandb:                                   timing_s/ref 4.11335
+[36m(TaskRunner pid=2275535)[0m wandb:                               timing_s/reshard 0.63816
+[36m(TaskRunner pid=2275535)[0m wandb:                                timing_s/reward 1.83133
+[36m(TaskRunner pid=2275535)[0m wandb:                       timing_s/save_checkpoint 15.43106
+[36m(TaskRunner pid=2275535)[0m wandb:                                  timing_s/step 154.41132
+[36m(TaskRunner pid=2275535)[0m wandb:                               timing_s/testing 54.83122
+[36m(TaskRunner pid=2275535)[0m wandb:                          timing_s/update_actor 19.83153
+[36m(TaskRunner pid=2275535)[0m wandb:                                 training/epoch 0
+[36m(TaskRunner pid=2275535)[0m wandb:                           training/global_step 46
+[36m(TaskRunner pid=2275535)[0m wandb: val-aux/HuggingFaceH4/MATH-500/entropys/mean@1 0.14487
+[36m(TaskRunner pid=2275535)[0m wandb: val-aux/HuggingFaceH4/MATH-500/entropys/pass@1 1
+[36m(TaskRunner pid=2275535)[0m wandb:    val-aux/HuggingFaceH4/MATH-500/index/mean@1 249.5
+[36m(TaskRunner pid=2275535)[0m wandb:    val-aux/HuggingFaceH4/MATH-500/index/pass@1 0.998
+[36m(TaskRunner pid=2275535)[0m wandb:  val-core/HuggingFaceH4/MATH-500/reward/mean@1 0.718
+[36m(TaskRunner pid=2275535)[0m wandb:  val-core/HuggingFaceH4/MATH-500/reward/pass@1 0.718
+[36m(TaskRunner pid=2275535)[0m wandb: 
+[36m(TaskRunner pid=2275535)[0m wandb: 🚀 View run grpo_easy_2_math_Qwen2.5-Math-1.5B at: https://wandb.ai/bjtu-jiajun/math/runs/hy3gtyca
+[36m(TaskRunner pid=2275535)[0m wandb: ⭐️ View project at: https://wandb.ai/bjtu-jiajun/math
+[36m(TaskRunner pid=2275535)[0m wandb: Synced 5 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+[36m(TaskRunner pid=2275535)[0m wandb: Find logs at: ./wandb/run-20250716_013950-hy3gtyca/logs
