@@ -1,3 +1,6 @@
 checkpoints/
 outputs/
+tensorboard_log/
 wandb/
+models/
+logs/

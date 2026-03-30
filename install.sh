@@ -11,4 +11,5 @@ conda install -c conda-forge libstdcxx-ng
 pip install ipdb
 pip install modelscope
 pip install math-verify
+pip install transformers==4.57.3
 conda create --prefix /obs/conda_envs/verl --clone /home/ma-user/miniconda3/envs/verl
