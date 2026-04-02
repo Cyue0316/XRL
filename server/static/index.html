@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>XRL Viewer</title>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, sans-serif; margin: 0; background: #0d1117; color: #e6edf3; }
+    .topnav { display: flex; gap: 4px; padding: 8px 12px; background: #161b22; border-bottom: 1px solid #30363d; align-items: center; }
+    .topnav button { background: transparent; color: #8b949e; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 14px; }
+    .topnav button.active { color: #58a6ff; background: #21262d; font-weight: 600; }
+    .tab-panel { display: none; height: calc(100vh - 45px); overflow: hidden; }
+    .tab-panel.active { display: block; }
+    .wrap { display: grid; grid-template-columns: 340px 1fr; height: 100%; min-height: 0; }
+    .wrap.sidebar-collapsed { grid-template-columns: 52px 1fr; }
+    .left { border-right: 1px solid #30363d; overflow: auto; padding: 12px; }
+    .wrap.sidebar-collapsed .left .sidebar-body { display: none; }
+    .right { overflow: auto; padding: 12px; }
+    h1, h2, h3 { margin: 0 0 8px 0; }
+    .muted { color: #8b949e; font-size: 12px; }
+    button, select, input { background: #161b22; color: #e6edf3; border: 1px solid #30363d; border-radius: 6px; padding: 6px 8px; }
+    button { cursor: pointer; }
+    .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 10px 0; }
+    .sidebar-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .sidebar-toggle { min-width: 28px; padding: 4px 8px; }
+    .wrap.sidebar-collapsed .sidebar-head h1 { display: none; }
+    .file-item { padding: 8px; border: 1px solid #30363d; border-radius: 6px; margin-bottom: 6px; cursor: pointer; font-size: 13px; word-break: break-all; }
+    .file-item:hover { border-color: #58a6ff; }
+    .file-item.active { border-color: #58a6ff; background: #161b22; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; table-layout: fixed; }
+    th, td { border: 1px solid #30363d; padding: 6px; text-align: left; vertical-align: top; }
+    th { background: #161b22; position: sticky; top: 0; }
+    td { white-space: pre-wrap; word-break: break-word; }
+    .wide-col { min-width: 0; max-width: none; }
+    .md-cell p { margin: 0 0 8px 0; }
+    .md-cell p:last-child { margin-bottom: 0; }
+    .md-cell pre { background: #0b0f14; border: 1px solid #30363d; border-radius: 6px; padding: 8px; overflow-x: auto; }
+    .md-cell code { background: #161b22; border: 1px solid #30363d; border-radius: 4px; padding: 0 4px; }
+    .md-cell ul, .md-cell ol { margin: 0 0 8px 18px; padding: 0; }
+    .md-cell h1, .md-cell h2, .md-cell h3, .md-cell h4 { margin: 8px 0 6px; font-size: 14px; }
+    .card { border: 1px solid #30363d; border-radius: 8px; margin-bottom: 12px; overflow: hidden; }
+    .card h3 { padding: 8px 10px; background: #161b22; border-bottom: 1px solid #30363d; }
+    .card .body { padding: 10px; }
+    .status { margin-left: 8px; font-size: 12px; color: #8b949e; }
+    .pg-scroll { overflow: auto; height: 100%; padding: 12px; box-sizing: border-box; }
+    .pg-form label { display: block; margin: 8px 0 4px; font-size: 12px; color: #8b949e; }
+    .pg-form select, .pg-form input[type="number"], .pg-form textarea { width: 100%; max-width: 720px; box-sizing: border-box; }
+    .pg-form textarea { min-height: 120px; font-family: inherit; }
+    .pg-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; }
+    .pg-row > div { flex: 1; min-width: 140px; max-width: 260px; }
+    .pg-tok { padding: 2px 4px; margin: 1px; border-radius: 3px; display: inline-block; border: 1px solid #30363d; white-space: pre-wrap; font-size: 14px; line-height: 1.5; }
+    .pg-tok-pad { background: #21262d; color: #8b949e; border-color: #30363d; }
+    #pgHeatTokens { line-height: 2; word-break: break-all; margin-top: 8px; }
+    #pgHeatToolbar input[type="range"] { accent-color: #58a6ff; }
+    #pgGenOut { background: #0b0f14; border: 1px solid #30363d; border-radius: 8px; padding: 12px; white-space: pre-wrap; max-width: 100%; overflow: auto; max-height: 48vh; font-size: 14px; line-height: 1.55; }
+    #pgGenOut mjx-container { color: #e6edf3; }
+    .pg-hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="topnav">
+    <button type="button" class="active" id="tabParquetBtn">Parquet</button>
+    <button type="button" id="tabPlaygroundBtn">Playground</button>
+  </div>
+  <div id="parquetPanel" class="tab-panel active">
+  <div class="wrap">
+    <div class="left">
+      <div class="sidebar-head">
+        <h1>Parquet Files</h1>
+        <button id="sidebarToggleBtn" class="sidebar-toggle" title="Toggle sidebar">◀</button>
+      </div>
+      <div class="sidebar-body">
+        <p class="muted">Lazy preview: fetch only current page or random slice.</p>
+        <div class="controls">
+          <button id="refreshFilesBtn">Refresh list</button>
+        </div>
+        <div id="files"></div>
+      </div>
+    </div>
+    <div class="right">
+      <h2 id="currentFile">No file selected</h2>
+      <div class="controls">
+        <label>Page size <input id="pageSize" type="number" min="1" max="200" value="30" style="width:80px" /></label>
+        <label>Offset <input id="offset" type="number" min="0" value="0" style="width:100px" /></label>
+        <button id="loadPageBtn">Load page</button>
+        <button id="randomBtn">Random sample</button>
+        <span id="status" class="status"></span>
+      </div>
+
+      <div class="card">
+        <h3>Schema</h3>
+        <div class="body" id="schema"></div>
+      </div>
+
+      <div class="card">
+        <h3>Rows</h3>
+        <div class="body" id="rows"></div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <div id="playgroundPanel" class="tab-panel">
+    <div class="pg-scroll">
+      <h2>Playground</h2>
+      <p class="muted">选择本地 <code>checkpoints/</code> 下的基座与可选 SAE：推理生成或 SAE 特征热力图（首次加载模型较慢）。</p>
+      <div class="card">
+        <h3>配置</h3>
+        <div class="body pg-form">
+          <div class="pg-row">
+            <div>
+              <label for="pgCheckpoint">基座模型（含 model.safetensors 的目录）</label>
+              <select id="pgCheckpoint"><option value="">加载中…</option></select>
+            </div>
+            <div>
+              <label for="pgSae">SAE 权重（热力图必填）</label>
+              <select id="pgSae"><option value="">加载中…</option></select>
+            </div>
+            <div>
+              <label for="pgMode">模式</label>
+              <select id="pgMode">
+                <option value="generate">文本生成</option>
+                <option value="heatmap">SAE 特征热力图</option>
+              </select>
+            </div>
+          </div>
+          <p id="pgModeHint" class="muted" style="margin:10px 0;line-height:1.55;font-size:12px"></p>
+          <div id="pgHeatOpts" class="pg-row pg-hidden">
+            <div>
+              <label for="pgLayer">层 L</label>
+              <input id="pgLayer" type="number" min="0" value="14" />
+            </div>
+            <div>
+              <label for="pgHeatStartK">起始特征 k（加载后可滑动）</label>
+              <input id="pgHeatStartK" type="number" min="0" value="0" />
+            </div>
+            <div>
+              <label for="pgMaxLen">max_length（编码）</label>
+              <input id="pgMaxLen" type="number" min="32" value="512" />
+            </div>
+          </div>
+          <div id="pgGenOpts" class="pg-row">
+            <div>
+              <label for="pgMaxNew">max_new_tokens</label>
+              <input id="pgMaxNew" type="number" min="1" value="512" />
+            </div>
+            <div>
+              <label for="pgMaxIn">max_input_length</label>
+              <input id="pgMaxIn" type="number" min="64" value="2048" />
+            </div>
+          </div>
+          <label for="pgPrompt">输入问题 / 题干</label>
+          <textarea id="pgPrompt" placeholder="例如：若 x+2=5，求 x。"></textarea>
+          <div class="controls" style="margin-top:12px">
+            <button type="button" id="pgRunBtn">运行</button>
+            <button type="button" id="pgRefreshCkptBtn">刷新权重列表</button>
+            <span id="pgStatus" class="status"></span>
+          </div>
+        </div>
+      </div>
+      <div class="card" id="pgResultCard">
+        <h3>结果</h3>
+        <div class="body">
+          <div id="pgGenWrap">
+            <p class="muted">续写（生成）</p>
+            <p id="pgGenHint" class="muted" style="font-size:11px;margin:4px 0 8px">此区域仅文本模式显示；要看按 token 的 SAE 热力图，请把上面「模式」改为「SAE 特征热力图」，基座需与训练该 SAE 时一致（如 math-1.5b）。</p>
+            <div id="pgGenOut"></div>
+          </div>
+          <div id="pgHeatWrap" class="pg-hidden">
+            <p class="muted">一次前向得到整段序列 × 全部 SAE 特征；下方滑块即时切换 k，颜色按当前 k 在有效 token 上 min–max 归一化。</p>
+            <div id="pgHeatToolbar" class="pg-hidden">
+              <p class="muted" id="pgHeatMetaLine" style="margin:0 0 8px;font-size:12px"></p>
+              <div class="controls" style="flex-wrap:wrap;gap:10px;align-items:center">
+                <label for="pgHeatSlider" style="min-width:100px;margin:0">特征 k</label>
+                <input type="range" id="pgHeatSlider" min="0" max="0" value="0" style="flex:1;min-width:180px;max-width:420px" />
+                <input type="number" id="pgHeatKInput" min="0" value="0" style="width:88px" />
+                <span id="pgHeatDimLabel" class="muted" style="font-size:12px"></span>
+              </div>
+              <p class="muted" id="pgHeatScaleLine" style="margin-top:8px;font-size:12px"></p>
+            </div>
+            <div id="pgHeatTokens"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [["$", "$"], ["\\(", "\\)"]],
+        displayMath: [["$$", "$$"], ["\\[", "\\]"]]
+      },
+      svg: { fontCache: "global" }
+    };
+  </script>
+  <script defer src="/static/vendor/mathjax/es5/tex-svg.js"></script>
+  <script>
+    const filesEl = document.getElementById("files");
+    const schemaEl = document.getElementById("schema");
+    const rowsEl = document.getElementById("rows");
+    const statusEl = document.getElementById("status");
+    const currentFileEl = document.getElementById("currentFile");
+    const offsetEl = document.getElementById("offset");
+    const pageSizeEl = document.getElementById("pageSize");
+    const wrapEl = document.querySelector(".wrap");
+    const sidebarToggleBtn = document.getElementById("sidebarToggleBtn");
+    let currentFile = null;
+    let allColumns = [];
+    let sidebarCollapsed = false;
+
+    function setStatus(text) {
+      statusEl.textContent = text || "";
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;");
+    }
+
+    function isMarkdownColumn(colName) {
+      const key = String(colName || "").toLowerCase();
+      return key === "problem" || key === "solution" || key === "prompt";
+    }
+
+    function renderMarkdown(text) {
+      let src = escapeHtml(String(text || "")).replaceAll("\r\n", "\n");
+
+      const codeBlocks = [];
+      src = src.replace(/```([\s\S]*?)```/g, (_, code) => {
+        const token = `@@CODEBLOCK_${codeBlocks.length}@@`;
+        codeBlocks.push(`<pre><code>${code.trim()}</code></pre>`);
+        return token;
+      });
+
+      src = src.replace(/^#### (.+)$/gm, "<h4>$1</h4>");
+      src = src.replace(/^### (.+)$/gm, "<h3>$1</h3>");
+      src = src.replace(/^## (.+)$/gm, "<h2>$1</h2>");
+      src = src.replace(/^# (.+)$/gm, "<h1>$1</h1>");
+      src = src.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+      src = src.replace(/(^|[^*])\*(?!\s)(.+?)(?!\s)\*/g, "$1<em>$2</em>");
+      src = src.replace(/`([^`]+)`/g, "<code>$1</code>");
+      src = src.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+
+      src = src
+        .split("\n\n")
+        .map((block) => {
+          if (!block.trim()) return "";
+          if (block.startsWith("<h") || block.startsWith("<pre>")) return block;
+          if (/^[-*] /m.test(block)) {
+            const items = block
+              .split("\n")
+              .filter((line) => /^[-*] /.test(line))
+              .map((line) => `<li>${line.replace(/^[-*]\s+/, "")}</li>`)
+              .join("");
+            return `<ul>${items}</ul>`;
+          }
+          return `<p>${block.replace(/\n/g, "<br/>")}</p>`;
+        })
+        .join("");
+
+      codeBlocks.forEach((html, idx) => {
+        src = src.replace(`@@CODEBLOCK_${idx}@@`, html);
+      });
+      return src;
+    }
+
+    function renderCellContent(column, value) {
+      if (value === null || value === undefined) return "";
+      if (typeof value === "object") return escapeHtml(JSON.stringify(value));
+      const text = String(value);
+      if (isMarkdownColumn(column)) {
+        return renderMarkdown(text);
+      }
+      return escapeHtml(text);
+    }
+
+    function setSidebarCollapsed(collapsed) {
+      sidebarCollapsed = !!collapsed;
+      wrapEl.classList.toggle("sidebar-collapsed", sidebarCollapsed);
+      sidebarToggleBtn.textContent = sidebarCollapsed ? "▶" : "◀";
+      sidebarToggleBtn.title = sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar";
+    }
+
+    async function parseJsonResponse(resp) {
+      const ct = (resp.headers.get("Content-Type") || "").toLowerCase();
+      const text = await resp.text();
+      if (!ct.includes("application/json")) {
+        const snippet = text.slice(0, 80).replace(/\s+/g, " ");
+        throw new Error(
+          snippet.startsWith("<!DOCTYPE") || snippet.startsWith("<html")
+            ? `服务器返回了 HTML 页面（多为 404 或未注册 API），请确认已重启 python -m server 且从首页同源访问。`
+            : `期望 JSON，收到: ${ct || "unknown"} — ${snippet}`
+        );
+      }
+      try {
+        return JSON.parse(text);
+      } catch (e) {
+        throw new Error(`响应不是合法 JSON: ${text.slice(0, 120)}`);
+      }
+    }
+
+    async function getJson(url) {
+      const resp = await fetch(url);
+      const data = await parseJsonResponse(resp);
+      if (!resp.ok) {
+        throw new Error(data.error || `Request failed: ${resp.status}`);
+      }
+      return data;
+    }
+
+    function renderFiles(files) {
+      filesEl.innerHTML = "";
+      if (!files.length) {
+        filesEl.innerHTML = '<p class="muted">No parquet file found under datasets root.</p>';
+        return;
+      }
+      files.forEach((file) => {
+        const el = document.createElement("div");
+        el.className = "file-item" + (file === currentFile ? " active" : "");
+        el.textContent = file;
+        el.onclick = () => selectFile(file);
+        filesEl.appendChild(el);
+      });
+    }
+
+    function renderSchema(schema) {
+      const rows = schema.columns
+        .map((c) => `<tr><td>${escapeHtml(c.name)}</td><td>${escapeHtml(c.type)}</td></tr>`)
+        .join("");
+      schemaEl.innerHTML = `
+        <div class="muted">rows=${schema.rows}, row_groups=${schema.row_groups}</div>
+        <table>
+          <thead><tr><th>name</th><th>type</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    function renderRows(rows) {
+      if (!rows.length) {
+        rowsEl.innerHTML = '<p class="muted">No rows in this page.</p>';
+        return;
+      }
+      const columns = Object.keys(rows[0]);
+      const weights = columns.map((c) => (isMarkdownColumn(c) ? 3 : 1));
+      const weightSum = weights.reduce((a, b) => a + b, 0);
+      const colgroup = columns
+        .map((c, i) => {
+          const pct = ((weights[i] / weightSum) * 100).toFixed(3);
+          const cls = isMarkdownColumn(c) ? "wide-col" : "";
+          return `<col class="${cls}" style="width:${pct}%;" />`;
+        })
+        .join("");
+      const thead = columns.map((c) => {
+        const wide = isMarkdownColumn(c) ? " wide-col" : "";
+        return `<th class="${wide.trim()}">${escapeHtml(c)}</th>`;
+      }).join("");
+      const tbody = rows.map((row) => {
+        const cells = columns.map((c) => {
+          const wide = isMarkdownColumn(c) ? " wide-col" : "";
+          const md = isMarkdownColumn(c) ? " md-cell" : "";
+          return `<td class="${(wide + md).trim()}">${renderCellContent(c, row[c])}</td>`;
+        }).join("");
+        return `<tr>${cells}</tr>`;
+      }).join("");
+      rowsEl.innerHTML = `<table><colgroup>${colgroup}</colgroup><thead><tr>${thead}</tr></thead><tbody>${tbody}</tbody></table>`;
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise([rowsEl]).catch((err) => {
+          console.error("MathJax render failed:", err);
+        });
+      }
+    }
+
+    async function refreshFiles() {
+      setStatus("Loading file list...");
+      try {
+        const data = await getJson("/api/parquet/files");
+        renderFiles(data.files);
+        setStatus(`Found ${data.files.length} parquet files`);
+      } catch (err) {
+        setStatus(`Error: ${err.message}`);
+      }
+    }
+
+    async function selectFile(file) {
+      currentFile = file;
+      currentFileEl.textContent = file;
+      setStatus("Loading schema...");
+      renderFiles(Array.from(filesEl.querySelectorAll(".file-item")).map((el) => el.textContent));
+      try {
+        const schema = await getJson(`/api/parquet/schema?file=${encodeURIComponent(file)}`);
+        allColumns = schema.columns.map((c) => c.name);
+        renderSchema(schema);
+        offsetEl.value = "0";
+        // Auto-collapse sidebar after selecting a file to maximize table space.
+        setSidebarCollapsed(true);
+        await loadRows(0);
+      } catch (err) {
+        setStatus(`Error: ${err.message}`);
+      }
+    }
+
+    async function loadRows(offsetValue = null) {
+      if (!currentFile) {
+        setStatus("Select a parquet file first.");
+        return;
+      }
+      const limit = Math.max(1, Number(pageSizeEl.value || 30));
+      const offset = Math.max(0, offsetValue === null ? Number(offsetEl.value || 0) : offsetValue);
+      offsetEl.value = String(offset);
+      setStatus(`Loading rows offset=${offset}, limit=${limit}...`);
+      try {
+        const params = new URLSearchParams({
+          file: currentFile,
+          offset: String(offset),
+          limit: String(limit),
+          columns: allColumns.join(","),
+        });
+        const data = await getJson(`/api/parquet/rows?${params.toString()}`);
+        renderRows(data.rows);
+        setStatus(`Loaded ${data.rows.length} rows from offset ${data.offset}`);
+      } catch (err) {
+        setStatus(`Error: ${err.message}`);
+      }
+    }
+
+    async function loadRandom() {
+      if (!currentFile) {
+        setStatus("Select a parquet file first.");
+        return;
+      }
+      const limit = Math.max(1, Number(pageSizeEl.value || 30));
+      setStatus("Loading random sample...");
+      try {
+        const params = new URLSearchParams({
+          file: currentFile,
+          limit: String(limit),
+        });
+        const data = await getJson(`/api/parquet/sample?${params.toString()}`);
+        offsetEl.value = String(data.offset);
+        renderRows(data.rows);
+        setStatus(`Loaded random sample: offset=${data.offset}, rows=${data.rows.length}`);
+      } catch (err) {
+        setStatus(`Error: ${err.message}`);
+      }
+    }
+
+    document.getElementById("refreshFilesBtn").onclick = refreshFiles;
+    document.getElementById("loadPageBtn").onclick = () => loadRows(null);
+    document.getElementById("randomBtn").onclick = loadRandom;
+    sidebarToggleBtn.onclick = () => setSidebarCollapsed(!sidebarCollapsed);
+    // Default to expanded; collapse automatically once a file is selected.
+    setSidebarCollapsed(false);
+    refreshFiles();
+
+    // Tabs
+    const tabParquetBtn = document.getElementById("tabParquetBtn");
+    const tabPlaygroundBtn = document.getElementById("tabPlaygroundBtn");
+    const parquetPanelEl = document.getElementById("parquetPanel");
+    const playgroundPanelEl = document.getElementById("playgroundPanel");
+    function setTab(name) {
+      const pq = name === "parquet";
+      tabParquetBtn.classList.toggle("active", pq);
+      tabPlaygroundBtn.classList.toggle("active", !pq);
+      parquetPanelEl.classList.toggle("active", pq);
+      playgroundPanelEl.classList.toggle("active", !pq);
+      if (!pq) {
+        loadPlaygroundLists();
+        syncPlaygroundModeUi();
+      }
+    }
+    tabParquetBtn.onclick = () => setTab("parquet");
+    tabPlaygroundBtn.onclick = () => setTab("playground");
+
+    const pgCheckpoint = document.getElementById("pgCheckpoint");
+    const pgSae = document.getElementById("pgSae");
+    const pgMode = document.getElementById("pgMode");
+    const pgHeatOpts = document.getElementById("pgHeatOpts");
+    const pgGenOpts = document.getElementById("pgGenOpts");
+    const pgGenWrap = document.getElementById("pgGenWrap");
+    const pgHeatWrap = document.getElementById("pgHeatWrap");
+    const pgGenOut = document.getElementById("pgGenOut");
+    const pgHeatTokens = document.getElementById("pgHeatTokens");
+    const pgHeatToolbar = document.getElementById("pgHeatToolbar");
+    const pgHeatSlider = document.getElementById("pgHeatSlider");
+    const pgHeatKInput = document.getElementById("pgHeatKInput");
+    const pgHeatDimLabel = document.getElementById("pgHeatDimLabel");
+    const pgHeatMetaLine = document.getElementById("pgHeatMetaLine");
+    const pgHeatScaleLine = document.getElementById("pgHeatScaleLine");
+    const pgStatus = document.getElementById("pgStatus");
+    const pgResultCard = document.getElementById("pgResultCard");
+    let pgSaeState = null;
+
+    function clearSaeHeatState() {
+      pgSaeState = null;
+      pgHeatTokens.innerHTML = "";
+      pgHeatToolbar.classList.add("pg-hidden");
+      pgHeatSlider.max = 0;
+      pgHeatSlider.value = 0;
+      pgHeatScaleLine.textContent = "";
+    }
+
+    function decodeB64Float32(b64, expectedFloats) {
+      const bin = atob(b64);
+      const need = expectedFloats * 4;
+      if (bin.length !== need) {
+        throw new Error(`激活矩阵字节数不符: ${bin.length} vs ${need}`);
+      }
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new Float32Array(bytes.buffer, 0, expectedFloats);
+    }
+
+    function heatColorT(t) {
+      t = Math.max(0, Math.min(1, t));
+      const r = Math.round(255 - 35 * t);
+      const g = Math.round(255 - 215 * t);
+      const b = Math.round(200 - 160 * t);
+      return `rgb(${r},${g},${b})`;
+    }
+
+    function escapeHtmlStr(s) {
+      return String(s)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function escapeAttr(s) {
+      return escapeHtmlStr(s).replaceAll("\n", " ");
+    }
+
+    function clampFeatureK(k, hiddenDim) {
+      k = Math.floor(Number(k));
+      if (!Number.isFinite(k)) k = 0;
+      return Math.max(0, Math.min(hiddenDim - 1, k));
+    }
+
+    function renderPgHeatColumn(k) {
+      if (!pgSaeState) return;
+      const { f32, seqLen, hiddenDim, mask, tokensDisplay, tokensRaw } = pgSaeState;
+      let vmin = Infinity;
+      let vmax = -Infinity;
+      for (let i = 0; i < seqLen; i++) {
+        if (!mask[i]) continue;
+        const v = f32[i * hiddenDim + k];
+        if (v < vmin) vmin = v;
+        if (v > vmax) vmax = v;
+      }
+      const span = Math.max(vmax - vmin, 1e-8);
+      const parts = [];
+      for (let i = 0; i < seqLen; i++) {
+        const raw = tokensRaw[i];
+        const inner = escapeHtmlStr(tokensDisplay[i]).replaceAll("\n", "<br/>");
+        const ra = escapeAttr(raw);
+        if (!mask[i]) {
+          parts.push(`<span class="pg-tok pg-tok-pad" title="padding | raw=${ra}">${inner}</span>`);
+        } else {
+          const v = f32[i * hiddenDim + k];
+          const tn = (v - vmin) / span;
+          const vt = v.toFixed(6);
+          parts.push(`<span class="pg-tok" style="background-color:${heatColorT(tn)}" title="h_k=${vt} | raw=${ra}">${inner}</span>`);
+        }
+      }
+      pgHeatTokens.innerHTML = parts.join("");
+      pgHeatScaleLine.textContent = `当前 k=${k}，有效 token 上 min=${vmin.toFixed(6)} max=${vmax.toFixed(6)}（ReLU 后）`;
+    }
+
+    pgHeatSlider.addEventListener("input", () => {
+      if (!pgSaeState) return;
+      const k = Number(pgHeatSlider.value);
+      pgHeatKInput.value = String(k);
+      renderPgHeatColumn(k);
+    });
+    pgHeatKInput.addEventListener("change", () => {
+      if (!pgSaeState) return;
+      const k = clampFeatureK(pgHeatKInput.value, pgSaeState.hiddenDim);
+      pgHeatKInput.value = String(k);
+      pgHeatSlider.value = String(k);
+      renderPgHeatColumn(k);
+    });
+
+    function syncPlaygroundModeUi() {
+      const heat = pgMode.value === "heatmap";
+      pgHeatOpts.classList.toggle("pg-hidden", !heat);
+      pgGenOpts.classList.toggle("pg-hidden", heat);
+      pgGenWrap.classList.toggle("pg-hidden", heat);
+      pgHeatWrap.classList.toggle("pg-hidden", !heat);
+      const hint = document.getElementById("pgModeHint");
+      if (hint) {
+        hint.textContent = heat
+          ? "热力图：一次请求返回整段 SAE 隐层（base64）；用滑块切换特征 k，无需重复前向。"
+          : "文本生成：只显示模型续写，没有热力图。长题请把 max_new_tokens 调大，否则会在半句话/半个公式处截断。公式由 MathJax 渲染，稍等 1～2 秒。";
+      }
+      const gh = document.getElementById("pgGenHint");
+      if (gh) gh.classList.toggle("pg-hidden", heat);
+    }
+
+    async function typesetPlaygroundMath(el) {
+      if (!el || !window.MathJax || !window.MathJax.typesetPromise) return;
+      try {
+        await MathJax.typesetPromise([el]);
+      } catch (e) {
+        console.warn("MathJax typeset:", e);
+      }
+    }
+    pgMode.onchange = syncPlaygroundModeUi;
+    syncPlaygroundModeUi();
+
+    async function postJson(url, body) {
+      const resp = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const data = await parseJsonResponse(resp);
+      if (!resp.ok) {
+        throw new Error(data.error || `HTTP ${resp.status}`);
+      }
+      return data;
+    }
+
+    async function loadPlaygroundLists() {
+      pgStatus.textContent = "加载权重列表…";
+      try {
+        const ck = await getJson("/api/playground/checkpoints");
+        pgCheckpoint.innerHTML = "";
+        if (ck.disabled || !ck.checkpoints.length) {
+          pgCheckpoint.innerHTML = '<option value="">（无可用 checkpoint，检查 --checkpoints-root）</option>';
+        } else {
+          ck.checkpoints.forEach((c) => {
+            const opt = document.createElement("option");
+            opt.value = c.id;
+            opt.textContent = c.label || c.id;
+            pgCheckpoint.appendChild(opt);
+          });
+        }
+        const sa = await getJson("/api/playground/sae-bundles");
+        pgSae.innerHTML = "";
+        if (sa.disabled || !sa.bundles.length) {
+          pgSae.innerHTML = '<option value="">（无 SAE .pt）</option>';
+        } else {
+          sa.bundles.forEach((b) => {
+            const opt = document.createElement("option");
+            opt.value = b.id;
+            opt.textContent = b.label || b.id;
+            pgSae.appendChild(opt);
+          });
+        }
+        pgStatus.textContent = ck.disabled ? "Playground 未启用" : "列表已更新";
+      } catch (err) {
+        pgStatus.textContent = `错误: ${err.message}`;
+      }
+    }
+
+    document.getElementById("pgRefreshCkptBtn").onclick = loadPlaygroundLists;
+
+    document.getElementById("pgRunBtn").onclick = async () => {
+      const prompt = document.getElementById("pgPrompt").value.trim();
+      if (!prompt) {
+        pgStatus.textContent = "请填写输入文本";
+        return;
+      }
+      const cid = pgCheckpoint.value;
+      if (!cid) {
+        pgStatus.textContent = "请选择基座模型";
+        return;
+      }
+      pgStatus.textContent = "运行中（首次会加载模型）…";
+      pgGenOut.textContent = "";
+      if (window.MathJax && window.MathJax.typesetClear) {
+        try {
+          MathJax.typesetClear([pgGenOut]);
+        } catch (e) { /* ignore */ }
+      }
+      try {
+        if (pgMode.value === "generate") {
+          clearSaeHeatState();
+          const data = await postJson("/api/playground/generate", {
+            checkpoint_id: cid,
+            prompt,
+            max_new_tokens: Number(document.getElementById("pgMaxNew").value) || 512,
+            max_input_length: Number(document.getElementById("pgMaxIn").value) || 2048,
+          });
+          pgGenOut.textContent = data.continuation || data.full_text || "";
+          await typesetPlaygroundMath(pgGenOut);
+          pgStatus.textContent = "完成";
+        } else {
+          const saeId = pgSae.value;
+          if (!saeId) {
+            pgStatus.textContent = "热力图需要选择 SAE 权重";
+            return;
+          }
+          const data = await postJson("/api/playground/sae-activations", {
+            checkpoint_id: cid,
+            sae_id: saeId,
+            text: prompt,
+            layer: Number(document.getElementById("pgLayer").value),
+            max_length: Number(document.getElementById("pgMaxLen").value) || 512,
+          });
+          const seqLen = data.seq_len;
+          const hiddenDim = data.hidden_dim;
+          const n = data.num_floats;
+          if (typeof data.hidden_b64 !== "string" || n !== seqLen * hiddenDim) {
+            throw new Error("无效的 sae-activations 响应");
+          }
+          const f32 = decodeB64Float32(data.hidden_b64, n);
+          pgSaeState = {
+            f32,
+            seqLen,
+            hiddenDim,
+            mask: data.mask,
+            tokensDisplay: data.tokens_display,
+            tokensRaw: data.tokens_raw,
+          };
+          pgHeatSlider.min = 0;
+          pgHeatSlider.max = Math.max(0, hiddenDim - 1);
+          const startK = clampFeatureK(document.getElementById("pgHeatStartK").value, hiddenDim);
+          pgHeatSlider.value = String(startK);
+          pgHeatKInput.min = 0;
+          pgHeatKInput.max = Math.max(0, hiddenDim - 1);
+          pgHeatKInput.value = String(startK);
+          pgHeatDimLabel.textContent = `0 … ${hiddenDim - 1}（共 ${hiddenDim} 维）`;
+          const meta = data.meta || {};
+          pgHeatMetaLine.textContent = `layer=${meta.layer ?? "?"} · padded_len=${seqLen} · 有效 token≈${meta.seq_len ?? "?"}`;
+          pgHeatToolbar.classList.remove("pg-hidden");
+          renderPgHeatColumn(startK);
+          pgResultCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          pgStatus.textContent = "完成";
+        }
+      } catch (err) {
+        pgStatus.textContent = `错误: ${err.message}`;
+      }
+    };
+  </script>
+</body>
+</html>
+

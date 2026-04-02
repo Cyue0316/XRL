@@ -1,6 +1,9 @@
+checkpoints
 checkpoints/
 outputs/
 tensorboard_log/
 wandb/
+__pycache__
+sae/report/
 models/
 logs/

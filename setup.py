@@ -41,6 +41,7 @@ install_requires = [
     "transformers",
     "wandb",
     "packaging>=20.0",
+    "tensorboard",
 ]
 
 TEST_REQUIRES = ["pytest", "pre-commit", "py-spy"]
@@ -91,4 +92,14 @@ setup(
     include_package_data=True,
     long_description=long_description,
     long_description_content_type="text/markdown",
+    entry_points={
+        "console_scripts": [
+            "sae-viz=sae.cli:main",
+            "sae-train=sae.train:main",
+            "sae-extract-math-corpus=sae.extract_math_corpus:main",
+            "sae-feature-heatmap=sae.feature_heatmap:main",
+            "sae-serve=server.main:main",
+            "xrl-server=server.main:main",
+        ]
+    },
 )
