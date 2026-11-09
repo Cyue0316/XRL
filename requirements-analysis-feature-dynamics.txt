@@ -1,0 +1,8 @@
+# Python >=3.10; use a separate analysis environment when training pins older torch.
+# Validated with torch 2.6.0, numpy 2.3.5, transformers 4.51.3,
+# reportlab 4.4.9 and pypdfium2 5.13.0. Install the appropriate torch GPU build.
+-r requirements-analysis-sae.txt
+torch>=2.6,<3
+numpy>=1.24,<3
+reportlab>=4.4,<5
+pypdfium2>=5,<6

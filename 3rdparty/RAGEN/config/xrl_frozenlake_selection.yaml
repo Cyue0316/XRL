@@ -1,0 +1,26 @@
+defaults:
+  - xrl_snr_selection
+  - _self_
+
+hydra:
+  searchpath:
+    - file://${oc.env:RAGEN_ROOT}/verl/verl/trainer/config
+
+trainer:
+  experiment_name: xrl-ragen-frozenlake-snr-top-p
+
+es_manager:
+  train:
+    env_configs:
+      tags: ["CoordFrozenLake"]
+      n_groups: [8]
+  val:
+    env_configs:
+      tags: ["CoordFrozenLake"]
+      n_groups: [512]
+
+custom_envs:
+  CoordFrozenLake:
+    env_config:
+      success_rate: 1
+      observation_format: grid_coord

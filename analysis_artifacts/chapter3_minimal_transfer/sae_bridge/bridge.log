@@ -1,0 +1,16 @@
+[2026-09-24 10:56:26,731] [INFO] [real_accelerator.py:222:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+probe hard: feature 725, anchor mean activation 0.713289
+probe frontier-hard: feature 156, anchor mean activation 0.832076
+probe frontier-easy: feature 112, anchor mean activation 0.728936
+probe easy: feature 1681, anchor mean activation 0.738764
+probe hard: gradient done
+probe frontier-hard: gradient done
+probe frontier-easy: gradient done
+probe easy: gradient done
+source hard x1.0: measured
+source hard x0.5: measured
+source frontier-hard x1.0: measured
+source frontier-hard x0.5: measured
+resolved 16/16, sign 16/16; max |residual| 1.08e-06
+Finished: /tmp/ch3_sae_bridge/run_bridge/report.md

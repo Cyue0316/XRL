@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "name": "chapter5-controlled-training",
+  "bank": "/path/to/formal/bank",
+  "dictionary": "/path/to/formal/dict_k64_seed42_fixed",
+  "feature_sets_file": "/path/to/chapter5-controls.json",
+  "selection_note": "Freeze target/control features and positive/matched training candidates after independent calibration; example thresholds must be validated before a formal run.",
+  "tokenizer": "/path/to/Qwen2.5-Math-1.5B",
+  "reference": "/path/to/Qwen2.5-Math-1.5B",
+  "target": "/path/to/formal/target.json",
+  "mechanism_config": "mechanisms_restart.json",
+  "split": "confirmation",
+  "device": "cuda",
+  "max_length": 8192,
+  "scales": [1.0, 0.9, 0.5, 0.0],
+  "noop_tolerance": 0.0000001,
+  "checkpoints": [],
+  "contrasts": [
+    {"id": "positive-minus-matched", "left": "positive-step-16", "right": "matched-step-16"},
+    {"id": "positive-minus-task-zero", "left": "positive-step-16", "right": "task-zero-step-16"},
+    {"id": "positive-minus-no-update", "left": "positive-step-16", "right": "no-update-step-16"}
+  ],
+  "restorations": [{"checkpoint": "positive-step-16", "donor": "matched-step-16"}],
+  "generation": {
+    "prompts": "/path/to/confirmation-prompts.jsonl",
+    "exclude_prompts": ["/path/to/all-training-prompts.jsonl"],
+    "samples_per_prompt": 32,
+    "seeds": [342, 343]
+  },
+  "training": {
+    "anchor": "/path/to/common-anchor",
+    "optimizer_state": null,
+    "screening_report": "/path/to/influence-full.json",
+    "calibration_groups": "/path/to/independent-calibration-groups",
+    "steps": 16,
+    "doses": [0, 1, 4, 16],
+    "calibration_criteria": {
+      "min_groups": 4,
+      "min_informative_groups": {"total": 2, "task_zero": 0},
+      "signal_floor": 0.00000001,
+      "min_sign_agreement": 0.9,
+      "absolute_tolerance": 0.000001,
+      "relative_tolerance": 0.1
+    },
+    "branches": [
+      {"id": "positive", "prompts": "/path/to/shortlist-prompts.jsonl", "prompt_id": "positive-sample-id", "condition": "total", "seed": 242},
+      {"id": "matched", "prompts": "/path/to/shortlist-prompts.jsonl", "prompt_id": "matched-sample-id", "condition": "total", "seed": 242},
+      {"id": "task-zero", "prompts": "/path/to/shortlist-prompts.jsonl", "prompt_id": "positive-sample-id", "condition": "task-zero", "seed": 242},
+      {"id": "no-update", "prompts": "/path/to/shortlist-prompts.jsonl", "prompt_id": "positive-sample-id", "condition": "no-update", "seed": 242}
+    ]
+  },
+  "statistics": {"draws": 5000, "seed": 42}
+}

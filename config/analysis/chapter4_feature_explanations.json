@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "dynamics_plan": "/tmp/sae_exec/formal/chapter4_dynamics",
+  "dynamics_report": "/tmp/sae_exec/formal/chapter4_dynamics_summary/summary.json",
+  "tokenizer": "/home/admin/models/Qwen2.5-Math-1.5B",
+  "tokenizer_id": "__SET_TO_FROZEN_BANK_TOKENIZER_ID__",
+  "tokenizer_note": "Replace with the tokenizer revision and template audit used to construct this bank; do not assume vocabulary size alone proves compatibility.",
+  "device": "cuda",
+  "dtype": "float32",
+  "anchors": {
+    "arms": ["easy_only", "frontier_only", "hard_only"],
+    "seeds": [42],
+    "steps": [116],
+    "include_peaks": true,
+    "include_matched": true
+  },
+  "cards": {
+    "scope": "anchors",
+    "count": 8,
+    "position_bins": 4,
+    "context_tokens": 24
+  },
+  "lens": {
+    "max_sequences": 100,
+    "max_seq_len": 128,
+    "skip_first": 16,
+    "dim_batch": 8,
+    "top_k": 20,
+    "seed": 42
+  },
+  "validation": {
+    "enabled": true,
+    "split": "confirmation",
+    "max_questions": 32,
+    "dose": 0.001,
+    "fd_atol": 0.00001,
+    "fd_rtol": 0.1,
+    "noop_atol": 0.000001,
+    "scales": [0.0, 0.5, 1.0, 1.5],
+    "restore": true,
+    "norm_ratio": 1.25,
+    "firing_ratio": 2.0
+  },
+  "model_overrides": {},
+  "generation": null
+}

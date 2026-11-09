@@ -1,0 +1,33 @@
+
+\textbf{Notation.} We denote an LLM policy parameterized by weights $\theta \in \mathbb R^{d_\theta}$ as $\pi_\theta$, and let $\theta^\tau$ denote its parameters after $\tau$ optimizer updates. We sometimes also directly use $\pi_{\mathrm{base}}=\pi_{\theta^0}$ to denote a pre-trained model (e.g., Qwen2.5-math-1.5B, Qwen2.5-math-7B) to contrast its RL counterpart $\pi_{\theta}$. We use $\mathcal{D}$ to denote the query distribution and $\mathcal{V}$ to denote the vocabulary. Given an input query $\boldsymbol{x}$, the model's output is modeled by $\pi_\theta(\cdot|\boldsymbol{x})$. We use $\boldsymbol{y} \sim \pi_\theta(\cdot|\boldsymbol{x})$ to denote the sampling of answer $\boldsymbol{y}$. During RL training, $\pi_{\theta^i}$ denotes the model after the $i$-th policy update.
+
+\textbf{Reinforcement Learning with Verifiable Reward.} 
+We formalize the problem of fine-tuning an LLM for complex reasoning tasks under the RLVR ~\citep{lambert2025rlvr} paradigm. At each step $t$, the state $s_t=(\boldsymbol{x},\boldsymbol{y}_1,\ldots,\boldsymbol{y}_{t-1})$ is the concatenation of the query $\boldsymbol{x}$ and previously generated tokens, and the action $a_t$ is selecting the next token $\boldsymbol{y}_t \in \mathcal{V}$. The LLM with parameters $\theta$ serves as the policy $\pi_\theta$, producing $a_t \sim \pi_\theta(\cdot\mid s_t)$, so that the probability of a trajectory $\boldsymbol{y}=(\boldsymbol{y}_1,\ldots,\boldsymbol{y}_T)$ is
+\begin{equation}
+    \pi_\theta(\boldsymbol{y} \mid \boldsymbol{x}) = \prod^T_{t=1} \pi_\theta(\boldsymbol{y}_t \mid \boldsymbol{x}, \boldsymbol{y}_{<t}),
+\end{equation}
+A verifier assigns a sparse, terminal reward $R(\boldsymbol{y})$, which equals $1$ if the final answer extracted from $\boldsymbol{y}$ is correct and $0$ otherwise. Then, the training objective is therefore optimized with policy gradient methods,
+\begin{equation}
+\mathcal{J}(\theta) = \mathbb{E}_{\boldsymbol{x} \sim \mathcal{D}, \boldsymbol{y} \sim \pi_\theta(\cdot \mid \boldsymbol{x})} \big[ R(\boldsymbol{y}) \big].
+\label{eq:rlvrobj}
+\end{equation}
+The gradient of the objective with respect to the policy parameters $\theta$ can be expressed as
+\begin{equation}
+    \nabla_\theta \mathcal{J}(\theta) 
+    = \mathbb{E}_{(\boldsymbol{x},\boldsymbol{y})\sim\mathcal{D}} \;\mathbb{E}_{\tau\sim\pi_\theta(\cdot|\boldsymbol{x})} \Big[ R(\tau)\nabla_\theta \log \pi_\theta(\tau|\boldsymbol{x}) \Big].
+\end{equation}
+where gradient coefficient $\mathcal{A}$ depends on the verifier and reward feedback. Detailed policy gradient methods forms, such as GRPO~\citep{shao2024deepseekmath}, are provided in the Appendix~\ref{appendix:core_alg}.
+
+
+
+% \textbf{Sparse Autoencoders.} Sparse autoencoders (SAEs)~\citep{ng2011sparse,huben2024sparse}  are a class of unsupervised interpretability models that effectively learn sparse feature decompositions of dense LLM activations. Taking in input $\boldsymbol{h}_t \in \mathbb {R}^d$, they map $\boldsymbol{h}_t$ into an overcomplete sparse feature vector 
+% $\boldsymbol{z}_t\in\mathbb{R}^m$, typically with $m\gg d$, and reconstructs the original activation from this sparse representation:
+% \begin{equation}
+%    \boldsymbol{z}_t = f_\theta(\boldsymbol{h}_t) =\sigma(\boldsymbol{W}^{\text{enc}}\boldsymbol{h}_t+\boldsymbol{b}^{\text{enc}}), \qquad \hat{\boldsymbol{h}}_t = \boldsymbol{W}^{\text{dec}}\boldsymbol{z}_t+\boldsymbol{b}^{\text{dec}}
+% \end{equation}
+% where $\boldsymbol{W}^{\text{enc}} \in \mathbb{R}^{m \times d}$ is the encoder matrix, and $\boldsymbol{W}^{\text{dec}} \in \mathbb{R}^{d \times m}$ is the decoder matrix. The encoder and decoder bias are $\boldsymbol{b}^{\text{enc}} \in \mathbb
+% {R}^m$ and $\boldsymbol{b}^{\text{dec}} \in \mathbb{R}^d$, respectively. Temporal Sparse Autoencoders (T-SAEs)~\cite{bhalla2026tsae} extend standard SAEs by explicitly leveraging the sequential structure of language. With the assumption that the first $l$ indices are relatively stable high-level features $\boldsymbol{z}^{0:h}_t$ and the last $m-l$ indices are rapid change low-level features $\boldsymbol{z}^{h:m}_t$, the reconstruction component of the T-SAEs objective can therefore be written as
+% \begin{equation}
+%     \mathcal{L} = \| h_t - \boldsymbol{W}^{\text{dec}}_{0:h}\boldsymbol{z}^{0:h}_t - \boldsymbol{b}^{\text{dec}}\|_2^2 + \| h_t-\boldsymbol{W}^{\text{dec}}z_t - \boldsymbol{b}^{\text{dec}}\|.
+% \end{equation}
+% See more details about T-SAEs in the Appendix~\ref{appendix:core_alg}.

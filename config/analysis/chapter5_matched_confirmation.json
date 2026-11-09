@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "name": "chapter5-frontier-matched-confirmation",
+  "bank": "/path/to/formal/bank",
+  "dictionary": "/path/to/formal/dict_k64_seed42_fixed",
+  "feature_sets_file": "/path/to/chapter5-controls.json",
+  "selection_note": "Formal feature 1614 and discovery-selected norm/firing matched controls. Primary comparison: frontier-only versus size-matched natural at step 116 and seed 42. Resolve real local artifacts and freeze numerical tolerance on validation before confirmation.",
+  "tokenizer": "/path/to/Qwen2.5-Math-1.5B",
+  "mechanism_config": "mechanisms_restart.json",
+  "split": "confirmation",
+  "device": "cuda",
+  "max_length": 8192,
+  "scales": [1.0, 0.9, 0.5, 0.0],
+  "noop_tolerance": 0.0000001,
+  "checkpoints": [
+    {"id": "frontier-step116", "model": "/path/to/frontier_only_seed42_step116", "kind": "rl", "arm": "frontier_only", "seed": 42, "trainer_step": 116},
+    {"id": "natural-frontier-step116", "model": "/path/to/natural_size_matched_frontier_seed42_step116", "kind": "rl", "arm": "natural_size_matched_frontier", "seed": 42, "trainer_step": 116}
+  ],
+  "contrasts": [
+    {"id": "frontier-minus-natural", "left": "frontier-step116", "right": "natural-frontier-step116"}
+  ],
+  "restorations": [
+    {"checkpoint": "frontier-step116", "donor": "natural-frontier-step116"},
+    {"checkpoint": "frontier-step116", "donor": "frontier-step116"},
+    {"checkpoint": "natural-frontier-step116", "donor": "natural-frontier-step116"}
+  ],
+  "generation": {
+    "prompts": "/path/to/confirmation-prompts.jsonl",
+    "exclude_prompts": ["/path/to/all-training-prompts.jsonl"],
+    "samples_per_prompt": 32,
+    "seeds": [342, 343]
+  },
+  "training": null,
+  "statistics": {"draws": 5000, "seed": 42}
+}

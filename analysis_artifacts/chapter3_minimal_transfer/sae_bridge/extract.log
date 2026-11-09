@@ -1,0 +1,37 @@
+[2026-09-23 23:25:10,511] [INFO] [real_accelerator.py:222:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+{
+  "bank_id": "2af0dfdabe7883aed44fcb173674973fff299a6bdc43833d9e7d7d3f1960bf6b",
+  "state_id": "ch3-sae-bridge-base",
+  "state": {
+    "state_id": "ch3-sae-bridge-base",
+    "kind": "base",
+    "arm": "chapter3-minimal-transfer",
+    "seed": 42,
+    "trainer_step": 0,
+    "model_fingerprint": "a85ee3c2281d6cfcb9c1d3a691df85b987cc1ad9933f9ed4efcbc4fbcb2dd1df"
+  },
+  "layer": 13,
+  "hook": "model.layers.13",
+  "observation": "decoder output post-residual, zero-based token index",
+  "dtype": "torch.float32",
+  "extractor_sha256": "0b65d7c838ee4003b62957e283c5675447745675f6bc6627494c7abf63dbcba3",
+  "torch_version": "2.6.0+cu124",
+  "full_context_tokens": 133401,
+  "schema_version": 1,
+  "complete": true,
+  "index_hash": "ab5907f4005df3bedbcb6b8a51950ca6415e2f0b73748c62d2b9fa991e6bee4c",
+  "shards": [
+    {
+      "path": "shard-00000.npy",
+      "sha256": "da658f77187d39fd1bae782b1aa644a2fc525664c8b0271c55e38c9e5f143964",
+      "shape": [
+        16229,
+        1536
+      ]
+    }
+  ],
+  "activation_dim": 1536,
+  "retained_positions": 16229,
+  "cache_id": "f19ea71972e920182e48be3adc1528ea0b56a622f00829b3e47904a8aa7461c5"
+}

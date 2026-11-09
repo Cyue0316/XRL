@@ -1,0 +1,40 @@
+defaults:
+  - base
+  - _self_
+
+# Keep model/GPU choices outside the checked-in config. The launcher exports
+# RAGEN_MODEL_PATH and overrides trainer.n_gpus_per_node.
+system:
+  CUDA_VISIBLE_DEVICES: "${oc.env:CUDA_VISIBLE_DEVICES,0}"
+
+model_path: ${oc.env:RAGEN_MODEL_PATH,Qwen/Qwen2.5-3B-Instruct}
+
+# Agentic prompts must be selected using complete trajectory rewards. This is
+# RAGEN-2's recommended SNR-adaptive policy: rank prompt groups by their
+# within-group reward variance, discard zero-variance groups, and keep the
+# smallest high-signal prefix that covers 90% of the total variance mass.
+actor_rollout_ref:
+  actor:
+    filter_loss_scaling: none
+  rollout:
+    rollout_filter_strategy: top_p
+    rollout_filter_value: 0.9
+    rollout_filter_type: largest
+    rollout_filter_include_zero: false
+    rollout_filter_top_p_prob_mode: linear
+    rollout_filter_selection_eps: 0.01
+    rollout_filter_metric: reward_variance
+
+# 8 prompt groups x 16 trajectories gives stable within-prompt variance and
+# satisfies the default PPO mini-batch constraint after the nominal 0.9 filter.
+es_manager:
+  train:
+    env_groups: 8
+    group_size: 16
+    env_configs:
+      tags: ["CoordSokoban"]
+      n_groups: [8]
+
+trainer:
+  experiment_name: xrl-ragen-snr-top-p
+  logger: ["console"]

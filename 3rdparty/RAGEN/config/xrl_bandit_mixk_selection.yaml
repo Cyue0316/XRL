@@ -1,0 +1,28 @@
+defaults:
+  - xrl_mixk_selection
+  - _self_
+
+hydra:
+  searchpath:
+    - file://${oc.env:RAGEN_ROOT}/verl/verl/trainer/config
+
+agent_proxy:
+  max_turn: 1
+  max_actions_per_turn: 1
+
+es_manager:
+  train:
+    env_configs:
+      tags: ["Bandit"]
+      n_groups: [1]
+  val:
+    env_configs:
+      tags: ["Bandit"]
+      n_groups: [1]
+
+selection:
+  dataset_path: ${oc.env:RAGEN_DATA_ROOT}/two_armed_bandit/train.parquet
+  expected_data_source: two_armed_bandit
+
+trainer:
+  experiment_name: xrl-ragen-bandit-mixk-1024

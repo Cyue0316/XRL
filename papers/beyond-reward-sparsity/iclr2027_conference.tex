@@ -1,0 +1,324 @@
+
+\documentclass{article} % For LaTeX2e
+\usepackage{iclr2027_conference,times}
+
+\input{math_commands.tex}
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{longtable} 
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{xcolor}         % colors
+\usepackage[dvipsnames]{xcolor}
+\usepackage{marvosym}
+\usepackage{multirow} 
+\usepackage{rotating}
+\usepackage{graphicx}
+\usepackage{wrapfig}
+\usepackage{bbm}
+\usepackage{subcaption}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{pgf}
+\usepackage{fp}
+\usepackage{amssymb}
+\usepackage{adjustbox}
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage{tcolorbox}
+\usepackage{listings}
+\tcbuselibrary{breakable,listings}
+% Example box colors
+\definecolor{examplebg}{HTML}{F7F7F7}
+\definecolor{exampleframe}{HTML}{8A8A8A}
+\definecolor{exampletitle}{HTML}{EAEAEA}
+\definecolor{figoneblue}{HTML}{0057B8}
+\definecolor{figonered}{HTML}{B80000}
+
+\newtcolorbox{paperexample}[1]{
+    breakable,
+    colback=examplebg,
+    colframe=exampleframe,
+    colbacktitle=exampleframe,
+    coltitle=white,
+    fonttitle=\bfseries\normalsize,
+    title={#1},
+    boxrule=0.6pt,
+    arc=1mm,
+    left=1.2mm,
+    right=1.2mm,
+    top=0.8mm,
+    bottom=0.8mm,
+    before skip=6pt,
+    after skip=6pt
+}
+
+\lstdefinestyle{paperexamplelisting}{
+    basicstyle=\ttfamily\fontsize{6.8pt}{7.8pt}\selectfont,
+    breaklines=true,
+    breakatwhitespace=false,
+    columns=fullflexible,
+    keepspaces=true,
+    showstringspaces=false,
+    escapeinside={(*@}{@*)}
+}
+
+\newtcblisting{paperlistingexample}[1]{
+    breakable,
+    listing only,
+    colback=examplebg,
+    colframe=exampleframe,
+    colbacktitle=exampleframe,
+    coltitle=white,
+    fonttitle=\bfseries\small,
+    title={#1},
+    boxrule=0.6pt,
+    arc=1mm,
+    left=1.2mm,
+    right=1.2mm,
+    top=0.8mm,
+    bottom=0.8mm,
+    before skip=6pt,
+    after skip=6pt,
+    listing options={style=paperexamplelisting}
+}
+\newcommand{\exlabel}[1]{\textnormal{\bfseries #1}}
+\usepackage{makecell}
+\usepackage{enumitem}
+\usepackage[colorlinks,citecolor={green!80!black}]{hyperref}
+\usepackage{url}
+\usepackage{bbm}
+\usepackage{subcaption}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\definecolor{figoneblue}{HTML}{0057B8}
+\definecolor{figonered}{HTML}{B80000}
+
+
+\title{Beyond Reward Sparsity: How Sample Difficulty Shapes Learning Dynamics in RLVR}
+
+% Authors must not appear in the submitted version. They should be hidden
+% as long as the \iclrfinalcopy macro remains commented out below.
+% Non-anonymous submissions will be rejected without review.
+
+\author{Antiquus S.~Hippocampus, Natalia Cerebro \& Amelie P. Amygdale \thanks{ Use footnote for providing further information
+about author (webpage, alternative address)---\emph{not} for acknowledging
+funding agencies.  Funding acknowledgements go at the end of the paper.} \\
+Department of Computer Science\\
+Cranberry-Lemon University\\
+Pittsburgh, PA 15213, USA \\
+\texttt{\{hippo,brain,jen\}@cs.cranberry-lemon.edu} \\
+\And
+Ji Q. Ren \& Yevgeny LeNet \\
+Department of Computational Neuroscience \\
+University of the Witwatersrand \\
+Joburg, South Africa \\
+\texttt{\{robot,net\}@wits.ac.za} \\
+\AND
+Coauthor \\
+Affiliation \\
+Address \\
+\texttt{email}
+}
+
+% The \author macro works with any number of authors. There are two commands
+% used to separate the names and addresses of multiple authors: \And and \AND.
+%
+% Using \And between authors leaves it to \LaTeX{} to determine where to break
+% the lines. Using \AND forces a linebreak at that point. So, if \LaTeX{}
+% puts 3 of 4 authors names on the first line, and the last on the second
+% line, try using \AND instead of \And before the third author name.
+
+\newcommand{\fix}{\marginpar{FIX}}
+\newcommand{\new}{\marginpar{NEW}}
+
+%\iclrfinalcopy % Uncomment for camera-ready version, but NOT for submission.
+\begin{document}
+
+
+\maketitle
+
+\begin{abstract}
+
+\end{abstract}
+
+\section{Introduction}
+
+\section*{Related Work}
+
+\section{Preliminaries}
+\label{sec:preliminaries}
+\input{sections/preliminary.tex}
+
+\section{How Does Sample Difficulty Shape RLVR Learning Dynamics?}
+\label{sec:learning_dy}
+\input{sections/learning_dynamics.tex}
+
+\bibliography{iclr2027_conference}
+\bibliographystyle{iclr2027_conference}
+
+\appendix
+\section*{Appendix}
+\section{More About Policy Algorithms and Definitions}
+\label{appendix:core_alg}
+
+\subsection{More About Policy Optimization Algorithms}
+
+\paragraph{Group Relative Policy Optimization (GRPO).} GRPO~\citep{shao2024deepseekmath} is an efficient RL algorithm introduced by DeepSeek for training its \texttt{DeepSeek-Math} model, aiming to reduce the training cost of PPO-style~\citep{schulman2017proximal} reasoning. GRPO removes the value network by estimating advantages from the in-group standardized reward. Concretely, for each query–answer pair $(\boldsymbol{x},\boldsymbol{y})$, the rollout policy $\pi_{\theta_{\text{old}}}$ samples a group of responses $\{o^{i}\}_{i=1}^{G}$ with binary outcome rewards $\{R^{i}\}_{i=1}^{G}$ defined by a verifier. Let
+\begin{equation}
+    \hat{A}^i_t = \frac{R^i - \text{mean}(\{R^i\}_{i=1}^G)}{\text{std}(\{R^i\}_{i=1}^G)+\varepsilon_A}, 
+    \quad 
+    \text{where} \quad 
+    R^i = 
+    \begin{cases}
+        1 & \text{if } \texttt{is\_equivalent}(a, o^i), \\[6pt]
+        0 & \text{otherwise}.
+    \end{cases}
+    \label{eq:grpo_adv}
+\end{equation}
+GRPO then optimizes a PPO-style clipped objective with an additional KL penalty to a reference model
+\begin{equation}
+\begin{aligned}
+    \mathcal{J}_{GRPO}(\theta) = &\mathbb{E}_{(q,a) \sim \mathcal{D}, \{o^{i}\}_{i=1}^{G} \sim \pi_{\theta\text{old}}(\cdot \mid q)}\\
+    &\frac{1}{G} \sum_{i=1}^G \frac{1}{| o^i |} \sum_{t=1}^{| o^i |} \bigg[\min \Big(r^i_t(\theta) \hat{A}^i_t, \text{clip}(r^i_t(\theta), 1-\epsilon, 1+\epsilon)\hat{A}^i_t\Big)- \beta \mathcal{D}_{KL}(\pi_\theta \| \pi_{\text{ref}}) \bigg],
+\end{aligned}
+    \label{eq:grpo_obj}
+\end{equation}
+where the per-token likelihood ratio is
+\begin{equation}
+    r^i_t(\theta) = \frac{\pi_\theta(o^i_t \mid q,o^i_{<t})}{\pi_{\theta\text{old}}(o^i_t \mid q,o^i_{<t})}.
+\end{equation}
+$G\ge 2$ is the group size, $\epsilon>0$ is the PPO clipping parameter, $\beta\ge 0$ controls KL regularization, and $\varepsilon_A>0$ stabilizes the group standard deviation.
+
+\subsection{More About Temporal Sparse Autoencoders.}
+
+Sparse Autoencoders (SAEs) decompose dense model activations into sparse latent features. 
+Given an activation $\boldsymbol{h}_t\in\mathbb{R}^d$ at token position $t$, an SAE encodes it into an overcomplete sparse code and reconstructs the original activation:
+\begin{equation}
+    \boldsymbol{z}_t
+    =
+    \zeta(\boldsymbol{h}_t)
+    =
+    \mathrm{TopK}\!\left(
+        \sigma\!\left(
+        \boldsymbol{W}^{\mathrm{enc}}\boldsymbol{h}_t
+        +
+        \boldsymbol{b}^{\mathrm{enc}}
+        \right)
+    \right),
+    \qquad
+    \hat{\boldsymbol{h}}_t
+    =
+    \xi(\boldsymbol{z}_t)
+    =
+    \boldsymbol{W}^{\mathrm{dec}}\boldsymbol{z}_t
+    +
+    \boldsymbol{b}^{\mathrm{dec}},
+\end{equation}
+where $\boldsymbol{W}^{\mathrm{enc}}\in\mathbb{R}^{m\times d}$, 
+$\boldsymbol{W}^{\mathrm{dec}}\in\mathbb{R}^{d\times m}$, 
+$\boldsymbol{b}^{\mathrm{enc}}\in\mathbb{R}^{m}$, 
+$\boldsymbol{b}^{\mathrm{dec}}\in\mathbb{R}^{d}$, and $m\gg d$. 
+Each coordinate of $\boldsymbol{z}_t$ corresponds to a sparse latent feature, whose value indicates the activation strength of that feature at token position $t$.
+
+Temporal Sparse Autoencoders (T-SAEs) extend standard SAEs by incorporating the sequential structure of language. 
+The key assumption is that high-level semantic features should remain relatively stable across nearby tokens in the same sequence, while low-level syntactic or token-specific features may fluctuate more rapidly. 
+To model this distinction, T-SAE partitions the sparse code into high-level and low-level components:
+\begin{equation}
+    \boldsymbol{z}_t
+    =
+    \big[
+    \boldsymbol{z}^{0:h}_t,
+    \boldsymbol{z}^{h:m}_t
+    \big],
+\end{equation}
+where $\boldsymbol{z}^{0:h}_t\in\mathbb{R}^{h}$ denotes the first $h$ high-level features and $\boldsymbol{z}^{h:m}_t\in\mathbb{R}^{m-h}$ denotes the remaining low-level features. 
+Correspondingly, the decoder matrix is partitioned as
+\begin{equation}
+    \boldsymbol{W}^{\mathrm{dec}}
+    =
+    \big[
+    \boldsymbol{W}^{\mathrm{dec}}_{0:h},
+    \boldsymbol{W}^{\mathrm{dec}}_{h:m}
+    \big],
+\end{equation}
+where $\boldsymbol{W}^{\mathrm{dec}}_{0:h}\in\mathbb{R}^{d\times h}$ and 
+$\boldsymbol{W}^{\mathrm{dec}}_{h:m}\in\mathbb{R}^{d\times(m-h)}$.
+
+The reconstruction objective contains a high-level reconstruction term and a full reconstruction term:
+\begin{equation}
+    \mathcal{L}_{\mathrm{rec}}
+    =
+    \left\|
+    \boldsymbol{h}_t
+    -
+    \left(
+    \boldsymbol{W}^{\mathrm{dec}}_{0:h}
+    \boldsymbol{z}^{0:h}_t
+    +
+    \boldsymbol{b}^{\mathrm{dec}}
+    \right)
+    \right\|_2^2
+    +
+    \left\|
+    \boldsymbol{h}_t
+    -
+    \left(
+    \boldsymbol{W}^{\mathrm{dec}}
+    \boldsymbol{z}_t
+    +
+    \boldsymbol{b}^{\mathrm{dec}}
+    \right)
+    \right\|_2^2 .
+    \label{eq:tsae_rec_loss}
+\end{equation}
+The first term encourages high-level features to capture stable semantic structure, while the second term preserves full reconstruction quality using both high- and low-level features.
+
+To encourage temporal consistency, T-SAE further adds a contrastive objective on the high-level features. 
+For paired activations $(\boldsymbol{h}^{(i)}_t,\boldsymbol{h}^{(i)}_{t-1})$ from the same sequence, let
+\begin{equation}
+    \boldsymbol{u}^{(i)}_t
+    =
+    \boldsymbol{z}^{0:h}(\boldsymbol{h}^{(i)}_t),
+    \qquad
+    \boldsymbol{u}^{(i)}_{t-1}
+    =
+    \boldsymbol{z}^{0:h}(\boldsymbol{h}^{(i)}_{t-1}),
+\end{equation}
+and let $s(\cdot,\cdot)$ denote cosine similarity. 
+The contrastive loss is
+\begin{equation}
+    \mathcal{L}_{\mathrm{contr}}
+    =
+    -
+    \frac{1}{N}
+    \sum_{i=1}^{N}
+    \log
+    \frac{
+    \exp\!\left(s(\boldsymbol{u}^{(i)}_t,\boldsymbol{u}^{(i)}_{t-1})\right)
+    }{
+    \sum_{j=1}^{N}
+    \exp\!\left(s(\boldsymbol{u}^{(i)}_t,\boldsymbol{u}^{(j)}_{t-1})\right)
+    } .
+    \label{eq:tsae_contrastive_loss}
+\end{equation}
+This objective pulls together high-level features from nearby tokens in the same sequence while pushing apart high-level features from different examples, preventing collapse to constant representations.
+
+The full T-SAE objective is
+\begin{equation}
+    \mathcal{L}_{\mathrm{TSAE}}
+    =
+    \mathcal{L}_{\mathrm{rec}}
+    +
+    \lambda_{\mathrm{contr}}
+    \mathcal{L}_{\mathrm{contr}} .
+    \label{eq:tsae_full_loss}
+\end{equation}
+In our analysis, this temporal structure is important because reasoning unfolds across multiple generated tokens rather than at isolated positions. 
+T-SAE therefore provides a feature basis better suited for tracking reasoning-feature dynamics during RLVR.
+
+
+
+\end{document}

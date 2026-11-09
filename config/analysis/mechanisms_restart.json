@@ -1,0 +1,34 @@
+{
+  "description": "Single-device HF controlled restart. Audit/freeze against the run configuration before scientific use; this is not historical distributed replay.",
+  "loss": {
+    "group_size": 8,
+    "temperature": 1.0,
+    "advantage_epsilon": 0.000001,
+    "norm_adv_by_std": true,
+    "clip_low": 0.2,
+    "clip_high": 0.2,
+    "dual_clip": 3.0,
+    "kl_coefficient": 0.001,
+    "kl_type": "low_var_kl",
+    "entropy_coefficient": 0.0,
+    "loss_aggregation": "token-mean",
+    "micro_batch_size": 1,
+    "accumulation": "verl-static"
+  },
+  "optimizer": {
+    "kind": "adamw",
+    "lr": 0.000001,
+    "betas": [0.9, 0.999],
+    "eps": 0.00000001,
+    "weight_decay": 0.01,
+    "momentum": 0.0,
+    "grad_clip": 1.0
+  },
+  "sampling": {
+    "max_new_tokens": 2048,
+    "max_length": 8192,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": 0
+  }
+}

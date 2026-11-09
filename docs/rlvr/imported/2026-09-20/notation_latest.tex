@@ -1,0 +1,33 @@
+% Source: ChatGPT RLVR / Reinforcement Learning Notation
+% Conversation: https://chatgpt.com/c/6aaf6c44-c08c-83ee-a0e6-eaba31e5bd1c
+% Message: 43c9a445-0320-40bf-92d1-b7a9ec2bdabd
+% Imported excerpt; not a declaration of implemented experiments.
+\textbf{Reinforcement Learning with Verifiable Reward.}
+We formalize the problem of fine-tuning an LLM for complex reasoning tasks under the Reinforcement Learning with Verifiable Reward (RLVR)~\cite{lambert2025rlvr} paradigm. The LLM with parameters $\theta$ serves as the policy $\pi_\theta$. We use $\pi_{\mathrm{base}}$ to denote a pre-trained model (e.g., Qwen2.5-Math-1.5B, Qwen2.5-Math-7B) to contrast with its RL counterpart $\pi_\theta$. During RL training, $\pi_{\theta^\tau}$ denotes the model after $\tau$ optimizer updates, with $\pi_{\theta^0}=\pi_{\mathrm{base}}$. We use $\mathcal D$ to denote the training set and $\mathcal V$ to denote the vocabulary, and let $q_\tau$ be the prompt-sampling distribution over $\mathcal D$ at update $\tau$. We reserve $t$ for token positions, $k$ for the rollout budget used to assign difficulty labels, and $G$ for the training rollout-group size. The behavior policy that generates a training group is denoted by $\pi_{\bar\theta^\tau}$, whereas $\pi_{\mathrm{ref}}$ denotes the KL reference policy. The current, behavior, and reference policies need not coincide, particularly when rollouts are reused across optimizer updates.
+
+Given an input query $\boldsymbol{x}$, we use $\boldsymbol{y}\sim\pi_\theta(\cdot\mid\boldsymbol{x})$ to denote the sampling of a response $\boldsymbol{y}$. At each token position $t$, the state $s_t=(\boldsymbol{x},y_1,\ldots,y_{t-1})$ is the concatenation of the prompt $\boldsymbol{x}$ and previously generated tokens, and the action $a_t$ is selecting the next token $y_t\in\mathcal V$. The policy produces $a_t\sim\pi_\theta(\cdot\mid s_t)$, so that the probability of a trajectory $\boldsymbol{y}=(y_1,\ldots,y_T)$ is
+\begin{equation}
+    \pi_\theta(\boldsymbol{y}\mid\boldsymbol{x})
+    = \prod_{t=1}^{T}
+    \pi_\theta(y_t\mid\boldsymbol{x},\boldsymbol{y}_{<t}).
+\end{equation}
+A verifier assigns a sparse, terminal reward $R(\boldsymbol{x},\boldsymbol{y})\in\{0,1\}$, which equals $1$ if the final answer extracted from $\boldsymbol{y}$ is correct for $\boldsymbol{x}$ and $0$ otherwise. For a fixed prompt-sampling distribution $q$, the training objective is
+\begin{equation}
+    \mathcal J_q(\theta)
+    = \mathbb E_{\boldsymbol{x}\sim q}
+      \mathbb E_{\boldsymbol{y}\sim\pi_\theta(\cdot\mid\boldsymbol{x})}
+      \big[R(\boldsymbol{x},\boldsymbol{y})\big].
+    \label{eq:rlvrobj}
+\end{equation}
+This objective is optimized with policy gradient methods. The gradient of the objective with respect to the policy parameters $\theta$ can be expressed as
+\begin{equation}
+    \nabla_\theta\mathcal J_q(\theta)
+    = \mathbb E_{\boldsymbol{x}\sim q}
+      \mathbb E_{\boldsymbol{y}\sim\pi_\theta(\cdot\mid\boldsymbol{x})}
+      \left[
+          R(\boldsymbol{x},\boldsymbol{y})
+          \nabla_\theta\log\pi_\theta(\boldsymbol{y}\mid\boldsymbol{x})
+      \right].
+    \label{eq:rlvr_pg}
+\end{equation}
+In practice, GRPO~\cite{shao2024deepseekmath} optimizes a group-relative surrogate whose gradient is generally not an unbiased estimator of Eq.~(\ref{eq:rlvr_pg}); advantage normalization, clipping, and token weighting affect the actual update. Detailed formulations of policy gradient methods, such as GRPO, are provided in Appendix~\ref{appendix:core_alg}.

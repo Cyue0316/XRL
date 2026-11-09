@@ -1,0 +1,5 @@
+# Python >=3.10. Install in a dedicated analysis environment with torch/numpy.
+# Core extraction uses HF directly; nnsight / TransformerLens are not required.
+einops>=0.8,<0.9
+safetensors>=0.5
+transformers>=4.51,<5

@@ -1,0 +1,24 @@
+defaults:
+  - xrl_mixk_selection
+  - _self_
+
+hydra:
+  searchpath:
+    - file://${oc.env:RAGEN_ROOT}/verl/verl/trainer/config
+
+es_manager:
+  train:
+    env_configs:
+      tags: ["FrozenLake"]
+      n_groups: [1]
+  val:
+    env_configs:
+      tags: ["FrozenLake"]
+      n_groups: [1]
+
+selection:
+  dataset_path: ${oc.env:RAGEN_DATA_ROOT}/frozenlake/train.parquet
+  expected_data_source: frozenlake
+
+trainer:
+  experiment_name: xrl-ragen-frozenlake-mixk-1024

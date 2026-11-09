@@ -1,0 +1,27 @@
+Sharded PG-only 4x4 analysis: 8 GPUs; caches/logs retained in /mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/EXP-006-math/chapter3_minimal_transfer/run_eta1e-3_8gpu
+launch source-0 on GPU 0; log=/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/EXP-006-math/chapter3_minimal_transfer/run_eta1e-3_8gpu/logs/source-0.log
+launch source-1 on GPU 1; log=/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/EXP-006-math/chapter3_minimal_transfer/run_eta1e-3_8gpu/logs/source-1.log
+launch source-2 on GPU 2; log=/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/EXP-006-math/chapter3_minimal_transfer/run_eta1e-3_8gpu/logs/source-2.log
+launch source-3 on GPU 3; log=/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/EXP-006-math/chapter3_minimal_transfer/run_eta1e-3_8gpu/logs/source-3.log
+launch probe-0 on GPU 4; log=/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/EXP-006-math/chapter3_minimal_transfer/run_eta1e-3_8gpu/logs/probe-0.log
+launch probe-1 on GPU 5; log=/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/EXP-006-math/chapter3_minimal_transfer/run_eta1e-3_8gpu/logs/probe-1.log
+launch probe-2 on GPU 6; log=/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/EXP-006-math/chapter3_minimal_transfer/run_eta1e-3_8gpu/logs/probe-2.log
+launch probe-3 on GPU 7; log=/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/EXP-006-math/chapter3_minimal_transfer/run_eta1e-3_8gpu/logs/probe-3.log
+finished probe-0 on GPU 4
+finished probe-2 on GPU 6
+finished probe-3 on GPU 7
+finished probe-1 on GPU 5
+finished source-0 on GPU 0
+finished source-1 on GPU 1
+finished source-3 on GPU 3
+finished source-2 on GPU 2
+Gradient phase complete; calibrating canonical source indices [0, 1]
+launch result-0 on GPU 0; log=/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/EXP-006-math/chapter3_minimal_transfer/run_eta1e-3_8gpu/logs/result-0.log
+launch result-1 on GPU 1; log=/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/EXP-006-math/chapter3_minimal_transfer/run_eta1e-3_8gpu/logs/result-1.log
+launch result-2 on GPU 2; log=/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/EXP-006-math/chapter3_minimal_transfer/run_eta1e-3_8gpu/logs/result-2.log
+launch result-3 on GPU 3; log=/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/EXP-006-math/chapter3_minimal_transfer/run_eta1e-3_8gpu/logs/result-3.log
+finished result-3 on GPU 3
+finished result-2 on GPU 2
+finished result-0 on GPU 0
+finished result-1 on GPU 1
+Finished: /mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/EXP-006-math/chapter3_minimal_transfer/run_eta1e-3_8gpu/report.md

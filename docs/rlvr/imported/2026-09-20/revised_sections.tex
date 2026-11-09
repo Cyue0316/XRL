@@ -1,0 +1,456 @@
+% Replacement for the two supplied manuscript sections.
+% Existing figure paths, example environment, and appendix labels are retained.
+% New references: ren2025learning, kingma2015adam, pruthi2020estimating.
+%
+% AUTHOR CHECKS BEFORE SUBMISSION:
+% 1. The proposed regime comparison uses frozen base-policy difficulty labels.
+%    Confirm that this matches the actual grouping and initialization protocol.
+% 2. Specify whether the 512-rollout screen removed prompts from every training
+%    subset or was used only for the zero-variance control/case studies.
+%    Do not equate an observed uniform-reward group with p=0 or p=1.
+% 3. The fixed-corpus feature observable below is a CONTROLLED ESTIMAND.
+%    Do not relabel existing on-policy feature curves as fixed-corpus results.
+% 4. The mathematical decompositions are analytical definitions, not claims
+%    that gradient attribution or causal intervention experiments are complete.
+% 5. Rename the old "medium@k" legend for the at-least-one-success pools to
+%    "solvable@k" in figs/diff_curr.pdf. The image itself is not edited here.
+% 6. Verify the table cross-reference for the rollout-budget comparisons.
+% 7. Empirical trends and the number 32.61 are retained from the supplied text;
+%    they have not been independently checked against data or figures.
+
+\section{How Does Sample Difficulty Shape RLVR Learning Dynamics?}
+\label{sec:impact}
+
+We investigate how sample difficulty shapes the learning dynamics of reinforcement learning with verifiable rewards (RLVR). We distinguish \emph{reference-policy difficulty}, which defines fixed training subsets, from \emph{online learning-signal availability}, which changes as the policy evolves. Following the step-wise perspective of \citet{ren2025learning}, we study how a reward-driven update on one training prompt changes the model's predictions and internal representations on other, fixed observation contexts. This perspective separates three factors: the training signal supplied by a sampled rollout group, its transmission through shared model parameters, and the observable used to measure the resulting change.
+
+Section~\ref{sec:group_perspective} compares difficulty-conditioned training distributions and their aggregate outcomes. Section~\ref{sec:per_sample_perspective} uses one-sample RL to examine heterogeneity within a difficulty regime. Section~\ref{sec:tsae_analysis} extends the same local analysis from output probabilities to sparse-feature observables. The resulting framework distinguishes whether a sample supplies a relative-advantage signal from whether that signal promotes a particular behavior or representation.
+
+\subsection{Preliminaries}
+\label{sec:preliminary}
+
+\textbf{Notation and RLVR objective.}
+Let $\pi_{\theta^\tau}$ denote the policy after $\tau$ optimizer updates, with $\pi_{\theta^0}=\pi_{\mathrm{base}}$. We reserve $t$ for token positions, $k$ for the rollout budget used to assign difficulty labels, and $G$ for the training rollout-group size. The behavior policy that generates a training group is denoted by $\pi_{\bar\theta^\tau}$, whereas $\pi_{\mathrm{ref}}$ denotes the KL reference policy. These policies need not coincide after rollout reuse or multiple optimizer steps. Let $q_\tau$ be the prompt-sampling distribution over the training set $\mathcal D$ and $\mathcal V$ the vocabulary.
+
+For a query $\boldsymbol x$ and response $\boldsymbol y=(y_1,\ldots,y_T)$,
+\begin{equation}
+    \pi_\theta(\boldsymbol y\mid\boldsymbol x)
+    =\prod_{t=1}^{T}\pi_\theta(y_t\mid\boldsymbol x,\boldsymbol y_{<t}).
+\end{equation}
+A verifier assigns a binary terminal reward $R(\boldsymbol x,\boldsymbol y)\in\{0,1\}$. For a fixed prompt distribution $q$, the expected-reward objective and its policy gradient are
+\begin{align}
+    \mathcal J_q(\theta)
+    &=\mathbb E_{\boldsymbol x\sim q}
+      \mathbb E_{\boldsymbol y\sim\pi_\theta(\cdot\mid\boldsymbol x)}
+      [R(\boldsymbol x,\boldsymbol y)],
+      \label{eq:rlvrobj}\\
+    \nabla_\theta\mathcal J_q(\theta)
+    &=\mathbb E_{\boldsymbol x\sim q}
+      \mathbb E_{\boldsymbol y\sim\pi_\theta(\cdot\mid\boldsymbol x)}
+      \left[R(\boldsymbol x,\boldsymbol y)
+      \nabla_\theta\log\pi_\theta(\boldsymbol y\mid\boldsymbol x)\right].
+      \label{eq:rlvr_pg}
+\end{align}
+GRPO implements a group-relative surrogate rather than an unbiased estimator of every term in Equation~\eqref{eq:rlvr_pg}; advantage normalization, clipping, and token weighting affect the actual update.
+
+\textbf{Prompt--group learning signals.}
+For a sampled prompt $\boldsymbol x$, let
+$\mathcal U_{\boldsymbol x}^\tau=\{\boldsymbol y_j^\tau\}_{j=1}^{G}$,
+where $\boldsymbol y_j^\tau\sim\pi_{\bar\theta^\tau}(\cdot\mid\boldsymbol x)$.
+Writing $R_j^\tau=R(\boldsymbol x,\boldsymbol y_j^\tau)$, outcome-supervised GRPO assigns the same normalized advantage to every token of response $j$~\citep{shao2024deepseekmath}:
+\begin{equation}
+    \bar R_\tau(\boldsymbol x)=\frac1G\sum_{j=1}^{G}R_j^\tau,
+    \qquad
+    \widehat A_j^\tau
+    =\frac{R_j^\tau-\bar R_\tau(\boldsymbol x)}
+    {\operatorname{std}(R_1^\tau,\ldots,R_G^\tau)+\varepsilon_A}.
+    \label{eq:group_advantage}
+\end{equation}
+Let $\mathcal L_{\boldsymbol x,\tau}^{\mathrm{PG}}$ denote the negative GRPO policy surrogate for this group, excluding explicit regularizers, and let
+$g_\tau(\boldsymbol x)=\nabla_\theta\mathcal L_{\boldsymbol x,\tau}^{\mathrm{PG}}(\theta^\tau)$.
+Gradients are conditional on the realized responses, rewards, and detached advantages. Thus, the elementary training unit is a \emph{prompt--rollout group at a particular policy state}, not a prompt with a time-independent gradient.
+
+\subsection{A Local Learning-Dynamics View of RLVR}
+\label{sec:local_dynamics}
+
+\textbf{Training residual and parameter update.}
+Let $\boldsymbol u_\theta(o)\in\mathbb R^{|\mathcal V|}$ denote the logits at a fixed observation context $o=(\boldsymbol x_o,\boldsymbol y_{o,<t_o})$. Stack the logits at all response positions in $\mathcal U_{\boldsymbol x}^\tau$ and define
+\begin{equation}
+    g_\tau(\boldsymbol x)
+    =\mathbf J_u^\tau(\mathcal U_{\boldsymbol x}^\tau)^\top
+      \mathcal G_\tau(\boldsymbol x),
+    \qquad
+    \mathcal G_\tau(\boldsymbol x)
+    =\frac{\partial\mathcal L_{\boldsymbol x,\tau}^{\mathrm{PG}}}
+    {\partial\boldsymbol u_\theta(\mathcal U_{\boldsymbol x}^\tau)}
+    \bigg|_{\theta=\theta^\tau}.
+    \label{eq:gradient_factorization}
+\end{equation}
+Here $\mathbf J_u^\tau$ is a Jacobian with respect to model parameters. At the on-policy point $\theta^\tau=\bar\theta^\tau$, before clipping is active, the token block of this residual is
+\begin{equation}
+    [\mathcal G_\tau(\boldsymbol x)]_{j,t}
+    =\frac{\widehat A_j^\tau}{G T_j}
+      \left(\boldsymbol\pi_{\theta^\tau}
+      (\cdot\mid\boldsymbol x,\boldsymbol y_{j,<t}^\tau)
+      -\boldsymbol e_{y_{j,t}^\tau}\right).
+    \label{eq:grpo_residual}
+\end{equation}
+Equation~\eqref{eq:grpo_residual} uses the original response-length normalization. Other token-weighting conventions change its coefficient. With rollout reuse, the actual clipped surrogate additionally introduces importance ratios and clipping gates; these are included in the general definition of $\mathcal G_\tau$.
+
+For the local analysis, consider the preconditioned update
+\begin{equation}
+    \Delta\theta^\tau
+    =-\eta_\tau\mathbf M_\tau
+      \left(\sum_{\boldsymbol x\in\mathcal B_\tau}
+      w_\tau(\boldsymbol x)g_\tau(\boldsymbol x)
+      +g_\tau^{\mathrm{reg}}\right),
+    \label{eq:local_update}
+\end{equation}
+where $\mathbf M_\tau$ is held fixed for this step, $w_\tau$ contains the batch weights, and $g_\tau^{\mathrm{reg}}$ includes KL and other explicit regularizers. Batch sums run over prompt--group occurrences, including repeated prompts. Ordinary SGD corresponds to $\mathbf M_\tau=\mathbf I$.
+
+\textbf{How an update transfers to an observation context.}
+Applying the step-wise decomposition of \citet{ren2025learning} gives
+\begin{equation}
+\begin{aligned}
+    \Delta\log\boldsymbol\pi_\tau(o)
+    ={}&-\eta_\tau\sum_{\boldsymbol x\in\mathcal B_\tau}
+    w_\tau(\boldsymbol x)
+    \underbrace{\mathcal A_\tau(o)}_{\text{output readout}}\,
+    \underbrace{\mathcal K_\tau(o,\mathcal U_{\boldsymbol x}^\tau)}_
+    {\text{transfer}}\,
+    \underbrace{\mathcal G_\tau(\boldsymbol x)}_{\text{training signal}}\\
+    &+\delta_\tau^{\mathrm{reg}}(o)
+    +O(\|\Delta\theta^\tau\|^2),
+\end{aligned}
+\label{eq:output_dynamics}
+\end{equation}
+where
+\begin{equation}
+\begin{aligned}
+    \mathcal A_\tau(o)
+    &=\mathbf I-\boldsymbol 1\boldsymbol\pi_{\theta^\tau}(o)^\top,\\
+    \mathcal K_\tau(o,\mathcal U)
+    &=\mathbf J_u^\tau(o)\mathbf M_\tau
+      \mathbf J_u^\tau(\mathcal U)^\top,
+\end{aligned}
+\label{eq:output_kernel}
+\end{equation}
+and $\delta_\tau^{\mathrm{reg}}(o)$ is the corresponding first-order regularization contribution. The kernel measures coupling through parameter gradients, not merely textual similarity. A nonzero training residual does not determine which observations benefit: its effect also depends on the transfer operator and the readout.
+
+This is a local statement with fixed observation prefixes, not a direct formula for free-generation accuracy. We do not assume that the kernel remains constant throughout RL. For adaptive optimizers such as Adam~\citep{kingma2015adam}, Equation~\eqref{eq:local_update} is a fixed-map approximation unless optimizer-state effects are modeled explicitly. Regardless of optimizer, the first-order prediction for a differentiable observable $F$ uses the actual displacement,
+$\Delta F\approx\nabla_\theta F^\top\Delta\theta$.
+
+\subsection{How Difficulty Regimes Shape Optimization Dynamics}
+\label{sec:group_perspective}
+
+\textbf{Fixed difficulty labels and evolving success probabilities.}
+Define the policy-relative success probability
+\begin{equation}
+    p_\tau(\boldsymbol x)
+    =\Pr_{\boldsymbol y\sim\pi_{\theta^\tau}(\cdot\mid\boldsymbol x)}
+      [R(\boldsymbol x,\boldsymbol y)=1].
+    \label{eq:online_success}
+\end{equation}
+For subset construction, use a fixed reference bank of base-policy rollouts
+$\{\boldsymbol y_j^0\}_{j=1}^{k}$ and its empirical success rate
+$\widehat p_{0,k}(\boldsymbol x)=k^{-1}\sum_{j=1}^{k}R(\boldsymbol x,\boldsymbol y_j^0)$.
+The disjoint regimes are
+\begin{equation}
+\begin{aligned}
+    \texttt{easy}@k
+    &=\{\boldsymbol x:\widehat p_{0,k}(\boldsymbol x)=1\},\\
+    \texttt{medium}@k
+    &=\{\boldsymbol x:0<\widehat p_{0,k}(\boldsymbol x)<1\},\\
+    \texttt{hard}@k
+    &=\{\boldsymbol x:\widehat p_{0,k}(\boldsymbol x)=0\}.
+\end{aligned}
+\label{eq:difficulty_regimes}
+\end{equation}
+These labels remain fixed within each regime comparison, while $p_\tau(\boldsymbol x)$ changes during training. They measure finite-budget, reference-policy difficulty rather than intrinsic structural difficulty. In particular, observing no successful rollout does not establish that the true success probability is zero. Additional details appear in Appendix~\ref{app:task_difficulty}.
+
+\textbf{Zero-variance groups are not permanent sample attributes.}
+For a realized training group, define
+\begin{equation}
+    Z_\tau(\boldsymbol x)
+    =\boldsymbol 1\!\left\{0<\sum_{j=1}^{G}R_j^\tau<G\right\}.
+    \label{eq:signal_indicator}
+\end{equation}
+When $Z_\tau(\boldsymbol x)=0$, all advantages in Equation~\eqref{eq:group_advantage} vanish, so the group's reward-driven surrogate gradient is zero~\citep{le2026noprompt}. This does not imply that the total optimizer update vanishes: regularization, optimizer history, or other prompts can still contribute. Nor does it imply that future groups from the same prompt will remain uniform.
+
+Appendix~\ref{app:zero_variance} separately examines prompts with uniform rewards in $512$ base-policy rollouts from Qwen2.5-Math-1.5B on MATH. Such finite-budget controls must be distinguished from the $k=8$ difficulty labels and from online zero-variance events. The nontrivial reward-driven updates studied below arise from mixed-reward training groups, which can occur even for prompts initially labeled \texttt{easy}@8 or \texttt{hard}@8.
+
+\textbf{Signal availability versus target-specific learnability.}
+With independent Bernoulli rewards under the current policy, the probability of obtaining a mixed-reward group is
+\begin{equation}
+    \Gamma_\tau(\boldsymbol x)
+    =\Pr[Z_\tau(\boldsymbol x)=1]
+    =1-p_\tau(\boldsymbol x)^G
+       -(1-p_\tau(\boldsymbol x))^G.
+    \label{eq:signal_availability}
+\end{equation}
+For reused rollouts, the generating policy's success probability replaces $p_\tau$. Equation~\eqref{eq:signal_availability} quantifies the availability of a relative-advantage signal, not its magnitude or usefulness.
+
+For any differentiable target observable $F$, define its conditional learning effect as
+\begin{equation}
+    \lambda_\tau^F(\boldsymbol x)
+    =\mathbb E\!\left[
+    -\nabla_\theta F(\theta^\tau)^\top
+    \mathbf M_\tau g_\tau(\boldsymbol x)
+    \;\middle|\; Z_\tau(\boldsymbol x)=1\right].
+    \label{eq:conditional_learnability}
+\end{equation}
+Set the product $\Gamma_\tau\lambda_\tau^F$ to zero when $\Gamma_\tau=0$.
+For ordinary prompt sampling and unconditioned rollout groups, the expected local change is
+\begin{equation}
+    \mathbb E[\Delta F_\tau]
+    \approx\eta_\tau\sum_{\boldsymbol x\in\mathcal D}
+    \underbrace{q_\tau(\boldsymbol x)}_{\text{exposure}}
+    \underbrace{\Gamma_\tau(\boldsymbol x)}_{\text{signal availability}}
+    \underbrace{\lambda_\tau^F(\boldsymbol x)}_{\text{target-directed effect}}
+    +\mathbb E[\Delta F_\tau^{\mathrm{reg}}].
+    \label{eq:difficulty_dynamics}
+\end{equation}
+Filtering or resampling rollout groups changes the effective distribution and normalization. Even at identical success probabilities, samples may have different, or opposite, values of $\lambda_\tau^F$. We therefore distinguish insufficient signal availability from unfavorable transfer to the target observable, rather than identifying either with difficulty alone.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.90\linewidth]{figs/radar.pdf}
+    \caption{GRPO performance across benchmarks with Qwen2.5-Math-1.5B. Easy, Medium, and Hard denote the fixed base-policy regimes \texttt{easy}@8, \texttt{medium}@8, and \texttt{hard}@8 in Equation~\eqref{eq:difficulty_regimes}.}
+    \label{fig:subset_grpo}
+\end{figure}
+
+\textbf{Aggregate effects of difficulty-conditioned training.}
+Full-data and single-regime training correspond to different choices of $q_\tau$. Under uniform sampling, $q^{\mathrm{all}}(\boldsymbol x)=1/|\mathcal D|$ and $q^{(b)}(\boldsymbol x)=\boldsymbol 1\{\boldsymbol x\in\mathcal D_b\}/|\mathcal D_b|$. Their comparison is an intervention on the training distribution; attributing differences specifically to difficulty also requires accounting for subset size, exposure, task composition, and compute.
+
+Using $k=8$, which matches the GRPO group size in these experiments, we train Qwen2.5-Math-1.5B and Qwen2.5-Math-7B on the resulting subsets. Across both models, Medium samples yield the largest gains among the three individual regimes, Easy samples provide smaller but comparatively stable gains, and Hard samples are least effective on average. The Easy+Medium mixture performs best among the compared mixtures and outperforms full-data training under the evaluated settings (Figure~\ref{fig:subset_grpo}; Appendix~\ref{app:diff_groups}). These results are consistent with the exposure--availability--transfer distinction in Equation~\eqref{eq:difficulty_dynamics}, but aggregate benchmark scores alone do not identify which factor explains the difference.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figs/diff_curr.pdf}
+    \caption{RLVR on fixed subsets defined by base-policy rollout budgets. We compare the solvable pools $\mathcal S_k$ and unsolved pools $\mathcal H_k$ for $k\in\{2,4,8\}$ across three base models. These are subset-selection comparisons, not necessarily time-varying curricula.}
+    \label{fig:diff_curr}
+\end{figure}
+
+\textbf{Finer rollout-budget subsets.}
+To refine the coarse partition, use the first $k$ responses from the \emph{same ordered bank} of eight base-policy rollouts and define
+\begin{equation}
+\begin{aligned}
+    \mathcal S_k\;(\texttt{solvable}@k)
+    &=\left\{\boldsymbol x:\sum_{j=1}^{k}R_j^0(\boldsymbol x)\geq1\right\},\\
+    \mathcal H_k\;(\texttt{hard}@k)
+    &=\left\{\boldsymbol x:\sum_{j=1}^{k}R_j^0(\boldsymbol x)=0\right\}.
+\end{aligned}
+\label{eq:rollout_budget_subsets}
+\end{equation}
+The solvable pool includes both all-success and mixed-success prompts and is therefore not the same as \texttt{medium}@k in Equation~\eqref{eq:difficulty_regimes}. The shared rollout bank guarantees $\mathcal S_2\subseteq\mathcal S_4\subseteq\mathcal S_8$ and $\mathcal H_8\subseteq\mathcal H_4\subseteq\mathcal H_2$.
+
+In Figure~\ref{fig:diff_curr}, enlarging the solvable pool generally improves performance, whereas results on the increasingly persistent-failure pools are non-monotonic across models and benchmarks. These comparisons change both membership and subset size; they do not establish an intrinsic difficulty threshold for useful learning. Rather, they motivate examining why prompts with similar reference-policy outcomes can induce different updates. Per-benchmark results are provided in Table~\ref{tab:one_sample_individual_benchmarks}.
+
+\subsection{How Individual Samples Shape Optimization Dynamics}
+\label{sec:per_sample_perspective}
+
+\textbf{One-sample amplification.}
+For a selected prompt $\boldsymbol x$, one-sample RL sets $q_\tau=\delta_{\boldsymbol x}$ while preserving the GRPO group structure. Each rollout round samples $G$ responses and computes group-relative advantages. This removes averaging across prompts, but retains stochasticity across responses and feedback from policy evolution. Locally, Equation~\eqref{eq:difficulty_dynamics} reduces to
+\begin{equation}
+    \mathbb E[\Delta F_\tau\mid q_\tau=\delta_{\boldsymbol x}]
+    \approx\eta_\tau\Gamma_\tau(\boldsymbol x)
+    \lambda_\tau^F(\boldsymbol x)
+    +\mathbb E[\Delta F_\tau^{\mathrm{reg}}].
+    \label{eq:one_sample_dynamics}
+\end{equation}
+One-sample RL thus amplifies a prompt-conditioned training trajectory; it does not directly recover that prompt's counterfactual contribution to a separate full-data run.
+
+We track the empirical training reward $\bar R_\tau(\boldsymbol x)$, downstream \texttt{pass}@1 accuracy, and the trajectory-level KL divergence
+\begin{equation}
+    \mathcal D_{\mathrm{KL}}^\tau(\boldsymbol x)
+    =\mathbb E_{\boldsymbol y\sim\pi_{\theta^\tau}(\cdot\mid\boldsymbol x)}
+    \left[\log\frac{\pi_{\theta^\tau}(\boldsymbol y\mid\boldsymbol x)}
+    {\pi_{\mathrm{ref}}(\boldsymbol y\mid\boldsymbol x)}\right].
+\end{equation}
+These measure training-task success, downstream transfer, and distributional drift, respectively. Sequence-level KL is not a parameter-update norm and can also be affected by response length.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figs/onesample.pdf}
+    \caption{One-sample RL on MATH-500. For each fixed training regime, we select 10 problems, train on each separately, and evaluate on the base-policy \texttt{easy}@8 and \texttt{medium}@8 test subsets. All evaluated runs obtain zero accuracy on the \texttt{hard}@8 test subset, which is omitted from the plot.}
+    \label{fig:one_sample}
+\end{figure}
+
+\begin{wrapfigure}{r}{0.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figs/one_dyna.pdf}
+    \caption{Representative reward and KL trajectories for one-sample RL on prompts from the three fixed difficulty regimes.}
+    \label{fig:one_dynamics}
+\end{wrapfigure}
+
+\textbf{Heterogeneous reward improvement and downstream transfer.}
+Figure~\ref{fig:one_sample} shows that training on the selected Easy and Medium samples usually preserves or improves downstream accuracy, whereas the selected Hard samples span both improvement and substantial degradation. The Hard regime has an average score of $32.61$ and substantially greater variability. Figure~\ref{fig:one_dynamics} illustrates a hard-prompt run in which high training reward accompanies substantially larger KL growth. Appendix~\ref{appendix:one_sample_dynamics} further shows that degradation in harmful runs can develop only after repeated updates.
+
+These observations distinguish optimizing the training reward from improving downstream behavior. In Equation~\eqref{eq:conditional_learnability}, the relevant observable $F$ changes between these objectives, so a favorable update for one need not be favorable for the other. The results are consistent with heterogeneous transfer effects within the Hard regime; reward and KL curves alone do not identify a particular internal failure mechanism.
+
+\textbf{Candidate failure modes in harmful hard-prompt runs.}
+Qualitative inspection provides hypotheses about the trajectories reinforced in these runs. Example~\hyperref[ex:mem]{2.1} shows a correct final answer without an accompanying derivation. The outcome verifier accepts the response, but the response itself does not show how the geometric constraints were used. Importantly, the absence of an explicit derivation does not by itself establish accidental correctness, invalid internal reasoning, or reward hacking.
+
+\phantomsection\label{ex:mem}
+\begin{paperlistingexample}{Example 2.1: \textit{Correct Outcome Without an Observable Derivation}}
+(*@\textnormal{\bfseries Question:}@*) In the diagram, $l\|k$. What is the number of degrees in $\angle SRQ$? [asy] draw((-.4,-.4)--(2,2)--(2,-.4)); draw((-.5,0)--(3,0),Arrows); draw((-.5,1)--(3,1),Arrows); draw((1.9,0)--(1.9,.1)--(2,.1)); label("$S$",(1,1),NNW); label("$R$",(2,2),N); label("$Q$",(2,1),NE); label("$l$",(3,1),E); label("$k$",(3,0),E); label("$130^{\circ}$",(1,1),SSE); [/asy]
+(*@\textnormal{\bfseries\color{figonered} Answer:}@*) (*@\textcolor{figonered}{$40^\circ$}@*)
+(*@\textnormal{\bfseries\color{figoneblue} Response:}@*) (*@\textcolor{figoneblue}{The number of degrees in \texttt{\textbackslash angle SRQ} is \texttt{\textbackslash boxed\{40\}}.}@*)
+\end{paperlistingexample}
+
+Appendix~\ref{appendix:failure_examples} documents additional patterns, including question--answer mismatch, missing aggregation, calculation errors, inconsistent formats, and violated logical constraints. Where these occur in rewarded responses, they expose limitations of outcome-only supervision. However, attributing downstream degradation to any particular pattern requires additional evidence.
+
+The distinction is therefore between uniformly rewarded groups, which supply no group-relative policy-gradient signal, and mixed-reward groups, which supply a signal whose transfer can be beneficial or harmful. A newly rewarded hard prompt is not automatically useful, nor does its difficulty label imply an unusually large update. This motivates examining the internal feature changes associated with its training trajectory.
+
+\section{How Does Sample Difficulty Reshape Internal Features?}
+\label{sec:tsae_analysis}
+
+Optimization and evaluation curves reveal when training trajectories differ, but not which internal representations change. We extend the local learning-dynamics framework to observables defined by a frozen Temporal Sparse Autoencoder (T-SAE). The same probe supplies a shared feature coordinate system across training checkpoints and difficulty regimes. We use \emph{reasoning-associated} to distinguish an association with reasoning contexts from an established causal role in successful reasoning.
+
+\subsection{Tracking Features with a Shared T-SAE Probe}
+\label{sec:sae_analysis}
+
+\textbf{A frozen sparse readout.}
+Let $\boldsymbol h_{t,\tau}^{\ell,(b)}\in\mathbb R^{d_h}$ be the activation at layer $\ell$ and token position $t$ for checkpoint $\tau$ of training regime $b$. With probe parameters $\psi^\star$ fixed,
+\begin{equation}
+\begin{aligned}
+    \boldsymbol z_{t,\tau}^{(b)}
+    &=\operatorname{Enc}_{\psi^\star}
+      (\boldsymbol h_{t,\tau}^{\ell,(b)})
+      =\sigma\!\left(\boldsymbol W^{\mathrm{enc}}
+      \boldsymbol h_{t,\tau}^{\ell,(b)}+\boldsymbol b^{\mathrm{enc}}\right),\\
+    \widehat{\boldsymbol h}_{t,\tau}^{(b)}
+    &=\boldsymbol W^{\mathrm{dec}}\boldsymbol z_{t,\tau}^{(b)}
+      +\boldsymbol b^{\mathrm{dec}}.
+\end{aligned}
+\label{eq:frozen_tsae}
+\end{equation}
+Here $\boldsymbol z\in\mathbb R^m$, typically $m>d_h$, and $\sigma$ is the sparse coding nonlinearity. The probe parameters are distinct from the policy parameters $\theta$.
+
+T-SAEs partition the code into a high-level block $\boldsymbol z^{\mathrm H}\in\mathbb R^{m_H}$ and a residual block. Their objective combines hierarchical reconstruction with temporal contrastive regularization~\citep{bhalla2026tsae}:
+\begin{equation}
+\begin{aligned}
+    \mathcal L_{\mathrm{T\mbox{-}SAE}}
+    ={}&\mathbb E\!\left[
+    \|\boldsymbol h_t-\boldsymbol W_{\mathrm H}^{\mathrm{dec}}
+      \boldsymbol z_t^{\mathrm H}-\boldsymbol b^{\mathrm{dec}}\|_2^2
+    +\|\boldsymbol h_t-\boldsymbol W^{\mathrm{dec}}
+      \boldsymbol z_t-\boldsymbol b^{\mathrm{dec}}\|_2^2\right]\\
+    &+\lambda_{\mathrm{temp}}\mathcal L_{\mathrm{contr}}.
+\end{aligned}
+\label{eq:tsae_objective}
+\end{equation}
+The contrastive term operates across token positions within sequences. It does not enforce smoothness across RL checkpoints. Sparsity and any auxiliary training terms are specified in Appendix~\ref{appendix:core_alg}. The high-level partition is an inductive bias, not a guarantee that every feature represents reasoning. Freezing the probe fixes its coordinate system but does not guarantee unchanged reconstruction quality or feature meaning after RL.
+
+\textbf{Fixed-context observables.}
+A controlled comparison holds the observation distribution fixed as well as the probe. Let $\mathcal Q_0$ be a held-out collection of token contexts with fixed prompts, prefixes, token positions, and weights. For feature $i$, define
+\begin{equation}
+    f_i(\theta;o)
+    =\left[\operatorname{Enc}_{\psi^\star}
+      (\boldsymbol h_\theta^\ell(o))\right]_i,
+    \qquad
+    F_i(\theta;\mathcal Q)
+    =\mathbb E_{o\sim\mathcal Q}[f_i(\theta;o)],
+    \label{eq:feature_observable}
+\end{equation}
+where $\mathcal Q$ is a fixed subset or weighting of $\mathcal Q_0$.
+This defines within-context representational change. In contrast, feature statistics computed from each checkpoint's own rollouts also reflect changes in generated text and visited contexts. Fixing only the prompts does not remove this distributional effect. Such on-policy statistics remain useful, but are a different estimand and must be identified separately.
+
+\textbf{Reasoning association.}
+Following \textsc{ReasonScore}~\citep{galichin2026have}, let $\{v_r\}_{r=1}^{R}$, with $R\geq2$, be fixed reasoning-vocabulary groups. Define $\mathcal Q_0^+$ using their token positions or prespecified context windows, $\mathcal Q_0^-$ as the complement, and $\mathcal Q_{0,r}$ as the contexts associated with group $r$. The same vocabulary, window rule, and weighting apply across checkpoints. Write
+\begin{equation}
+    \mu_i^{b,\pm}(\tau)
+    =F_i(\theta^{\tau,(b)};\mathcal Q_0^\pm),
+    \qquad
+    a_{i,r}^{b}(\tau)
+    =F_i(\theta^{\tau,(b)};\mathcal Q_{0,r}).
+    \label{eq:reason_means}
+\end{equation}
+For nonnegative codes with $\sum_r a_{i,r}^{b}(\tau)>0$, define
+\begin{equation}
+    \nu_{i,r}^{b}(\tau)
+    =\frac{a_{i,r}^{b}(\tau)}{\sum_{s=1}^{R}a_{i,s}^{b}(\tau)},
+    \qquad
+    H_i^{b}(\tau)
+    =-\frac{\sum_{r=1}^{R}\nu_{i,r}^{b}(\tau)
+                   \log\nu_{i,r}^{b}(\tau)}{\log R}.
+    \label{eq:reason_entropy}
+\end{equation}
+We take $0\log0=0$ and set $H_i^{b}(\tau)=0$ when the feature has no activation in the reasoning groups. For $\alpha>0$, the stabilized score is
+\begin{equation}
+\begin{aligned}
+    \textsc{ReasonScore}_i^{b}(\tau)
+    ={}&\frac{\mu_i^{b,+}(\tau)}
+    {\sum_j\mu_j^{b,+}(\tau)+\varepsilon_S}
+    \big(H_i^{b}(\tau)\big)^\alpha\\
+    &-\frac{\mu_i^{b,-}(\tau)}
+    {\sum_j\mu_j^{b,-}(\tau)+\varepsilon_S}.
+\end{aligned}
+\label{eq:reasonscore}
+\end{equation}
+Feature-wise comparisons keep the same indices across checkpoints; raw conditional means and activation frequencies provide complementary diagnostics. Because \textsc{ReasonScore} depends on other features' activation mass, a decreasing score does not necessarily imply decreasing absolute activation. We therefore distinguish changes in relative reasoning association from feature amplification or suppression under a fixed measurement protocol. An initially undetected feature that becomes active is a candidate emergence event, not by itself proof that a new reasoning mechanism has formed.
+
+\subsection{From Policy Updates to Feature Dynamics}
+\label{sec:feature_dynamics}
+
+\textbf{Feature-directed local influence.}
+For a fixed-context observable $F_i$, the update in Equation~\eqref{eq:local_update} induces
+\begin{equation}
+\begin{aligned}
+    \Delta F_{i,\tau}
+    ={}&\sum_{\boldsymbol x\in\mathcal B_\tau}
+       \mathcal I_\tau(\boldsymbol x\!\rightarrow\!i)
+       +\Delta F_{i,\tau}^{\mathrm{reg}}
+       +O(\|\Delta\theta^\tau\|^2),\\
+    \mathcal I_\tau(\boldsymbol x\!\rightarrow\!i)
+    ={}&-\eta_\tau w_\tau(\boldsymbol x)
+       \nabla_\theta F_i(\theta^\tau)^\top
+       \mathbf M_\tau g_\tau(\boldsymbol x).
+\end{aligned}
+\label{eq:feature_influence}
+\end{equation}
+A positive value predicts a local increase in the specified feature statistic; a negative value predicts a decrease. Neither sign establishes whether the update improves reasoning performance.
+
+The chain rule gives the feature-space counterpart of Equation~\eqref{eq:output_dynamics}:
+\begin{equation}
+\begin{aligned}
+    \mathcal I_\tau(\boldsymbol x\!\rightarrow\!i)
+    =-\eta_\tau w_\tau(\boldsymbol x)
+    \mathbb E_{o\sim\mathcal Q}\!\left[
+    \underbrace{\mathcal A_{i,\tau}^{F}(o)}_{\text{feature readout}}\,
+    \underbrace{\mathcal K_\tau^{h,u}
+    (o,\mathcal U_{\boldsymbol x}^\tau)}_{\text{transfer}}\,
+    \underbrace{\mathcal G_\tau(\boldsymbol x)}_{\text{GRPO signal}}
+    \right],
+\end{aligned}
+\label{eq:feature_akg}
+\end{equation}
+where
+\begin{equation}
+\begin{aligned}
+    \mathcal A_{i,\tau}^{F}(o)
+    &=\frac{\partial[\operatorname{Enc}_{\psi^\star}
+        (\boldsymbol h)]_i}{\partial\boldsymbol h}
+        \bigg|_{\boldsymbol h=\boldsymbol h_{\theta^\tau}^{\ell}(o)},\\
+    \mathcal K_\tau^{h,u}(o,\mathcal U)
+    &=\mathbf J_h^\tau(o)\mathbf M_\tau
+      \mathbf J_u^\tau(\mathcal U)^\top.
+\end{aligned}
+\label{eq:feature_transfer}
+\end{equation}
+The cross-Jacobian operator $\mathcal K_\tau^{h,u}$ need not be symmetric or positive semidefinite. Contrasts such as $\mu_i^+-\mu_i^-$ follow by linearity; using \textsc{ReasonScore} itself as the target additionally requires differentiating its normalization and entropy terms.
+
+Equations~\eqref{eq:difficulty_dynamics} and~\eqref{eq:feature_akg} connect the two analyses. Exposure and online signal availability determine which updates occur, while the transfer operator and feature readout determine their effects on a particular representation. Samples with the same success rate can therefore amplify different features or push the same feature in opposite directions. This is a testable local prediction, not a conclusion obtained from feature trajectories alone.
+
+\textbf{Accumulated contributions and causal interpretation.}
+Along a realized training trajectory, define
+\begin{equation}
+    C_{\boldsymbol x\rightarrow i}(T)
+    =\sum_{\tau=0}^{T-1}
+      \mathcal I_\tau(\boldsymbol x\!\rightarrow\!i),
+    \label{eq:accumulated_feature_influence}
+\end{equation}
+with zero contribution at steps where the prompt is absent and a sum over its occurrences when repeated. This is a first-order trajectory attribution to an internal observable, related to gradient-tracing approaches such as TracIn~\citep{pruthi2020estimating}. It is not the effect of deleting that prompt and retraining: deletion changes future parameters, optimizer states, and on-policy rollout distributions.
+
+The attribution defines candidates for targeted replay, reweighting, and one-sample amplification. Data removal or augmentation can test the predicted sample--feature relationship, while feature interventions are required to test whether the feature participates in the behavioral change. None of these causal conclusions follows solely from a correlation between \textsc{ReasonScore} and accuracy.
+
+The local expansions require a sufficiently smooth observable along the update. Sparse gating and Top-$k$ support changes can violate this condition, particularly at candidate emergence events. Accordingly, an empirical attribution analysis must first compare gradient-based predictions with actual finite-step feature changes, and assess probe reconstruction, sparsity, and feature interpretation across checkpoints. The formulation specifies the quantities to test; the reported reward, KL, and feature curves do not by themselves validate the gradient decomposition.

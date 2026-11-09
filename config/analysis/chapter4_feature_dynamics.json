@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "bank": "/tmp/sae_exec/formal/bank",
+  "dictionary": "/tmp/sae_exec/formal/dict_k64_seed42_fixed",
+  "cache_roots": ["/tmp/sae_exec/formal/activations"],
+  "base_model": "/home/admin/models/Qwen2.5-Math-1.5B",
+  "checkpoint_roots": [
+    {"root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints", "arm": "easy_only", "seed": 42},
+    {"root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints", "arm": "natural_size_matched_easy", "seed": 42},
+    {"root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints", "arm": "frontier_only", "seed": 42},
+    {"root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints", "arm": "natural_size_matched_frontier", "seed": 42},
+    {"root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints", "arm": "hard_only", "seed": 42},
+    {"root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints", "arm": "natural_size_matched_hard", "seed": 42}
+  ],
+  "seeds": [42],
+  "contrasts": [
+    {"id": "easy-minus-matched", "left": "easy_only", "right": "natural_size_matched_easy"},
+    {"id": "frontier-minus-matched", "left": "frontier_only", "right": "natural_size_matched_frontier"},
+    {"id": "hard-minus-matched", "left": "hard_only", "right": "natural_size_matched_hard"}
+  ],
+  "split": "discovery",
+  "segment": "response",
+  "device": "cuda",
+  "dtype": "bfloat16",
+  "max_length": 8192,
+  "encode_batch_size": 512,
+  "similarity": {
+    "arms": ["easy_only", "frontier_only", "hard_only"],
+    "top_ks": [20, 50, 100],
+    "cross_seed": true
+  },
+  "statistics": {
+    "effect_floor": 0.001,
+    "min_support": 20,
+    "top_k": 20,
+    "bootstrap_draws": 10000,
+    "alpha": 0.05,
+    "seed": 42,
+    "feature_chunk": 256,
+    "inference_steps": [116]
+  },
+  "trajectory": {
+    "selection_mode": "endpoint_and_transient",
+    "transient_top_k": 6,
+    "top_k": 6,
+    "selection_step": 116,
+    "selection_seed": 42,
+    "off_threshold": 0.001,
+    "on_threshold": 0.01,
+    "min_late_points": 3,
+    "max_step_gap": 10
+  },
+  "selection_note": "Analyze every discovered seed42 checkpoint, retaining the shared dictionary. Numerical thresholds are EXAMPLES: calibrate and freeze them on validation before a scientific run. Select up to six supported endpoint candidates and six supported intermediate peaks that return near zero mean at the declared endpoint, using only the discovery selection seed through step116. Freeze the resulting feature_selection.json for confirmation. Similarity metrics are descriptive, not evidence of feature equivalence or exclusivity."
+}

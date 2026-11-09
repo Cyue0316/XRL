@@ -1,0 +1,74 @@
+defaults:
+  - base
+  - _self_
+
+system:
+  CUDA_VISIBLE_DEVICES: "${oc.env:CUDA_VISIBLE_DEVICES,0}"
+
+model_path: ${oc.env:RAGEN_MODEL_PATH,Qwen/Qwen2.5-3B-Instruct}
+
+actor_rollout_ref:
+  rollout:
+    # Match the Math selection sampling distribution where applicable. Agentic
+    # response length remains turn-level and is therefore intentionally shorter.
+    temperature: 0.7
+    top_p: 0.8
+    top_k: 20
+    tensor_model_parallel_size: 1
+    dtype: bfloat16
+    max_model_len: 3600
+    response_length: 400
+    gpu_memory_utilization: 0.9
+    max_num_batched_tokens: 8192
+    enforce_eager: true
+    free_cache_engine: true
+    enable_chunked_prefill: false
+    disable_log_stats: false
+    val_kwargs:
+      do_sample: true
+      temperature: 0.7
+      top_p: 0.8
+      top_k: 20
+      logprobs: null
+
+agent_proxy:
+  context_window_mode: full
+  max_context_window: -1
+  max_turn: 5
+  action_sep: "||"
+  max_actions_per_turn: 2
+  use_turn_scores: false
+  enable_think: true
+
+# Process one initial state at a time. The 1,024 replicas share its seed and
+# differ through policy sampling (and environment randomness where applicable).
+es_manager:
+  # LLMAgentProxy constructs both managers even though this entry only uses
+  # validation rollouts. Keep the unused training manager minimal.
+  train:
+    env_groups: 1
+    group_size: 1
+    env_configs:
+      tags: ["SimpleSokoban"]
+      n_groups: [1]
+  val:
+    env_groups: 1
+    group_size: 1024
+    env_configs:
+      tags: ["SimpleSokoban"]
+      n_groups: [1]
+
+selection:
+  n_samples: 1024
+  dataset_path: ${oc.env:RAGEN_DATA_ROOT}/sokoban/train.parquet
+  output_path: ${oc.env:RAGEN_SELECTION_OUTPUT}
+  row_start: 0
+  row_count: null
+  seed_column: extra_info
+  seed_field: index
+  expected_data_source: sokoban
+  checkpoint_name: correct_counts.ckpt.npz
+
+trainer:
+  experiment_name: xrl-ragen-mixk-1024
+  logger: ["console"]

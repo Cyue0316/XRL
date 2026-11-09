@@ -1,0 +1,204 @@
+% Source: ChatGPT RLVR / RL动态因果分析
+% Conversation: https://chatgpt.com/c/6aaf4a43-19b0-83ee-98c4-f4ac3825a113
+% Message: a400373e-3c0b-445f-b4bd-026482fabbff
+% Imported excerpt; not a declaration of implemented experiments.
+We study RLVR learning dynamics through the following question:
+\emph{how does an update induced by a training prompt change the
+model's predictions at a fixed observation context?}
+Following \citet{ren2025learning}, we decompose this change into
+three components: the learning signal supplied by the training
+rollout group, its transmission through shared parameters, and
+the output readout at the observation context. This decomposition
+provides a common framework for studying both differences across
+difficulty regimes and heterogeneity among individual samples.
+
+\textbf{From group-relative feedback to training gradients.}
+Let $o=(\boldsymbol x_o,\boldsymbol y_{o,<t_o})$ be a fixed
+observation context, and let
+$\boldsymbol u_\theta(o)\in\mathbb R^{|\mathcal V|}$ denote its
+next-token logits, with
+$\boldsymbol\pi_\theta(o)=\operatorname{softmax}(\boldsymbol u_\theta(o))$.
+For a training prompt $\boldsymbol x$, we stack the logits at all
+response positions in its rollout group
+$\mathcal U_{\boldsymbol x}^{\tau}$.
+Conditioning on the realized responses, rewards, and detached
+advantages, the chain rule gives
+\begin{equation}
+\begin{aligned}
+    g_\tau(\boldsymbol x)
+    &=
+    \mathbf J_u^\tau(\mathcal U_{\boldsymbol x}^{\tau})^\top
+    \mathcal G_\tau(\boldsymbol x),
+    \\
+    \mathcal G_\tau(\boldsymbol x)
+    &=
+    \left.
+    \frac{
+        \partial\mathcal L_{\boldsymbol x,\tau}^{\mathrm{PG}}
+    }{
+        \partial\boldsymbol u_\theta(
+        \mathcal U_{\boldsymbol x}^{\tau})
+    }
+    \right|_{\theta=\theta^\tau},
+    \label{eq:gradient_factorization}
+\end{aligned}
+\end{equation}
+where
+$\mathbf J_u^\tau(\cdot)
+=\left.\partial\boldsymbol u_\theta(\cdot)/\partial\theta
+\right|_{\theta=\theta^\tau}$.
+The training residual $\mathcal G_\tau$ describes how the
+policy-gradient surrogate acts on the training logits, while
+$\mathbf J_u^\tau$ maps this signal into parameter space.
+
+For outcome-supervised GRPO with response-length normalization
+\citep{shao2024deepseekmath}, at the on-policy point
+$\theta^\tau=\bar\theta^\tau$, the token-level residual is
+\begin{equation}
+    [\mathcal G_\tau(\boldsymbol x)]_{j,t}
+    =
+    \frac{\widehat A_j^\tau}{G T_j}
+    \left(
+        \boldsymbol\pi_{\theta^\tau}
+        (\cdot\mid\boldsymbol x,\boldsymbol y_{j,<t}^{\tau})
+        -
+        \boldsymbol e_{y_{j,t}^{\tau}}
+    \right),
+    \label{eq:grpo_residual}
+\end{equation}
+where $T_j$ is the response length and $\boldsymbol e_{y_{j,t}^{\tau}}$
+is the one-hot vector of the sampled token.
+At this point, importance ratios equal one and clipping is inactive.
+Positive and negative advantages reverse the direction of the
+corresponding residual. If all rewards in the group are identical,
+the stabilized group-relative advantages vanish, giving
+$\mathcal G_\tau(\boldsymbol x)=0$.
+With rollout reuse, importance ratios and clipping gates modify
+Equation~\eqref{eq:grpo_residual}; these effects remain included in
+the general definition in Equation~\eqref{eq:gradient_factorization}.
+Different token-weighting conventions likewise change the
+normalization coefficient.
+
+\textbf{From parameter updates to prediction changes.}
+To expose sample-wise contributions, first consider an update
+with a preconditioning matrix $\mathbf M_\tau$ held fixed for
+the current step:
+\begin{equation}
+    \Delta\theta^\tau
+    =
+    -\eta_\tau\mathbf M_\tau
+    \left(
+        \sum_{\boldsymbol x\in\mathcal B_\tau}
+        w_\tau(\boldsymbol x)g_\tau(\boldsymbol x)
+        +
+        g_\tau^{\mathrm{reg}}
+    \right),
+    \label{eq:local_update}
+\end{equation}
+where $\Delta\theta^\tau=\theta^{\tau+1}-\theta^\tau$,
+$w_\tau(\boldsymbol x)$ is the batch weight, and
+$g_\tau^{\mathrm{reg}}$ contains explicit regularization gradients,
+including the KL penalty.
+The batch sum runs over prompt--rollout-group occurrences, so
+repeated prompts may contribute distinct gradients.
+Ordinary SGD corresponds to $\mathbf M_\tau=\mathbf I$.
+
+Define the prediction change at the fixed observation context as
+$\Delta\log\boldsymbol\pi_\tau(o)
+=\log\boldsymbol\pi_{\theta^{\tau+1}}(o)
+-\log\boldsymbol\pi_{\theta^\tau}(o)$.
+A first-order expansion around $\theta^\tau$, combined with
+Equations~\eqref{eq:gradient_factorization}
+and~\eqref{eq:local_update}, yields
+\begin{equation}
+\begin{aligned}
+    \Delta\log\boldsymbol\pi_\tau(o)
+    ={}&
+    -\eta_\tau
+    \sum_{\boldsymbol x\in\mathcal B_\tau}
+    w_\tau(\boldsymbol x)
+    \underbrace{
+        \mathcal A_\tau(o)
+    }_{\text{output readout}}
+    \underbrace{
+        \mathcal K_\tau(o,\mathcal U_{\boldsymbol x}^{\tau})
+    }_{\text{parameter-mediated transfer}}
+    \underbrace{
+        \mathcal G_\tau(\boldsymbol x)
+    }_{\text{training signal}}
+    \\
+    &+
+    \delta_\tau^{\mathrm{reg}}(o)
+    +
+    O(\|\Delta\theta^\tau\|^2),
+    \label{eq:output_dynamics}
+\end{aligned}
+\end{equation}
+where
+\begin{equation}
+\begin{aligned}
+    \mathcal A_\tau(o)
+    &=
+    \left.
+    \frac{\partial\log\boldsymbol\pi_\theta(o)}
+    {\partial\boldsymbol u_\theta(o)}
+    \right|_{\theta=\theta^\tau}
+    =
+    \mathbf I
+    -
+    \boldsymbol 1\boldsymbol\pi_{\theta^\tau}(o)^\top,
+    \\
+    \mathcal K_\tau(o,\mathcal U)
+    &=
+    \mathbf J_u^\tau(o)
+    \mathbf M_\tau
+    \mathbf J_u^\tau(\mathcal U)^\top.
+    \label{eq:output_kernel}
+\end{aligned}
+\end{equation}
+The regularization contribution is
+$\delta_\tau^{\mathrm{reg}}(o)
+=-\eta_\tau\mathcal A_\tau(o)\mathbf J_u^\tau(o)
+\mathbf M_\tau g_\tau^{\mathrm{reg}}$.
+The quadratic remainder assumes bounded second derivatives of
+the observation log-probabilities along the update.
+
+Equation~\eqref{eq:output_dynamics} separates the roles of the
+three components. The residual $\mathcal G_\tau$ specifies the
+training-side signal. The transfer operator $\mathcal K_\tau$
+captures how this signal couples to the observation context
+through shared parameter gradients, including interactions
+across training-token positions. Finally, $\mathcal A_\tau$
+converts the resulting logit change into a log-probability change.
+For SGD, $\mathcal K_\tau$ is a cross-context block of the
+empirical neural tangent kernel; more generally, it incorporates
+the chosen preconditioning map. Its entries reflect gradient
+coupling rather than textual similarity alone.
+
+\textbf{Implications for difficulty-dependent learning.}
+A nonzero relative-advantage signal is therefore insufficient
+to determine whether an update benefits a particular observation.
+Two prompts with similar empirical success rates can generate
+different residuals and couple differently to the same target.
+Conversely, a prompt whose own rollout group has zero reward
+variance can still undergo prediction changes through updates
+on other prompts or through regularization.
+This distinction motivates separating
+\emph{learning-signal availability} from
+\emph{target-directed transfer} in the following analysis.
+
+All components are defined at the current checkpoint and may
+change throughout training; the decomposition does not require
+a fixed kernel across the RL trajectory.
+It characterizes predictions at fixed prefixes, rather than
+directly predicting free-generation accuracy.
+For adaptive optimizers such as Adam~\citep{kingma2015adam},
+the fixed-map update in Equation~\eqref{eq:local_update} is an
+approximation unless optimizer-state effects are modeled
+explicitly. Regardless of optimizer, a differentiable observable
+$F$ admits the first-order prediction
+$\Delta F_\tau\approx
+\nabla_\theta F(\theta^\tau)^\top\Delta\theta^\tau$
+using the actual parameter displacement.
+Section~\ref{sec:tsae_analysis} extends this perspective to
+fixed sparse-feature observables.

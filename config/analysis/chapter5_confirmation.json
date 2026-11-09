@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "name": "chapter5-feature-confirmation",
+  "bank": "/path/to/formal/bank",
+  "dictionary": "/path/to/formal/dict_k64_seed42_fixed",
+  "feature_sets_file": "/path/to/chapter5-controls.json",
+  "selection_note": "Same discovery-selected targets, matched controls and doses as the frozen pilot; confirmation is not used for selection.",
+  "tokenizer": "/path/to/Qwen2.5-Math-1.5B",
+  "mechanism_config": "mechanisms_restart.json",
+  "split": "confirmation",
+  "device": "cuda",
+  "max_length": 8192,
+  "scales": [1.0, 0.9, 0.5, 0.0],
+  "noop_tolerance": 0.0000001,
+  "checkpoints": [
+    {"id": "base", "model": "/path/to/Qwen2.5-Math-1.5B", "kind": "base", "arm": "base", "seed": 42, "trainer_step": 0},
+    {"id": "frontier-step4", "model": "/path/to/frontier_only_seed42_step4", "kind": "rl", "arm": "frontier_only", "seed": 42, "trainer_step": 4}
+  ],
+  "contrasts": [{"id": "rl-minus-base", "left": "frontier-step4", "right": "base"}],
+  "restorations": [{"checkpoint": "frontier-step4", "donor": "base"}],
+  "generation": {
+    "prompts": "/path/to/confirmation-prompts.jsonl",
+    "exclude_prompts": ["/path/to/all-training-prompts.jsonl"],
+    "samples_per_prompt": 32,
+    "seeds": [342, 343]
+  },
+  "training": null,
+  "statistics": {"draws": 5000, "seed": 42}
+}

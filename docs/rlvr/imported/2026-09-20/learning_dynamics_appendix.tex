@@ -1,0 +1,177 @@
+% Append this section after \appendix in the main manuscript.
+% Analytical derivations and definitions; no unperformed experiment is asserted.
+
+\section{Local Learning-Dynamics Derivations and Scope}
+\label{app:learning_dynamics}
+
+\subsection{The Clipped GRPO Residual}
+
+Condition on a sampled group, its verifier rewards, and detached advantages.
+Let $s_{j,t}=(\boldsymbol x,\boldsymbol y_{j,<t})$ and define the token-level
+importance ratio
+\begin{equation}
+    \rho_{j,t}(\theta)
+    =\frac{\pi_\theta(y_{j,t}\mid s_{j,t})}
+    {\pi_{\bar\theta^\tau}(y_{j,t}\mid s_{j,t})}.
+\end{equation}
+With response-length normalization, the reward-driven loss is
+\begin{equation}
+    \mathcal L_{\boldsymbol x,\tau}^{\mathrm{PG}}(\theta)
+    =-\frac1G\sum_{j=1}^{G}\frac1{T_j}\sum_{t=1}^{T_j}
+    \min\!\left\{
+    \rho_{j,t}(\theta)\widehat A_j,
+    \operatorname{clip}(\rho_{j,t}(\theta),1-\epsilon_c,1+\epsilon_c)
+    \widehat A_j\right\}.
+    \label{eq:appendix_grpo_loss}
+\end{equation}
+Away from clipping boundaries, define
+\begin{equation}
+    c_{j,t}=\begin{cases}
+    1,&\widehat A_j>0\ \text{and}\ \rho_{j,t}<1+\epsilon_c,\\
+    1,&\widehat A_j<0\ \text{and}\ \rho_{j,t}>1-\epsilon_c,\\
+    0,&\text{otherwise}.
+    \end{cases}
+\end{equation}
+Using
+$\nabla_{\boldsymbol u}\log\pi_\theta(y\mid s)
+=\boldsymbol e_y-\boldsymbol\pi_\theta(\cdot\mid s)$ gives
+\begin{equation}
+    [\mathcal G_\tau(\boldsymbol x)]_{j,t}
+    =\frac{\widehat A_j\rho_{j,t}c_{j,t}}{G T_j}
+      (\boldsymbol\pi_\theta(\cdot\mid s_{j,t})-\boldsymbol e_{y_{j,t}}).
+    \label{eq:appendix_clipped_residual}
+\end{equation}
+At $\theta=\bar\theta^\tau$, the ratio is one and the formula reduces to
+Equation~\eqref{eq:grpo_residual}. No differentiation through the sampling
+procedure is taken when computing this conditional training gradient.
+This does not make the distribution of future sampled groups independent of
+policy updates. Sequence-level importance ratios or different masking and
+length-normalization conventions require the corresponding modification of
+Equation~\eqref{eq:appendix_grpo_loss}.
+
+\subsection{Signal Availability and Conditional Learning Effect}
+
+For a fixed prompt and generating policy, assume $G$ independent rollouts
+with Bernoulli success probability $p$. Let $N_+=\sum_jR_j$.
+Then $N_+\sim\operatorname{Binomial}(G,p)$ and
+\begin{equation}
+    \Pr(0<N_+<G)=1-p^G-(1-p)^G.
+\end{equation}
+This probability describes mixed verifier outcomes, not the probability of
+obtaining a beneficial update. In particular, conditioning on an observed
+\texttt{hard}@8 label does not make $p$ known or equal to zero.
+
+For $0<N_+<G$, using the population standard deviation and setting the
+numerical stabilizer to zero yields
+\begin{equation}
+    \widehat A_+=\sqrt{\frac{G-N_+}{N_+}},
+    \qquad
+    \widehat A_-=-\sqrt{\frac{N_+}{G-N_+}}.
+\end{equation}
+Thus, a single successful trajectory receives $\widehat A_+=\sqrt{G-1}$.
+This coefficient alone does not determine the prompt-gradient norm or its
+transfer: averaging, response lengths, token gradients, clipping, and gradient
+cancellation all matter. A sample-standard-deviation convention changes these
+coefficients by a common finite-group factor.
+
+Conditional on the current parameters and a fixed update map, define
+\[
+L^F(\mathcal U)=-\nabla F^\top\mathbf M g(\mathcal U).
+\]
+If a uniform-reward group has $g(\mathcal U)=0$, the law of total expectation
+gives
+\begin{equation}
+    \mathbb E_{\mathcal U}[L^F(\mathcal U)]
+    =\Pr(Z=1)\mathbb E[L^F(\mathcal U)\mid Z=1]
+    =\Gamma\lambda^F.
+\end{equation}
+Combining this identity with a first-order expansion and prompt sampling
+produces Equation~\eqref{eq:difficulty_dynamics}. This identity does not assume
+independence between the sampled residual and its Jacobian transfer operator.
+If mixed groups are retained by rejection sampling, the relevant conditional
+sampling law and compute cost must instead be modeled explicitly.
+
+\subsection{Feature-Space Decomposition and Approximation Error}
+
+For a fixed-context feature observable,
+\begin{equation}
+    \nabla_\theta F_i(\theta^\tau)
+    =\mathbb E_{o\sim\mathcal Q}
+    \left[\mathbf J_h^\tau(o)^\top
+    \mathcal A_{i,\tau}^{F}(o)^\top\right].
+\end{equation}
+Substitution of
+$g_\tau(\boldsymbol x)=\mathbf J_u^\tau(\mathcal U_{\boldsymbol x}^\tau)^\top
+\mathcal G_\tau(\boldsymbol x)$
+into Equation~\eqref{eq:feature_influence} gives
+Equation~\eqref{eq:feature_akg} directly.
+The observation contexts and their weights are fixed; otherwise, a derivative
+of the observation distribution must also be included.
+
+If $F$ is twice differentiable on the segment from $\theta^\tau$ to
+$\theta^\tau+\Delta\theta^\tau$ and its Hessian operator norm is at most $L_F$,
+\begin{equation}
+    F(\theta^\tau+\Delta\theta^\tau)-F(\theta^\tau)
+    =\nabla F(\theta^\tau)^\top\Delta\theta^\tau+r_\tau,
+    \qquad
+    |r_\tau|\leq\frac{L_F}{2}\|\Delta\theta^\tau\|^2.
+\end{equation}
+A change in a sparse activation gate or Top-$k$ support can invalidate this
+smooth-segment assumption. Empirical validation should compare the actual
+finite-step change to its first-order prediction, rather than
+assuming that an inactive feature must remain inactive.
+
+The total-change approximation applies to the actual parameter displacement
+of any optimizer. A sample-wise decomposition based on
+$\mathbf M_\tau g_\tau(\boldsymbol x)$ is stronger: it assumes the fixed linear
+update model in Equation~\eqref{eq:local_update}. Momentum and adaptive
+second-moment states must be included, or the unmatched optimizer contribution
+must be reported. The latter cannot be silently assigned to current prompts.
+Even when KL regularization is enabled, its exact gradient is zero at a policy
+identical to its reference; zero reward gradients therefore do not imply a
+nonzero KL-driven update at initialization.
+
+\subsection{Fixed-Context and On-Policy Feature Change}
+
+Let $\mathcal Q_\tau$ be the distribution of generated observation contexts
+under checkpoint $\tau$, including an explicitly chosen token-weighting rule,
+and write
+$\widetilde F_{i,\tau}=\mathbb E_{o\sim\mathcal Q_\tau}[f_i(\theta^\tau;o)]$.
+Its finite-step difference admits the exact decomposition
+\begin{equation}
+\begin{aligned}
+    \widetilde F_{i,\tau+1}-\widetilde F_{i,\tau}
+    ={}&\underbrace{\mathbb E_{\mathcal Q_\tau}
+    [f_i(\theta^{\tau+1};o)-f_i(\theta^\tau;o)]}_
+    {\text{change on matched contexts}}\\
+    &+\underbrace{\mathbb E_{\mathcal Q_{\tau+1}}
+    [f_i(\theta^{\tau+1};o)]-
+    \mathbb E_{\mathcal Q_\tau}[f_i(\theta^{\tau+1};o)]}_
+    {\text{change in visited contexts}}.
+\end{aligned}
+\end{equation}
+Both terms can be scientifically relevant, but only the first is a
+matched-context representation comparison. Keeping the SAE frozen does not
+remove the second term. The construction also applies to any other fixed
+readout, provided its calibration, observation contexts, and normalization
+are specified and held fixed.
+
+\subsection{Trajectory Attribution Versus Retraining Influence}
+
+A first-order sum along the observed training trajectory accounts for its
+successive local movements. A different quantity is obtained by perturbing
+the training distribution and rerunning the learning process. For example,
+with $q^{\epsilon,\boldsymbol x}=(1-\epsilon)q+\epsilon\delta_{\boldsymbol x}$,
+define the one-sided upweighting sensitivity
+\begin{equation}
+    \mathcal I_{\boldsymbol x\rightarrow i}^{\mathrm{cf}}(T)
+    =\left.\frac{d}{d\epsilon}
+    \mathbb E\left[F_i(\theta_T^{q^{\epsilon,\boldsymbol x}})\right]
+    \right|_{\epsilon=0^+}.
+\end{equation}
+The expectation includes the stochastic training process. This is not
+Equation~\eqref{eq:accumulated_feature_influence}: the perturbation changes
+future parameters, optimizer states, and on-policy responses. Finite deletion,
+augmentation, and one-sample training are stronger interventions than an
+infinitesimal upweighting. They can test predictions suggested by trajectory
+attribution, but their outcomes are not guaranteed by it.

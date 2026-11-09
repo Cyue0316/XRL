@@ -1,0 +1,25 @@
+defaults:
+  - xrl_snr_selection
+  - _self_
+
+hydra:
+  searchpath:
+    - file://${oc.env:RAGEN_ROOT}/verl/verl/trainer/config
+
+trainer:
+  experiment_name: xrl-ragen-bandit-snr-top-p
+
+agent_proxy:
+  max_turn: 1
+  max_actions_per_turn: 1
+
+es_manager:
+  train:
+    env_configs:
+      tags: ["Bandit"]
+      n_groups: [8]
+  val:
+    env_groups: 512
+    env_configs:
+      tags: ["Bandit", "BanditTest"]
+      n_groups: [256, 256]

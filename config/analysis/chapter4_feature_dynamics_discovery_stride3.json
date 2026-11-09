@@ -1,0 +1,1514 @@
+{
+  "schema_version": 1,
+  "bank": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/EXP-006-math/analysis_artifacts/representations/sae-formal/bank",
+  "dictionary": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/EXP-006-math/analysis_artifacts/representations/sae-formal/dict_k64_seed42_fixed",
+  "cache_roots": [
+    "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/EXP-006-math/analysis_artifacts/representations/sae-formal"
+  ],
+  "base_model": "/.aistudio/aistudio-modelhub/zeta/f114003_61100149/hugging_face/Qwen__Qwen2.5-Math-1.5B",
+  "checkpoint_roots": [
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_1/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_4/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_7/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_10/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_13/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_16/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_19/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_22/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_25/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_28/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_31/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_34/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_37/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_40/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_43/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_46/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_49/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_52/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_55/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_58/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_61/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_64/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_67/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_70/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_73/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_76/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_79/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_82/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_85/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_88/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_91/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_94/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_97/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_100/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_103/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_106/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_109/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_112/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_115/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/easy_only/seeds/seed42/checkpoints",
+      "arm": "easy_only",
+      "seed": 42,
+      "pattern": "global_step_116/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_1/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_4/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_7/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_10/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_13/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_16/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_19/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_22/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_25/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_28/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_31/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_34/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_37/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_40/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_43/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_46/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_49/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_52/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_55/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_58/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_61/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_64/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_67/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_70/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_73/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_76/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_79/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_82/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_85/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_88/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_91/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_94/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_97/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_100/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_103/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_106/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_109/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_112/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_115/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_easy/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_easy",
+      "seed": 42,
+      "pattern": "global_step_116/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_1/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_4/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_7/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_10/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_13/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_16/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_19/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_22/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_25/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_28/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_31/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_34/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_37/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_40/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_43/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_46/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_49/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_52/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_55/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_58/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_61/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_64/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_67/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_70/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_73/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_76/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_79/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_82/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_85/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_88/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_91/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_94/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_97/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_100/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_103/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_106/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_109/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_112/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_115/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/frontier_only/seeds/seed42/checkpoints",
+      "arm": "frontier_only",
+      "seed": 42,
+      "pattern": "global_step_116/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_1/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_4/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_7/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_10/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_13/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_16/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_19/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_22/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_25/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_28/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_31/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_34/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_37/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_40/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_43/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_46/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_49/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_52/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_55/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_58/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_61/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_64/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_67/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_70/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_73/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_76/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_79/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_82/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_85/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_88/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_91/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_94/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_97/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_100/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_103/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_106/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_109/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_112/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_115/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_frontier/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_frontier",
+      "seed": 42,
+      "pattern": "global_step_116/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_1/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_4/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_7/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_10/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_13/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_16/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_19/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_22/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_25/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_28/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_31/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_34/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_37/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_40/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_43/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_46/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_49/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_52/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_55/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_58/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_61/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_64/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_67/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_70/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_73/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_76/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_79/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_82/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_85/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_88/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_91/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_94/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_97/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_100/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_103/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_106/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_109/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_112/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_115/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/hard_only/seeds/seed42/checkpoints",
+      "arm": "hard_only",
+      "seed": 42,
+      "pattern": "global_step_116/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_1/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_4/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_7/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_10/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_13/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_16/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_19/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_22/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_25/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_28/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_31/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_34/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_37/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_40/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_43/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_46/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_49/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_52/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_55/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_58/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_61/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_64/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_67/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_70/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_73/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_76/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_79/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_82/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_85/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_88/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_91/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_94/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_97/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_100/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_103/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_106/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_109/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_112/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_115/actor"
+    },
+    {
+      "root": "/mnt/amedelastic-et117-aidc/common/binzhou.cy/ckpt/XRL/math/exp005a/natural_size_matched_hard/seeds/seed42/checkpoints",
+      "arm": "natural_size_matched_hard",
+      "seed": 42,
+      "pattern": "global_step_116/actor"
+    }
+  ],
+  "seeds": [
+    42
+  ],
+  "contrasts": [
+    {
+      "id": "easy-minus-matched",
+      "left": "easy_only",
+      "right": "natural_size_matched_easy"
+    },
+    {
+      "id": "frontier-minus-matched",
+      "left": "frontier_only",
+      "right": "natural_size_matched_frontier"
+    },
+    {
+      "id": "hard-minus-matched",
+      "left": "hard_only",
+      "right": "natural_size_matched_hard"
+    }
+  ],
+  "split": "discovery",
+  "segment": "response",
+  "device": "cuda",
+  "dtype": "bfloat16",
+  "max_length": 8192,
+  "encode_batch_size": 512,
+  "similarity": {
+    "arms": [
+      "easy_only",
+      "frontier_only",
+      "hard_only"
+    ],
+    "top_ks": [
+      20,
+      50,
+      100
+    ],
+    "cross_seed": true
+  },
+  "statistics": {
+    "effect_floor": 0.001,
+    "min_support": 20,
+    "top_k": 20,
+    "bootstrap_draws": 10000,
+    "alpha": 0.05,
+    "seed": 42,
+    "feature_chunk": 256,
+    "inference_steps": [
+      116
+    ]
+  },
+  "trajectory": {
+    "selection_mode": "endpoint_and_transient",
+    "transient_top_k": 6,
+    "top_k": 6,
+    "selection_step": 116,
+    "selection_seed": 42,
+    "off_threshold": 0.001,
+    "on_threshold": 0.01,
+    "min_late_points": 3,
+    "max_step_gap": 10
+  },
+  "selection_note": "Stride-3 grid: steps 1,4,...,115 plus endpoint 116 for each of the six EXP-005a seed42 arms (240 states + base), because the full 696-state sweep was too slow for the current budget; explicit per-step checkpoint patterns, no interpolation between measured steps. Retains frozen dictionary k64_seed42_fixed (dict_id 8bace5658a) and formal bank 619ceb62; all states re-extracted from verl FSDP checkpoints at bf16 on the discovery response segment. Thresholds are the pre-registered template values (effect_floor 1e-3, min_support 20, endpoint-only inference at step 116), frozen before seeing any readout; validation-noise audit is a recorded follow-up boundary. Endpoint step 116 is included so selection and inference anchors exist; transient candidates use only measured pre-endpoint steps. Similarity metrics are descriptive. Known inherited boundary: delta_nmse about 5 for decoder-space change reconstruction."
+}

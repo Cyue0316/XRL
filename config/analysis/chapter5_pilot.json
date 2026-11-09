@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "name": "chapter5-feature-pilot",
+  "bank": "/path/to/formal/bank",
+  "dictionary": "/path/to/formal/dict_k64_seed42_fixed",
+  "feature_sets_file": "/path/to/chapter5-controls.json",
+  "selection_note": "Feature 1614 was selected on discovery in the frozen formal dictionary; matched controls are frozen before intervention outcomes.",
+  "split": "validation",
+  "device": "cuda",
+  "max_length": 8192,
+  "scales": [1.0, 0.9, 0.5, 0.0],
+  "noop_tolerance": 0.0000001,
+  "checkpoints": [
+    {"id": "base", "model": "/path/to/Qwen2.5-Math-1.5B", "kind": "base", "arm": "base", "seed": 42, "trainer_step": 0},
+    {"id": "frontier-step4", "model": "/path/to/frontier_only_seed42_step4", "kind": "rl", "arm": "frontier_only", "seed": 42, "trainer_step": 4}
+  ],
+  "contrasts": [{"id": "rl-minus-base", "left": "frontier-step4", "right": "base"}],
+  "restorations": [
+    {"checkpoint": "frontier-step4", "donor": "base"},
+    {"checkpoint": "base", "donor": "base"}
+  ],
+  "generation": null,
+  "training": null,
+  "statistics": {"draws": 2000, "seed": 42}
+}

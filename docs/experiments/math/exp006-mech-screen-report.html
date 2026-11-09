@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EXP-006-mech-screen · 429 题全量归因初筛 · 完成报告（2026-09-25）</title>
+<style>
+  :root {
+    --surface-1: #fcfcfb;
+    --page: #f9f9f7;
+    --text-1: #0b0b0b;
+    --text-2: #52514e;
+    --muted: #898781;
+    --grid: #e1e0d9;
+    --baseline: #c3c2b7;
+    --border: rgba(11,11,11,0.10);
+    --series-easy: #2a78d6;
+    --series-hard: #1baf7a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --surface-1: #1a1a19;
+      --page: #0d0d0d;
+      --text-1: #ffffff;
+      --text-2: #c3c2b7;
+      --muted: #898781;
+      --grid: #2c2c2a;
+      --baseline: #383835;
+      --border: rgba(255,255,255,0.10);
+      --series-easy: #3987e5;
+      --series-hard: #199e70;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--text-1);
+    font: 14px/1.6 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 24px 80px; }
+  header.page h1 { font-size: 26px; line-height: 1.3; margin: 0 0 6px; font-weight: 700; }
+  header.page .sub { color: var(--text-2); font-size: 14px; margin: 0; }
+  header.page .meta { color: var(--muted); font-size: 12.5px; margin-top: 4px; }
+  section { margin-top: 40px; }
+  h2 { font-size: 18px; font-weight: 650; margin: 0 0 4px; }
+  .lede { color: var(--text-2); margin: 0 0 16px; font-size: 14px; }
+
+  /* stat tiles */
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
+  .tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .tile .label { color: var(--text-2); font-size: 12.5px; }
+  .tile .value { font-size: 26px; font-weight: 600; margin-top: 2px; }
+  .tile .note { color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+  /* timeline */
+  .timeline { border-left: 2px solid var(--baseline); margin: 12px 0 0 6px; padding-left: 0; }
+  .tl-item { position: relative; padding: 6px 0 6px 22px; }
+  .tl-item::before {
+    content: ""; position: absolute; left: -6px; top: 14px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--surface-1); border: 2px solid var(--baseline);
+  }
+  .tl-item.incident::before { border-color: var(--series-easy); background: var(--series-easy); }
+  .tl-item .t { color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  .tl-item .what { color: var(--text-1); }
+  .tl-item .what strong { font-weight: 650; }
+  .tl-item .detail { color: var(--text-2); font-size: 13px; margin-top: 1px; }
+  .tl-item.incident .tag {
+    display: inline-block; font-size: 11px; border: 1px solid var(--border); border-radius: 4px;
+    padding: 0 5px; margin-left: 6px; color: var(--text-2); vertical-align: 1px;
+  }
+
+  /* tables */
+  table { border-collapse: collapse; width: 100%; background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; font-size: 13.5px; }
+  th, td { padding: 8px 12px; text-align: right; border-bottom: 1px solid var(--grid); }
+  th { color: var(--text-2); font-weight: 600; font-size: 12.5px; background: var(--surface-1); }
+  td:first-child, th:first-child { text-align: left; }
+  tbody tr:last-child td { border-bottom: none; }
+  td.num { font-variant-numeric: tabular-nums; }
+  tr.total td { font-weight: 650; }
+  td .key { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 7px; vertical-align: -0.5px; }
+
+  /* charts */
+  .chart-card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px 12px; margin-top: 14px; }
+  .facets { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 760px) { .facets { grid-template-columns: 1fr; } }
+  .facet h3 { font-size: 14px; font-weight: 600; margin: 0 0 2px; }
+  .facet .cap { color: var(--muted); font-size: 12px; margin: 0 0 8px; }
+  .facet .cap .key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -0.5px; }
+  svg text { font: 11px system-ui, sans-serif; fill: var(--muted); }
+  svg .tick { font-variant-numeric: tabular-nums; }
+  .bar { cursor: default; }
+  .bar:hover { opacity: 0.82; }
+  #tooltip {
+    position: fixed; pointer-events: none; z-index: 10; display: none;
+    background: var(--surface-1); color: var(--text-1);
+    border: 1px solid var(--border); border-radius: 8px; padding: 8px 11px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.14); font-size: 12.5px; max-width: 260px;
+  }
+  #tooltip .tv { font-size: 16px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  #tooltip .tl { color: var(--text-2); }
+
+  .notes { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; margin-top: 14px; }
+  .notes ul { margin: 6px 0 2px; padding-left: 20px; }
+  .notes li { margin: 4px 0; color: var(--text-2); font-size: 13.5px; }
+  .notes li strong { color: var(--text-1); font-weight: 650; }
+  code { background: var(--grid); border-radius: 4px; padding: 1px 5px; font-size: 12.5px; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  footer { color: var(--muted); font-size: 12.5px; margin-top: 48px; border-top: 1px solid var(--grid); padding-top: 14px; }
+</style>
+</head>
+<body data-p="#2a78d6,#1baf7a">
+<div class="wrap">
+
+<header class="page">
+  <h1>EXP-006-mech-screen · 429 题全量归因初筛 · 完成报告</h1>
+  <p class="sub">anchor=base 完整 GRPO groups 采样 → 冻结 target（feature 1614）`∇Fᵀ(−lr·g)` 局部 SGD 内积逐题打分</p>
+  <p class="meta">完成时间 2026-09-25 · 数据源 <code>influence-full.json</code>（1,716 组 / 429 题）· 正式迁移 /mnt sha256 <code>6054a840…</code> MATCH · 实验记录见 <code>docs/experiments/math/2026-09-22-mechanism-screening-full.md</code></p>
+</header>
+
+<section>
+  <h2>规模与结果总览</h2>
+  <p class="lede">初筛信号可用：正负分数题分明、难度层间分离清晰，<code>select</code> 有可用输入。</p>
+  <div class="tiles">
+    <div class="tile"><div class="label">筛选训练候选题</div><div class="value">429</div><div class="note">frontier-easy 365 · frontier-hard 64</div></div>
+    <div class="tile"><div class="label">GRPO 组记录</div><div class="value">1,716</div><div class="note">每题 4 组 × G=8 rollout</div></div>
+    <div class="tile"><div class="label">正分题</div><div class="value">190</div><div class="note">含 frontier-hard 层 33</div></div>
+    <div class="tile"><div class="label">负分题</div><div class="value">237</div><div class="note">含 frontier-hard 层 29</div></div>
+    <div class="tile"><div class="label">零分题</div><div class="value">2</div><div class="note">reward 全零退化题，select 按无效处理</div></div>
+    <div class="tile"><div class="label">mixed_group_rate</div><div class="value">0.897</div><div class="note">frontier-easy 0.934 · frontier-hard 0.688</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>执行时间线</h2>
+  <p class="lede">计划 ~17h · 采样实际 ~40h · 分片 score 09-25 00:52–01:28 完成 · 全链 2026-09-22 20:30 → 2026-09-25 收口。</p>
+  <div class="timeline">
+    <div class="tl-item"><div class="t">09-22 20:30</div><div class="what"><strong>初筛启动</strong></div><div class="detail">429 题单题 prompt 文件，GPU1–7 双 lane 采样，GPU0 留给 score 侧.</div></div>
+    <div class="tl-item"><div class="t">09-23 ~10:00</div><div class="what"><strong>109/429</strong>，16 lane 健康、7 卡满载</div></div>
+    <div class="tl-item incident"><div class="t">09-23 上午</div><div class="what"><strong>lane 映射修复</strong><span class="tag">排产修复</span></div><div class="detail">n%7==0 的 61 题无归属（GPU7 空转）→ 补 GPU7 双 lane；复用 4 个成对的 smoke 产物省 ~3.3 GPU·h.</div></div>
+    <div class="tl-item incident"><div class="t">09-24 中午</div><div class="what"><strong>路径补零 bug 发现与修复</strong><span class="tag">排产修复</span></div><div class="detail">n&lt;100 的题落盘为非填充 out_N：belong-0 的 15 题"消失"、~85 题面临重生成 → 85 个 symlink 跳过 + <code>merge_full.py</code> padded 优先/unpadded 兜底；不影响产物语义.</div></div>
+    <div class="tl-item"><div class="t">09-24 ~15:30</div><div class="what"><strong>425/429</strong>，尾段一题一卡（尾型不均手动扫尾）</div></div>
+    <div class="tl-item"><div class="t">09-24 16:09</div><div class="what"><strong>采样 429/429 全部完成</strong></div><div class="detail">尾 4 题 381@15:51 · 363@16:03 · 377@16:06 · 367@16:09；415 padded + 15 unpadded（n%7==0 集合）全量无损.</div></div>
+    <div class="tl-item"><div class="t">09-24 16:16–16:17</div><div class="what"><strong>merge 完成</strong></div><div class="detail"><code>screening-full/</code> 13,728 行 + 8 个 score 分片，与 429×4×8 逐项对账零丢失.</div></div>
+    <div class="tl-item"><div class="t">09-24 16:32</div><div class="what"><strong>8 卡分片 score 起飞</strong></div><div class="detail">—target-gradient 复用 frozen-gradient（feature 1614），entropy 零跳过等价优化生效.</div></div>
+    <div class="tl-item"><div class="t">09-25 00:52–01:28</div><div class="what"><strong>8 片 score 全部完成</strong>（每片 216/212 条组记录）</div></div>
+    <div class="tl-item incident"><div class="t">09-25</div><div class="what"><strong>merge 脚本修复</strong><span class="tag">工程修复 · 元数据级</span></div><div class="detail"><code>merge_score_reports.py</code> 原断言要求各分片 groups_artifact_id 全等，而本链路 8 片为独立合并工件、id 按构造各异；移出全等断言、改为逐片记录 <code>groups_artifact_ids</code>，身份字段（frozen gradient / actor / loss contract / lr / target）全等校验保持不变.</div></div>
+    <div class="tl-item"><div class="t">09-25</div><div class="what"><strong>influence-full.json 产出并正式迁移 /mnt</strong></div><div class="detail">1,716 组 / 429 题；源/副本 sha256 MATCH；全树 8.1G 落 analysis_artifacts/attribution/mech-2026-09-24/.</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>难度分层核心指标</h2>
+  <p class="lede">mean_score 为每题 4 组 local SGD 内积均值（原始单位，量级由 lr=1e−6 决定，题间比较用相对排序）。</p>
+  <table>
+    <thead><tr>
+      <th>难度层</th><th>题数</th><th>正 / 负 / 零分</th><th>mean_score 均值</th><th>mean_score 中位</th><th>mixed_group_rate</th><th>mean_reward</th><th>极值（正 / 负）</th>
+    </tr></thead>
+    <tbody>
+      <tr><td><span class="key" style="background:var(--series-easy)"></span>frontier-easy</td><td class="num">365</td><td class="num">157 / 208 / 0</td><td class="num">−4.19e−08</td><td class="num">−1.48e−08</td><td class="num">0.934</td><td class="num">0.389</td><td class="num">+6.89e−07 / −1.58e−06</td></tr>
+      <tr><td><span class="key" style="background:var(--series-hard)"></span>frontier-hard</td><td class="num">64</td><td class="num">33 / 29 / 2</td><td class="num">−2.93e−08</td><td class="num">+2.7e−09</td><td class="num">0.688</td><td class="num">0.155</td><td class="num">+3.88e−07 / −7.07e−07</td></tr>
+      <tr class="total"><td>全量</td><td class="num">429</td><td class="num">190 / 237 / 2</td><td class="num">−4.01e−08</td><td class="num">−8.7e−09</td><td class="num">0.897</td><td class="num">0.354</td><td class="num">+6.89e−07 / −1.58e−06</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>分层分数分布</h2>
+  <p class="lede">mean_score 分箱直方图（宽度 2×1e−7，两分面共享同一横轴；悬停查看每箱题数与占比）。"0 箱"右侧为正分题、左侧为负分题。</p>
+  <div class="chart-card">
+    <div class="facets">
+      <div class="facet">
+        <h3>frontier-easy（365 题）</h3>
+        <p class="cap"><span class="key" style="background:var(--series-easy)"></span>正分 157 · 负分 208 · 峰值箱 −2…0</p>
+        <div id="hist-easy"></div>
+      </div>
+      <div class="facet">
+        <h3>frontier-hard（64 题）</h3>
+        <p class="cap"><span class="key" style="background:var(--series-hard)"></span>正分 33 · 负分 29 · 零分 2 · 峰值箱 0…+2</p>
+        <div id="hist-hard"></div>
+      </div>
+    </div>
+  </div>
+  <details style="margin-top:10px">
+    <summary style="color:var(--text-2);cursor:pointer;font-size:13px">表视图 · 各箱题数（同直方图数据）</summary>
+    <table style="margin-top:8px">
+      <thead><tr><th>mean_score 箱（×1e−7）</th><th>frontier-easy</th><th>frontier-hard</th><th>占比 easy / hard</th></tr></thead>
+      <tbody id="bins-body"></tbody>
+    </table>
+  </details>
+</section>
+
+<section>
+  <h2>极值题（select 短名单候选信号）</h2>
+  <p class="lede">设 1 单位 = 1e−7。score_std 与 |mean_score| 同量级偏大，短名单排序须携带组数与 std，不能按均值单值排。</p>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px" id="extremes-grid">
+  </div>
+  <script>
+    (function renderExtremes() {
+      var grid = document.getElementById('extremes-grid');
+      var blocks = [
+        { title: 'Top-5 正分', rows: [["xrl:sample:8562bf8e10c22d46e651261c","+6.89","12.12","frontier-easy"],["xrl:sample:55b745e83e0a56142d169ea8","+6.04","6.81","frontier-easy"],["xrl:sample:f6fff8887bdd9f76357f4869","+5.82","12.49","frontier-easy"],["xrl:sample:b6139d90967b226865b86b55","+5.05","19.65","frontier-easy"],["xrl:sample:fcf4f9910a402fbd4dfd18cf","+4.69","5.11","frontier-easy"]] },
+        { title: 'Top-5 负分', rows: [["xrl:sample:b0a3a1701f2b848b0f58f9b9","−15.84","32.94","frontier-easy"],["xrl:sample:71afb11cf7968dfcb7654487","−11.76","21.73","frontier-easy"],["xrl:sample:23b9a77bed9fd827685d8b05","−11.30","21.96","frontier-easy"],["xrl:sample:e278b74b9c0e22ad946132ee","−9.65","18.80","frontier-easy"],["xrl:sample:673eeb7b8d3aa7ef610abea7","−7.07","14.00","frontier-hard"]] }
+      ];
+      blocks.forEach(function(b) {
+        var card = document.createElement('div');
+        var h = document.createElement('h3');
+        h.textContent = b.title; h.style.cssText = 'font-size:14px;font-weight:600;margin:0 0 8px';
+        card.appendChild(h);
+        var tb = document.createElement('table');
+        var thead = document.createElement('thead');
+        thead.innerHTML = '';
+        var hr = document.createElement('tr');
+        ["sample_id","mean_score","score_std","难度层"].forEach(function(name){
+          var th = document.createElement('th'); th.textContent = name; hr.appendChild(th);
+        });
+        thead.appendChild(hr); tb.appendChild(thead);
+        var tbody = document.createElement('tbody');
+        b.rows.forEach(function(r){
+          var tr = document.createElement('tr');
+          r.forEach(function(cell, i){
+            var td = document.createElement('td');
+            td.textContent = cell;
+            if (i === 0) { td.style.fontFamily = 'ui-monospace, Menlo, Consolas, monospace'; td.style.fontSize = '12px'; }
+            else { td.className = 'num'; }
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+        tb.appendChild(tbody); card.appendChild(tb); grid.appendChild(card);
+      });
+    })();
+  </script>
+</section>
+
+<section>
+  <h2>结论、假设池与下一步</h2>
+  <div class="notes">
+    <ul>
+      <li><strong>直接结论：初筛信号可用。</strong>正/负分数题 190/237 分明，难度层间 mixed rate（0.934 vs 0.688）与 mean_reward（0.389 vs 0.155）分离清晰，可进入 <code>select</code>。</li>
+      <li><strong>量级约定：</strong>分数量级 ~1e−8–1e−6 由 lr=1e−6 的 <code>∇Fᵀ(−lr·g)</code> 定义决定；本报告图表横向单位为 1e−7，题间比较一律用相对排序。</li>
+      <li><strong>零梯度组 177/1716（10.3%）</strong>，与 1−mixed_group_rate 对账一致；hard 侧退化组率仍高（mixed 0.688），与 smoke 边界一致 → hard 层精排按预案改用 <code>--groups-per-prompt 16</code>，不回改本初筛。</li>
+      <li><strong>2 题零分</strong>为 reward 全零的退化题，select 时按无效样本处理。</li>
+      <li><strong>下一步：</strong>select 按难度层内归一化排序出短名单（记录组数与 std）→ 判断 <code>calibrate</code> 是否有可用信号。</li>
+      <li><strong>排产教训（已入文档）：</strong>计划 17h vs 实际 ~40h——一卡双 worker 吞吐不叠加、静态队列尾部不均、路径补零事故；大规模逐题采样应中心队列/最长题优先，输出路径统一零填充生成。</li>
+      <li><strong>遗留清理：</strong>/mnt 中 3 个杂项目录 <code>out/</code> <code>out_pad/</code> <code>out_unpad/</code>（预拷贝命令空索引变量所致，内容为 q0 产物副本）待删除，核对 manifest 时须排除。</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  生成于 2026-09-25 · 数据 <code>/tmp/sae_exec/formal/mech/full/influence-full.json</code>（sha256 <code>6054a840…</code>，与 /mnt 正式迁移副本一致）·
+  归档 <code>/mnt/.../EXP-006-math/analysis_artifacts/attribution/mech-2026-09-24/</code> ·
+  配置 <code>config/analysis/mechanisms_restart.json</code>（G=8、temp 1.0、low-var KL 1e-3、AdamW lr 1e-6、token-mean）· target feature 1614（target_id <code>f7f50b8b…</code>，discovery）
+</footer>
+
+</div>
+
+<script>
+// ── 直方图数据（influence-full.json sample_summary 真实分箱，宽度 2×1e-7）──
+var EDGES = [-16,-14,-12,-10,-8,-6,-4,-2,0,2,4,6,8]; // ×1e-7
+var DATA = {
+  easy: { counts: [1,0,2,1,4,8,25,167,146,6,3,2], color: getCSS('--series-easy'), n: 365, label: 'frontier-easy' },
+  hard: { counts: [0,0,0,0,2,1,5,21,31,4,0,0],     color: getCSS('--series-hard'), n: 64,  label: 'frontier-hard' }
+};
+function getCSS(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+
+function buildFacet(id, d) {
+  var host = document.getElementById(id);
+  var W = 480, H = 240, pad = {t: 18, r: 10, b: 34, l: 38};
+  var maxC = Math.max.apply(null, d.counts);
+  var niceY = Math.ceil(maxC / 25) * 25;          // clean tick target (25 步)
+  var innerW = W - pad.l - pad.r, innerH = H - pad.t - pad.b;
+  var ns = 'http://www.w3.org/2000/svg';
+  var svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  svg.setAttribute('width', '100%'); svg.style.display = 'block';
+
+  var bandW = innerW / d.counts.length;
+  var barW = Math.min(24, Math.max(6, bandW - 6)); // ≤24px，带间留 ≥2px 表面间隙
+
+  // hairline gridlines + y ticks
+  for (var v = 0; v <= niceY; v += 25) {
+    var y = pad.t + innerH - (v / niceY) * innerH;
+    var g = document.createElementNS(ns, 'line');
+    g.setAttribute('x1', pad.l); g.setAttribute('x2', pad.l + innerW);
+    g.setAttribute('y1', y);      g.setAttribute('y2', y);
+    g.setAttribute('stroke', getCSS('--grid')); g.setAttribute('stroke-width', 1);
+    svg.appendChild(g);
+    var tk = document.createElementNS(ns, 'text');
+    tk.setAttribute('x', pad.l - 6); tk.setAttribute('y', y + 3.5);
+    tk.setAttribute('text-anchor', 'end'); tk.className = 'tick';
+    tk.textContent = v; svg.appendChild(tk);
+  }
+  // baseline + zero-score 分界线（x = 0 处）
+  var bl = document.createElementNS(ns, 'line');
+  bl.setAttribute('x1', pad.l); bl.setAttribute('x2', pad.l + innerW);
+  bl.setAttribute('y1', pad.t + innerH); bl.setAttribute('y2', pad.t + innerH);
+  bl.setAttribute('stroke', getCSS('--baseline')); bl.setAttribute('stroke-width', 1);
+  svg.appendChild(bl);
+
+  var counts = d.counts;
+  // 圆角只在数据端：clip 区域贴到基线，把贴基线的两个圆角裁直
+  var cp = document.createElementNS(ns, 'clipPath'); cp.id = 'cb-' + id;
+  var cr = document.createElementNS(ns, 'rect');
+  cr.setAttribute('x', pad.l); cr.setAttribute('y', pad.t - 1);
+  cr.setAttribute('width', innerW); cr.setAttribute('height', innerH + 1);
+  cp.appendChild(cr); svg.appendChild(cp);
+  for (var i = 0; i < counts.length; i++) {
+    var c = counts[i];
+    var x = pad.l + i * bandW + (bandW - barW) / 2;
+    var h = (c / niceY) * innerH;
+    var y = pad.t + innerH - h;
+    if (c > 0) {
+      var r = document.createElementNS(ns, 'rect');
+      r.setAttribute('x', x); r.setAttribute('y', y);
+      r.setAttribute('width', barW); r.setAttribute('height', h);
+      r.setAttribute('rx', 4); r.setAttribute('ry', 4);
+      r.setAttribute('fill', d.color);
+      r.setAttribute('clip-path', 'url(#cb-' + id + ')');
+      r.className = 'bar'; r.setAttribute('tabindex', 0);
+      r.dataset.range = EDGES[i] + ' ~ ' + EDGES[i+1];
+      r.dataset.count = c;
+      r.dataset.share = (c / d.n * 100).toFixed(1);
+      r.dataset.layer = d.label;
+      svg.appendChild(r);
+    }
+    // x tick：每箱下边界；只标偶数位置免拥挤 → 标 −16,−12,−8,−4,0,4,8 的近似箱界
+  }
+  [ -16, -12, -8, -4, 0, 4 ].forEach(function(v){
+    var idx = EDGES.indexOf(v);
+    var t = document.createElementNS(ns, 'text');
+    t.setAttribute('x', pad.l + idx * bandW); t.setAttribute('y', pad.t + innerH + 16);
+    t.setAttribute('text-anchor', 'middle'); t.className = 'tick';
+    t.textContent = v; svg.appendChild(t);
+  });
+  // 右端边界 +8，anchor end 防溢出
+  var t8 = document.createElementNS(ns, 'text');
+  t8.setAttribute('x', pad.l + innerW); t8.setAttribute('y', pad.t + innerH + 16);
+  t8.setAttribute('text-anchor', 'end'); t8.className = 'tick';
+  t8.textContent = 8; svg.appendChild(t8);
+  var xt = document.createElementNS(ns, 'text');
+  xt.setAttribute('x', pad.l + innerW); xt.setAttribute('y', pad.t + innerH + 30);
+  xt.setAttribute('text-anchor', 'end');
+  xt.textContent = 'mean_score（×1e−7）'; svg.appendChild(xt);
+
+  // 选择性直接标注：峰值箱（aqua relief 之外的主要标注）
+  var pi = counts.indexOf(maxC);
+  if (maxC > 0) {
+    var pl = document.createElementNS(ns, 'text');
+    pl.setAttribute('x', pad.l + pi * bandW + bandW/2);
+    pl.setAttribute('y', pad.t + innerH - (maxC/niceY)*innerH - 6);
+    pl.setAttribute('text-anchor', 'middle');
+    pl.setAttribute('fill', getCSS('--text-2'));
+    pl.textContent = maxC; svg.appendChild(pl);
+  }
+  host.appendChild(svg);
+}
+
+// 表视图（relief：aqua 浅色表面 &lt;3:1 → 直接标注 + 表格双通道）
+(function renderBins(){
+  var body = document.getElementById('bins-body');
+  var e = DATA.easy.counts, h = DATA.hard.counts;
+  for (var i = 0; i < e.length; i++) {
+    var a = e[i] || 0, b = h[i] || 0;
+    var tr = document.createElement('tr');
+    [
+      EDGES[i] + ' ~ ' + EDGES[i+1],
+      a, b,
+      (a/DATA.easy.n*100).toFixed(1) + '% / ' + (b/DATA.hard.n*100).toFixed(1) + '%'
+    ].forEach(function(val, k){
+      var td = document.createElement('td'); td.textContent = val;
+      if (k > 0) td.className = 'num';
+      tr.appendChild(td);
+    });
+    body.appendChild(tr);
+  }
+})();
+
+buildFacet('hist-easy', DATA.easy);
+buildFacet('hist-hard', DATA.hard);
+
+// tooltip（每 mark 独立命中；值为主、标签为辅）
+(function(){
+  var tip = document.createElement('div'); tip.id = 'tooltip';
+  document.body.appendChild(tip);
+  var v = document.createElement('div'); v.className = 'tv';
+  var l = document.createElement('div'); l.className = 'tl';
+  var s = document.createElement('div'); s.className = 'tl';
+  tip.appendChild(v); tip.appendChild(l); tip.appendChild(s);
+  function show(ev, el){
+    v.textContent = el.dataset.count + ' 题';
+    l.textContent = el.dataset.layer + ' · mean_score ' + el.dataset.range + '（×1e−7）';
+    s.textContent = '占该层 ' + el.dataset.share + '%';
+    tip.style.display = 'block';
+    move(ev);
+  }
+  function move(ev){
+    var x = ev.clientX + 14, y = ev.clientY + 14;
+    var r = tip.getBoundingClientRect();
+    if (x + r.width > window.innerWidth - 12) x = ev.clientX - r.width - 14;
+    if (y + r.height > window.innerHeight - 12) y = ev.clientY - r.height - 14;
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  }
+  function hide(){ tip.style.display = 'none'; }
+  document.querySelectorAll('.bar').forEach(function(el){
+    el.addEventListener('pointermove', function(ev){ show(ev, el); });
+    el.addEventListener('pointerleave', hide);
+    el.addEventListener('focus', function(){ var r = el.getBoundingClientRect(); show({clientX:r.left, clientY:r.top}, el); });
+    el.addEventListener('blur', hide);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+checkpoints/
+outputs/
+wandb/
+
+# 数据集（不上传）
+datasets/
+
+# 日志
+logs/
+CLAUDE.md
+AGENT.md
+
+# tensorboard
+tensorboard_log/
+
+# Python 缓存 / 构建产物
+**/__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# 本地虚拟环境
+.venvs/
+
+# 其他临时文件
+*.tmp
+*.nfs*
+
+# NAS 迁移留下的 .git 备份目录（不进版本库）
+.git.nas-backup-*/

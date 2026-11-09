@@ -1,0 +1,20 @@
+defaults:
+  - xrl_snr_selection
+  - _self_
+
+hydra:
+  searchpath:
+    - file://${oc.env:RAGEN_ROOT}/verl/verl/trainer/config
+
+trainer:
+  experiment_name: xrl-ragen-sokoban-snr-top-p
+
+es_manager:
+  train:
+    env_configs:
+      tags: ["CoordSokoban"]
+      n_groups: [8]
+  val:
+    env_configs:
+      tags: ["CoordSokoban"]
+      n_groups: [512]
